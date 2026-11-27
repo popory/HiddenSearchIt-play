@@ -16,7 +16,7 @@
   <div id="lvName" class="chip name"></div>
   <div class="spacer"></div>
   <div id="timeChip" class="chip time" title="걸린 시간"><span aria-hidden="true">⏱</span><b id="time">00:00</b><i id="penalty"></i></div>
-  <div class="chip" title="찾은 개수"><span aria-hidden="true">🔎</span><b id="count">0 / 6</b></div>
+  <div class="chip" title="찾은 개수"><span aria-hidden="true">🔎</span><b id="count">0 / 12</b></div>
   <button id="btnHint" class="btn sun" type="button" title="힌트 (H) · 쓰면 +10초">💡 <span class="lbl">힌트</span> <b id="hintN">3</b></button>
   <button id="btnLens" class="btn" type="button" aria-pressed="false" title="돋보기 (M)">🔍 <span class="lbl">돋보기</span></button>
   <button id="btnSnd" class="btn" type="button" aria-pressed="true" aria-label="소리 켜기/끄기">🔊</button>
@@ -35,8 +35,12 @@
 <!-- 타이틀 -->
 <section id="title" class="screen">
   <div class="panel">
-    <h1 class="logo" aria-label="꼭꼭 숨어라!"><span>꼭</span><span>꼭</span><span class="gap">숨</span><span>어</span><span>라</span><span>!</span></h1>
-    <p class="tagline">북적북적한 그림 속 어딘가에 친구들이 숨어 있어요. 눈 크게 뜨고 찾아보세요!</p>
+    <header class="cover">
+      <div class="cover-copy">
+        <h1 class="logo">꼭꼭 숨어라!</h1>
+        <p class="tagline">그림 속 친구들과 숨은 물건을 찾아보세요.</p>
+      </div>
+    </header>
 
     <h2>어디로 떠날까요?</h2>
     <div id="levels" class="levels"></div>
