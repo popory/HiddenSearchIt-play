@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>꼭꼭 숨어라! — 북적북적 숨은그림찾기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='12' fill='%23ffd23f' stroke='%232a2136' stroke-width='2.5'/%3E%3Ccircle cx='11.5' cy='17' r='2' fill='%232a2136'/%3E%3Ccircle cx='20.5' cy='17' r='2' fill='%232a2136'/%3E%3Cpath d='M11 22q5 4 10 0' fill='none' stroke='%232a2136' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="숨은그림찾기 그림판"></canvas>
+
+<!-- 게임 중 상단 바 -->
+<div id="hud" class="hud hidden">
+  <button id="btnMenu" class="btn" type="button" aria-label="메뉴로 돌아가기">◀ <span class="lbl">메뉴</span></button>
+  <div id="lvName" class="chip name"></div>
+  <div class="spacer"></div>
+  <div id="timeChip" class="chip time" title="걸린 시간"><span aria-hidden="true">⏱</span><b id="time">00:00</b><i id="penalty"></i></div>
+  <div class="chip" title="찾은 개수"><span aria-hidden="true">🔎</span><b id="count">0 / 6</b></div>
+  <button id="btnHint" class="btn sun" type="button" title="힌트 (H) · 쓰면 +10초">💡 <span class="lbl">힌트</span> <b id="hintN">3</b></button>
+  <button id="btnLens" class="btn" type="button" aria-pressed="false" title="돋보기 (M)">🔍 <span class="lbl">돋보기</span></button>
+  <button id="btnSnd" class="btn" type="button" aria-pressed="true" aria-label="소리 켜기/끄기">🔊</button>
+  <div class="zoom">
+    <button id="zOut" class="btn" type="button" aria-label="축소">－</button>
+    <button id="zFit" class="btn" type="button" aria-label="전체 보기" title="전체 보기 (0)">⤢</button>
+    <button id="zIn" class="btn" type="button" aria-label="확대">＋</button>
+  </div>
+</div>
+
+<!-- 찾아야 할 목록 -->
+<div id="tray" class="tray hidden" aria-label="찾아야 할 목록"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="loading" class="loading hidden">그림 그리는 중…</div>
+
+<!-- 타이틀 -->
+<section id="title" class="screen">
+  <div class="panel">
+    <h1 class="logo" aria-label="꼭꼭 숨어라!"><span>꼭</span><span>꼭</span><span class="gap">숨</span><span>어</span><span>라</span><span>!</span></h1>
+    <p class="tagline">북적북적한 그림 속 어딘가에 친구들이 숨어 있어요. 눈 크게 뜨고 찾아보세요!</p>
+
+    <h2>어디로 떠날까요?</h2>
+    <div id="levels" class="levels"></div>
+
+    <details class="cast-book">
+      <summary>친구 도감 · 22명</summary>
+      <div id="cast" class="cast"></div>
+    </details>
+
+    <ul class="howto">
+      <li><b>드래그</b> 그림 움직이기</li>
+      <li><b>휠 · 두 손가락</b> 확대 / 축소</li>
+      <li><b>클릭</b> 찾았다!</li>
+      <li><b>H</b> 힌트 · <b>M</b> 돋보기</li>
+    </ul>
+    <p class="fine">시작할 때마다 친구와 물건의 숨는 자리가 달라져요. 헛짚으면 5초가 더해집니다.</p>
+  </div>
+</section>
+
+<!-- 결과 -->
+<section id="result" class="screen dim hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+  <div class="panel small">
+    <h2 id="resTitle" class="win">모두 찾았다!</h2>
+    <div id="resStars" class="stars">★★★</div>
+    <dl class="stats">
+      <div><dt>기록</dt><dd id="resTime">00:00</dd></div>
+      <div><dt>헛짚음</dt><dd id="resMiss">0번</dd></div>
+      <div><dt>힌트</dt><dd id="resHint">0번</dd></div>
+    </dl>
+    <p id="resBest" class="bestline"></p>
+    <p id="resPar" class="fine"></p>
+    <div class="actions">
+      <button id="btnNext" class="btn sun big" type="button">다음 스테이지 ▶</button>
+      <button id="btnAgain" class="btn big" type="button">다시 찾기</button>
+      <button id="btnHome" class="btn big" type="button">메뉴</button>
+    </div>
+  </div>
+</section>
+
+<script src="assets/manifest.js"></script>
+<script src="js/core.js"></script>
+<script src="js/props.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
