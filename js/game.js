@@ -505,5 +505,15 @@
   setSound(soundOn);
   requestAnimationFrame(frame);
   $('#loading').classList.remove('hidden');
-  loadSprites(() => { $('#loading').classList.add('hidden'); buildTitle(); $('#editPicnic').disabled = !sceneImages.picnic; });
+  const picnicTheme = THEMES.find(th => th.id === 'picnic');
+  const playPicnic = $('#playPicnic');
+  playPicnic.addEventListener('click', () => startLevel(picnicTheme));
+  loadSprites(() => {
+    $('#loading').classList.add('hidden');
+    buildTitle();
+    $('#editPicnic').disabled = playPicnic.disabled = !sceneImages.picnic;
+    if (!playPicnic.disabled && new URLSearchParams(location.search).get('stage') === 'picnic') {
+      startLevel(picnicTheme);
+    }
+  });
 })();
