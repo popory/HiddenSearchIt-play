@@ -172,7 +172,7 @@ const picnicEditor = (() => {
     if (entries.has(candidate) && !used.has(candidate)) $('seriesScene').value = candidate;
     for (const id of ['seriesName','seriesDelete','seriesChoice','seriesSteps']) $(id).disabled = !s;
     $('seriesLink').disabled = $('seriesScene').disabled = !s || !available.length;
-    stepButtons();
+    stepButtons(); syncPictureField('seriesScene');
   }
   $('seriesChoice').onchange = e => { seriesIdx = e.target.selectedIndex; showSeries(); };
   $('seriesNew').onclick = () => {
@@ -206,6 +206,90 @@ const picnicEditor = (() => {
     return zone().objects.filter(o => o.art.startsWith(kind + '/'));
   }
   const item = () => list()[slot];
+
+  const picker = $('picturePicker'), grid = $('pictureChoices'), search = $('pictureSearch');
+  const pictureFields = ['zoneChoice', 'zoneEvent', 'zoneSlot', 'zoneProp', 'zoneAsset', 'seriesScene'];
+  const triggers = new Map();
+  let activeField, choices = [];
+
+  function pictureChoice(id, option) {
+    const i = option.index;
+    let art, label = option.text, detail = '';
+    if (id === 'zoneSlot') {
+      const obj = list()[i];
+      art = obj.art || 'props/' + obj.prop;
+      label = (i + 1) + ' · ' + (kind === 'stories' ? zone().events[i].caption : assetLabel(art));
+      detail = '가로 ' + obj.x + ' · 세로 ' + obj.y + ' · 높이 ' + Math.round(obj.size);
+    } else if (id === 'zoneChoice') {
+      const z = draft[i];
+      art = z.landmarks[0] ? 'props/' + z.landmarks[0].prop : z.events[0]?.layout.art;
+      detail = z.concept;
+    } else if (id === 'zoneEvent') {
+      const e = zone().events[i];
+      art = e.layout.art; label = (i + 1) + ' · ' + e.caption;
+    } else if (id === 'seriesScene') {
+      const [zoneId, sceneId] = option.value.split('/');
+      art = draft.find(z => z.id === zoneId)?.events.find(e => e.id === sceneId)?.layout.art;
+    } else {
+      art = id === 'zoneProp' ? 'props/' + option.value : option.value;
+    }
+    return { value: option.value, label, detail, src: art ? 'assets/scenes/picnic/' + art + '.png' : 'assets/scenes/picnic/ui/preview.png' };
+  }
+  function syncPictureField(id) {
+    const select = $(id), trigger = triggers.get(id), option = select.selectedOptions[0];
+    trigger.disabled = select.disabled || !option;
+    const img = trigger.querySelector('img'), name = trigger.querySelector('span');
+    if (option) {
+      const choice = pictureChoice(id, option);
+      img.src = choice.src; img.hidden = false; name.textContent = choice.label;
+      trigger.title = choice.label;
+    } else {
+      img.hidden = true; name.textContent = '선택할 항목 없음'; trigger.title = '';
+    }
+    trigger.setAttribute('aria-label', select.dataset.label + ' · ' + name.textContent);
+  }
+  function drawChoices() {
+    grid.replaceChildren();
+    const term = search.value.trim().toLocaleLowerCase();
+    const select = $(activeField);
+    for (const choice of choices) {
+      if (!((choice.label + ' ' + choice.detail).toLocaleLowerCase().includes(term))) continue;
+      const b = document.createElement('button'), img = new Image(), name = document.createElement('strong');
+      b.type = 'button'; b.className = 'picture-card';
+      b.setAttribute('aria-pressed', String(select.value === choice.value));
+      img.src = choice.src; img.alt = ''; name.textContent = choice.label;
+      b.append(img, name);
+      if (choice.detail) {
+        const detail = document.createElement('small'); detail.textContent = choice.detail; b.append(detail);
+      }
+      b.onclick = () => {
+        select.value = choice.value;
+        picker.close();
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        syncPictureField(select.id);
+      };
+      grid.append(b);
+    }
+    $('pictureEmpty').hidden = grid.childElementCount > 0;
+  }
+  for (const id of pictureFields) {
+    const select = $(id), field = select.parentElement, trigger = document.createElement('button');
+    select.dataset.label = field.firstChild.textContent.trim();
+    trigger.id = id + 'Button'; trigger.type = 'button'; trigger.className = 'picture-trigger';
+    trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-controls', picker.id);
+    const img = new Image(); img.alt = '';
+    trigger.append(img, document.createElement('span'));
+    field.htmlFor = trigger.id; select.hidden = true; select.after(trigger); triggers.set(id, trigger);
+    trigger.onclick = () => {
+      activeField = id;
+      choices = [...select.options].map(option => pictureChoice(id, option));
+      $('pictureTitle').textContent = select.dataset.label;
+      search.value = ''; drawChoices(); picker.showModal(); grid.scrollTop = 0; search.focus();
+    };
+  }
+  search.oninput = drawChoices;
+  $('pictureClose').onclick = () => picker.close();
+
   function options(id, labels, selected) {
     $(id).replaceChildren(...labels.map((label, i) => new Option(label, String(i))));
     $(id).selectedIndex = selected;
@@ -276,6 +360,7 @@ const picnicEditor = (() => {
     }
     for (const id of ['zoneDuplicate','zoneDelete','zoneSlot','zoneX','zoneY','zoneSize']) $(id).disabled = !item();
     syncNumbers();
+    for (const id of pictureFields) syncPictureField(id);
     preview();
   }
   function syncNumbers() {
@@ -331,13 +416,14 @@ const picnicEditor = (() => {
     }
     slot = Math.max(0, Math.min(slot, list().length - 1)); showItem(); if (kind === 'stories') showSeries();
   };
-  $('zoneName').oninput = e => { zone().name = e.target.value; $('zoneChoice').options[index].text = zone().name; };
+  $('zoneName').oninput = e => { zone().name = e.target.value; $('zoneChoice').options[index].text = zone().name; syncPictureField('zoneChoice'); };
   $('zoneName').onchange = $('zoneCaption').onchange = () => showSeries();
   $('zoneConcept').oninput = e => { zone().concept = e.target.value; };
   $('zoneCaption').oninput = e => {
     zone().events[event].caption = e.target.value;
     $('zoneEvent').options[event].text = (event + 1) + ' · ' + e.target.value.slice(0, 23);
     if (kind === 'stories') $('zoneSlot').options[slot].text = $('zoneEvent').options[event].text;
+    syncPictureField('zoneEvent'); syncPictureField('zoneSlot');
   };
   for (const [id, field] of [['zoneX','x'], ['zoneY','y'], ['zoneSize','size']]) {
     $(id).onchange = e => {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>꼭꼭 숨어라! — 북적북적 숨은그림찾기</title>
 <link rel="icon" href="assets/ui/favicon.svg">
-<link rel="stylesheet" href="style.css?v=9950caba76">
+<link rel="stylesheet" href="style.css?v=d226dd36c3">
 <link rel="stylesheet" href="assets/ui/skin.css?v=889e5a35d8">
 </head>
 <body>
@@ -132,6 +132,12 @@
     <button type="button" class="btn sun" id="zoneSave">저장</button>
   </div>
 </dialog>
+<dialog id="picturePicker" aria-labelledby="pictureTitle">
+  <div class="picture-heading"><h2 id="pictureTitle">그림 선택</h2><button type="button" class="btn" id="pictureClose">닫기</button></div>
+  <input id="pictureSearch" type="search" aria-label="그림 검색" placeholder="이름이나 내용으로 검색">
+  <div id="pictureChoices"></div>
+  <p id="pictureEmpty" role="status" hidden>검색 결과가 없어요.</p>
+</dialog>
 
 <!-- 결과 -->
 <section id="result" class="screen dim hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
@@ -158,7 +164,7 @@
 <script src="js/props.js?v=a9fae306ab"></script>
 <script src="assets/scenes/picnic/stories/zones.js?v=3a86ae1281"></script>
 <script src="js/themes.js?v=b3594e0f14"></script>
-<script src="js/picnic-editor.js?v=4d54e8006e"></script>
+<script src="js/picnic-editor.js?v=0a3a30ab1f"></script>
 <script src="js/game.js?v=3ec174e971"></script>
 </body>
 </html>

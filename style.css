@@ -240,3 +240,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #picnicLook output { text-align: right; font-variant-numeric: tabular-nums; }
 #picnicLook .editor-actions { margin-top: 7px; }
 #lookCompare[aria-pressed="true"] { outline: 2px solid #376d61; }
+
+/* 실제 장면 그림으로 고르는 선택 창 */
+.picture-trigger { display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%; text-align: left; padding: 4px 8px; background: #fffdf6; color: #39483b; border: 1px solid #ada389; border-radius: 7px; }
+.picture-trigger img { width: 36px; height: 36px; object-fit: contain; }
+.picture-trigger span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.picture-trigger::after { content: '▾'; margin-left: auto; }
+.picture-trigger:disabled { opacity: .55; }
+#picturePicker { width: min(740px, 94vw); max-height: 85dvh; padding: 16px; background: #fffaf0; color: #34493c; border: 1px solid #aa9c7d; border-radius: 14px; }
+#picturePicker[open] { display: flex; flex-direction: column; gap: 10px; }
+#picturePicker::backdrop { background: #192c23aa; }
+.picture-heading { display: flex; align-items: center; justify-content: space-between; }
+.picture-heading h2 { margin: 0; font-size: 1.25rem; }
+#pictureSearch { padding: 9px 12px; border: 1px solid #ad9f82; border-radius: 7px; font: inherit; }
+#pictureChoices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(135px, 100%),1fr)); align-content: start; gap: 8px; overflow-y: auto; padding: 3px; }
+.picture-card { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 0; padding: 9px; border: 1px solid #c9bda3; border-radius: 8px; background: #fffdf7; text-align: left; }
+.picture-card img { width: 100%; height: 84px; object-fit: contain; }
+.picture-card strong { font-size: .9rem; }
+.picture-card small { color: #586251; }
+.picture-card[aria-pressed=true] { border-color: #32614b; box-shadow: inset 0 0 0 2px #32614b; background: #edf4e8; }
+.picture-card:hover, .picture-trigger:hover { border-color: #56755c; }
+.picture-card:focus-visible, .picture-trigger:focus-visible { outline: 2px solid #236749; outline-offset: 1px; }
+
