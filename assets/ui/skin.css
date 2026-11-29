@@ -1,0 +1,299 @@
+/* Artwork is relative to this file. Layout and responsive sizing live in style.css. */
+.level[data-id="picnic"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("../scenes/picnic/ui/card.svg") 11 fill / 11px / 0 stretch;
+}
+#btnMenu {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/menu.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnHint {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/hint.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnLens {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/lens.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnLens.on {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/lens-active.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnSnd {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/sound-on.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnSnd[aria-pressed="false"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/sound-off.svg") 11 fill / 11px / 0 stretch;
+}
+
+#zOut {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/zoom-out.svg") 11 fill / 11px / 0 stretch;
+}
+
+#zFit {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/zoom-fit.svg") 11 fill / 11px / 0 stretch;
+}
+
+#zIn {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/zoom-in.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnNext {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/next.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnAgain {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/replay.svg") 11 fill / 11px / 0 stretch;
+}
+
+#btnHome {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("buttons/home.svg") 11 fill / 11px / 0 stretch;
+}
+
+#lvName {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/stage-name.svg") 11 fill / 11px / 0 stretch;
+}
+
+#timeChip {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/timer.svg") 11 fill / 11px / 0 stretch;
+}
+
+#countChip {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/found-count.svg") 11 fill / 11px / 0 stretch;
+}
+
+#hintN {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/hint-count.svg") 12 fill / 12px / 0 stretch;
+}
+
+#penalty {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/penalty.svg") 10 fill / 10px / 0 stretch;
+}
+
+#tray {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/target-tray.svg") 11 fill / 11px / 0 stretch;
+}
+
+.card .portrait {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/target-frame.svg") 9 fill / 9px / 0 stretch;
+}
+
+#toast {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/toast.svg") 11 fill / 11px / 0 stretch;
+}
+
+#loading {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("hud/loading.svg") 11 fill / 11px / 0 stretch;
+}
+
+#title .panel {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/panel.svg") 17 fill / 17px / 0 stretch;
+}
+
+#result .panel {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("result/panel.svg") 17 fill / 17px / 0 stretch;
+}
+
+.who {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/cast-card.svg") 11 fill / 11px / 0 stretch;
+}
+
+.level .no {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/stage-number.svg") 4 fill / 4px / 0 stretch;
+}
+
+.level[data-id="beach"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("../scenes/beach/ui/card.svg") 11 fill / 11px / 0 stretch;
+}
+
+.level[data-id="plaza"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("../scenes/plaza/ui/card.svg") 11 fill / 11px / 0 stretch;
+}
+
+.level[data-id="snow"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("../scenes/snow/ui/card.svg") 11 fill / 11px / 0 stretch;
+}
+
+.level[data-id="camp"] {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("../scenes/camp/ui/card.svg") 11 fill / 11px / 0 stretch;
+}
+
+.stats > div:nth-child(1) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("result/stat-time.svg") 11 fill / 11px / 0 stretch;
+}
+
+.stats > div:nth-child(2) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("result/stat-misses.svg") 11 fill / 11px / 0 stretch;
+}
+
+.stats > div:nth-child(3) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("result/stat-hints.svg") 11 fill / 11px / 0 stretch;
+}
+
+.howto li:nth-child(1) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/help-drag.svg") 7 fill / 7px / 0 stretch;
+}
+
+.howto li:nth-child(2) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/help-zoom.svg") 7 fill / 7px / 0 stretch;
+}
+
+.howto li:nth-child(3) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/help-find.svg") 7 fill / 7px / 0 stretch;
+}
+
+.howto li:nth-child(4) {
+  background: transparent;
+  border-color: transparent;
+  border-image: url("title/help-shortcuts.svg") 7 fill / 7px / 0 stretch;
+}
+#title { background: url("title/backdrop.svg") center / 32px 32px repeat; }
+#result { background: url("result/backdrop.svg") center / 100% 100%; }
+.cast-book { border-color: transparent; background: url("title/book-divider.svg") center / 100% 100%; }
+.cast-book summary { list-style: none; }
+.cast-book summary::-webkit-details-marker { display: none; }
+.cast-book summary::before { content: ""; display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; background: url("icons/book-closed.svg") center / contain no-repeat; }
+.cast-book[open] summary::before { background-image: url("icons/book-open.svg"); }
+.card.found::after { content: ""; border: 0; background: url("hud/found-badge.svg") center / contain no-repeat; }
+.ui-icon { width: 1.2em; height: 1.2em; flex: none; }
+.portrait { object-fit: contain; padding: 3%; }
+.level .pv { object-fit: cover; height: auto; }
+#btnLens.on .ui-icon { content: url("icons/lens-active.svg"); }
+.stars img { width: 1em; height: 1em; }
+.level .best img { width: 1em; height: 1em; vertical-align: -.1em; }
+
+@font-face {
+  font-family: "Jua";
+  src: url("fonts/Jua-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gowun Dodum";
+  src: url("fonts/GowunDodum-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --font: "Gowun Dodum", "Malgun Gothic", sans-serif;
+  --title-font: "Jua", "Malgun Gothic", sans-serif;
+  --ink: #58454c;
+  --plum: #814b60;
+  --shadow: 0 3px 0 #926d561c, 0 4px 10px #69474315;
+}
+.logo, .panel h2, .btn, .chip, .chip b, .btn b, .level b, .level .no,
+.cast-book summary, .who b, .howto b, .card .nm, .stats dd, .toast, .loading {
+  font-family: var(--title-font);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.logo {
+  color: #8d4d60;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-shadow: 0 3px #fff6dc, 1px 4px #d5ab9b;
+}
+.tagline, .level .sub, .fine, .stats dt, .who span { color: #58454c; opacity: 1; }
+.panel { box-shadow: 0 6px 0 #7f9d8c55, 0 16px 38px #38594133; }
+.cover { border: 2px solid #dfc5a5; border-radius: 13px; }
+.panel h2 { color: #784b58; }
+#title h2::before, #resTitle::after {
+  content: ""; display: inline-block; width: 1.1em; height: 1.1em;
+  margin-inline: 0 .3em; vertical-align: -.18em;
+  background: url("title/daisy.svg") center / contain no-repeat;
+}
+#resTitle::after { margin-inline: .2em 0; }
+.level { padding: 6px 6px 14px; }
+.level .pv { border-radius: 8px; }
+.level b { font-size: 19px; color: #634553; }
+.level .no { font-size: 12px; }
+.level .best { color: #714e3f; }
+.level:hover, .btn:hover { box-shadow: 0 4px 0 #997c6a36; }
+.btn:focus-visible, .level:focus-visible, .cast-book summary:focus-visible { outline: 3px solid #835373; outline-offset: 2px; }
+.btn.sun, .btn.on, #hintN { color: #62464a; }
+.chip.name, .toast, #penalty { color: #fff9e9; }
+.btn, .chip { font-size: 17px; }
+.cast-book summary { color: #82536a; font-size: 18px; }
+.panel .win { color: #82536a !important; }
+.stats dd { color: #694951; }
+.fine { font-size: 14px; }
+.howto li { padding: 4px 10px; }
+@media (max-width: 560px) {
+  .btn, .chip { font-size: 15px; }
+  .level b { font-size: 17px; }
+  .level .no { font-size: 11px; }
+}

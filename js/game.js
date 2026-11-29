@@ -25,6 +25,13 @@
     set(k, v) { try { localStorage.setItem('kkok.' + k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경은 무시 */ } },
   };
   let soundOn = store.get('sound', true);
+  const music = $('#picnicMusic');
+  music.volume = 0.32;
+  function syncMusic() {
+    if (soundOn && mode === 'play' && st.theme?.id === 'picnic' && !st.done && !document.hidden) {
+      if (music.paused) music.play().catch(() => { /* Browser may require another user gesture. */ });
+    } else music.pause();
+  }
 
   /* ---------- 소리 ---------- */
   let ac = null;
@@ -103,6 +110,16 @@
     }
     drawConfetti();
   }
+  const effectImages = {};
+  for (const name of ['hint-ring', 'found-ring', 'miss-mark', 'lens-rim', 'confetti']) {
+    const image = new Image();
+    image.onload = () => { effectImages[name] = image; dirty = true; };
+    image.src = 'assets/ui/effects/' + name + '.svg';
+  }
+  function drawEffect(name, x, y, radius) {
+    const image = effectImages[name];
+    if (image) ctx.drawImage(image, x - radius, y - radius, radius * 2, radius * 2);
+  }
   const easeOut = k => 1 - Math.pow(1 - k, 3);
   function drawOverlays(now, z) {
     ctx.lineCap = 'round';
@@ -110,10 +127,11 @@
       if (now - hint.t0 > hint.dur || hint.target.found) hint = null;
       else {
         const r = hint.r * (1 + Math.sin(now / 220) * 0.035);
-        ctx.beginPath(); ctx.arc(hint.x, hint.y, r, 0, TAU);
-        ctx.fillStyle = 'rgba(255,210,63,.22)'; ctx.fill();
-        ctx.setLineDash([16 / z, 12 / z]); ctx.lineDashOffset = -now / 40 / z;
-        ctx.lineWidth = 4.5 / z; ctx.strokeStyle = '#ff8a00'; ctx.stroke(); ctx.setLineDash([]);
+        ctx.save();
+        ctx.translate(hint.x, hint.y);
+        ctx.rotate(now / 2400);
+        drawEffect('hint-ring', 0, 0, r);
+        ctx.restore();
         dirty = true;
       }
     }
@@ -123,17 +141,12 @@
       let r = Math.max(e.bx1 - e.bx0, e.by1 - e.by0) / 2 + 8;
       const age = (now - t.foundAt) / 450;
       if (age < 1) { r *= 1 + (1 - easeOut(age)) * 1.8; dirty = true; }
-      const lw = Math.max(2.6, 3.4 / z);
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU);
-      ctx.lineWidth = lw * 2; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-      ctx.lineWidth = lw; ctx.strokeStyle = '#ff3d6e'; ctx.stroke();
+      drawEffect('found-ring', cx, cy, r * 1.08);
     }
     marks = marks.filter(f => now - f.t0 < f.dur);
     for (const f of marks) {
       const s = 9 / z; ctx.globalAlpha = 1 - (now - f.t0) / f.dur;
-      ctx.beginPath(); ctx.moveTo(f.x - s, f.y - s); ctx.lineTo(f.x + s, f.y + s); ctx.moveTo(f.x + s, f.y - s); ctx.lineTo(f.x - s, f.y + s);
-      ctx.lineWidth = 7 / z; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-      ctx.lineWidth = 3.6 / z; ctx.strokeStyle = '#e8453c'; ctx.stroke();
+      drawEffect('miss-mark', f.x, f.y, s * 1.3);
       ctx.globalAlpha = 1; dirty = true;
     }
   }
@@ -148,15 +161,13 @@
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz });
     ctx.restore();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, TAU);
-    ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffd23f'; ctx.stroke();
+    drawEffect('lens-rim', mouse.x, mouse.y, R / .96);
   }
-  const CONF = ['#ffd23f', '#ff6b5e', '#19b5a5', '#6a4bc4', '#3bb8ea', '#ff9ec4'];
   function burst(sx, sy, n, spread) {
     if (reduceMotion) n = Math.ceil(n / 4);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * TAU, v = (0.4 + Math.random()) * spread;
-      confetti.push({ x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: Math.random() * TAU, vr: (Math.random() - 0.5) * 0.4, c: CONF[i % CONF.length], life: 60 + Math.random() * 50, w: 6 + Math.random() * 6 });
+      confetti.push({ x: sx, y: sy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: Math.random() * TAU, vr: (Math.random() - 0.5) * 0.4, tile: i % 6, life: 60 + Math.random() * 50, w: 6 + Math.random() * 6 });
     }
     dirty = true;
   }
@@ -166,7 +177,8 @@
     for (const p of confetti) {
       p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.vx *= 0.985; p.r += p.vr; p.life--;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.min(1, p.life / 20);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2); ctx.restore();
+      if (effectImages.confetti) ctx.drawImage(effectImages.confetti, p.tile * 16, 0, 16, 8, -p.w / 2, -p.w / 4, p.w, p.w / 2);
+      ctx.restore();
     }
     confetti = confetti.filter(p => p.life > 0 && p.y < vh + 30);
     dirty = true;
@@ -192,12 +204,20 @@
   const fmt = s => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
   const elapsed = () => st.done ? st.final : (performance.now() - st.t0 - st.pausedMs) / 1000 + st.penalty;
   const starsFor = (th, t) => t <= th.par ? 3 : t <= th.par * 2 ? 2 : 1;
-  const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  function showStars(element, count) {
+    element.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      const image = new Image();
+      image.src = 'assets/ui/result/star-' + (i < count ? 'filled' : 'empty') + '.svg';
+      image.alt = i === 0 ? '별 ' + count + '개' : '';
+      element.appendChild(image);
+    }
+  }
 
   let toastTimer = 0;
-  function toast(msg) {
+  function toast(msg, duration = 2600) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), duration);
   }
   function updateHud() {
     if (mode !== 'play') return;
@@ -211,35 +231,38 @@
     p.textContent = '+' + sec + '초'; c.classList.remove('penalty'); void c.offsetWidth; c.classList.add('penalty');
   }
 
-  function drawPortrait(cv, def, px) {
-    const d = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = cv.height = Math.round(px * d); cv.style.width = cv.style.height = px + 'px';
-    const c = cv.getContext('2d'); c.scale(d, d); c.lineJoin = c.lineCap = 'round';
-    const pool = SPRITE_IMG['targets/' + def.id], im = pool && pool[0];
-    if (im && im.ok) {
-      const k = Math.min(px * 0.9 / im.width, px * 0.9 / im.height);
-      c.imageSmoothingQuality = 'high';
-      c.drawImage(im, (px - im.width * k) / 2, (px - im.height * k) / 2, im.width * k, im.height * k);
-    } else { c.translate(px / 2, px * 0.9); c.scale(px / 64, px / 64); PROPS.sprite.draw(c, {}); }
+  function portrait(def, group, size, src) {
+    const image = el('img', 'portrait');
+    image.src = src || 'assets/ui/portraits/' + group + '/' + def.id + '.png';
+    image.alt = '';
+    image.width = image.height = size;
+    return image;
   }
   function buildTray() {
     const tray = $('#tray'); tray.innerHTML = '';
     for (const t of scene.targets) {
       const card = el('div', 'card'); card.dataset.id = t.id; card.title = t.desc;
-      const cv = el('canvas'); drawPortrait(cv, t.def, 68); card.appendChild(cv);
+      card.appendChild(portrait(t.def, 'tray', 68, 'assets/scenes/' + scene.theme.id + '/ui/tray/' + t.id + '.png'));
       card.appendChild(el('div', 'nm', t.name));
       tray.appendChild(card);
     }
   }
 
   function startLevel(th) {
+    if (!th.build && !sceneImages[th.id]) {
+      toast('피크닉 그림을 불러오지 못했어요. 새로고침해 주세요.');
+      return;
+    }
     initAudio();
     $('#loading').classList.remove('hidden');
     setTimeout(() => {
-      const sc = buildScene(th, (Math.random() * 2147483647) | 0);
+      const picnic = th.id === 'picnic' ? picnicEditor.readProject() : null;
+      const sc = buildScene(th, (Math.random() * 2147483647) | 0, picnic?.zones, picnic?.look);
       setScene(sc);
       mode = 'play';
       Object.assign(st, { theme: th, t0: performance.now(), pausedMs: 0, penalty: 0, misses: 0, hints: HINTS, hintsUsed: 0, done: false, final: 0 });
+      music.currentTime = 0;
+      syncMusic();
       marks = []; confetti = []; hint = null;
       buildTray();
       $('#tray').classList.remove('hidden'); INSET_B = $('#tray').offsetHeight + 28; calcMinZ();
@@ -253,6 +276,8 @@
   }
   function toTitle() {
     mode = 'title'; camAnim = null; hint = null; marks = []; confetti = [];
+    clearTimeout(toastTimer); $('#toast').classList.remove('show');
+    syncMusic();
     $('#hud').classList.add('hidden'); $('#tray').classList.add('hidden'); $('#result').classList.add('hidden');
     $('#title').classList.remove('hidden');
     refreshBest(); dirty = true;
@@ -270,8 +295,22 @@
       const d = Math.hypot(p.x - (e.bx0 + e.bx1) / 2, p.y - (e.by0 + e.by1) / 2);
       if (d < bd) { bd = d; best = t; }
     }
-    if (best) found(best, sx, sy);
-    else if (!onFound) {
+    if (best) { found(best, sx, sy); return; }
+    const stories = scene.stories || [];
+    const underPointer = stories.filter(({ ent: e }) =>
+      p.x >= e.bx0 && p.x <= e.bx1 && p.y >= e.by0 && p.y <= e.by1);
+    const story = underPointer.findLast(s => !s.seen) || underPointer.at(-1);
+    if (story) {
+      if (!story.seen) burst(sx, sy, 10, 2);
+      story.seen = true;
+      const count = stories.filter(s => s.seen).length;
+      const label = story.chapter || story.zone?.name || '그림 속 이야기';
+      toast(label + ' (' + count + '/' + stories.length + ') · ' + story.caption, 5800);
+      return;
+    }
+    const landmark = scene.ents.find(e => e.landmark && p.x >= e.bx0 && p.x <= e.bx1 && p.y >= e.by0 && p.y <= e.by1);
+    if (landmark) { toast(landmark.zone.name + ' · ' + landmark.zone.concept, 5800); return; }
+    if (!onFound) {
       st.misses++; st.penalty += MISS_SEC;
       marks.push({ x: p.x, y: p.y, t0: performance.now(), dur: 800 });
       sfx.miss(); flashPenalty(MISS_SEC); updateHud(); dirty = true;
@@ -301,6 +340,7 @@
   }
   function finish() {
     st.final = elapsed(); st.done = true;
+    syncMusic();
     const th = st.theme, stars = starsFor(th, st.final);
     const best = store.get('best.' + th.id, null), isBest = !best || st.final < best.t;
     if (isBest) store.set('best.' + th.id, { t: st.final, stars });
@@ -309,7 +349,7 @@
     for (let i = 0; i < 6; i++) setTimeout(() => burst(vw * (0.12 + i * 0.152), vh * 0.3, 26, 7), i * 130);
     setTimeout(() => {
       if (mode !== 'play' || !st.done) return;
-      $('#resStars').textContent = starStr(stars);
+      showStars($('#resStars'), stars);
       $('#resTime').textContent = fmt(st.final);
       $('#resMiss').textContent = st.misses + '번';
       $('#resHint').textContent = st.hintsUsed + '번';
@@ -318,7 +358,7 @@
       $('#resPar').textContent = '별 3개 기준 ' + fmt(th.par) + ' 이내 · 헛짚으면 +' + MISS_SEC + '초 · 힌트 +' + HINT_SEC + '초';
       const i = THEMES.indexOf(th), next = THEMES[i + 1];
       $('#btnNext').classList.toggle('hidden', !next);
-      if (next) $('#btnNext').textContent = '다음: ' + next.name + ' ▶';
+      if (next) $('#btnNext span').textContent = '다음: ' + next.name;
       $('#result').classList.remove('hidden');
       (next ? $('#btnNext') : $('#btnAgain')).focus();
     }, 1300);
@@ -379,7 +419,8 @@
   }
   function setSound(on) {
     soundOn = on; store.set('sound', on);
-    $('#btnSnd').textContent = on ? '🔊' : '🔇'; $('#btnSnd').setAttribute('aria-pressed', on);
+    syncMusic();
+    $('#btnSnd img').src = 'assets/ui/icons/sound-' + (on ? 'on' : 'off') + '.svg'; $('#btnSnd').setAttribute('aria-pressed', on);
   }
   window.addEventListener('keydown', e => {
     if (mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -411,6 +452,7 @@
   $('#btnAgain').addEventListener('click', () => startLevel(st.theme));
   $('#btnHome').addEventListener('click', toTitle);
   document.addEventListener('visibilitychange', () => {
+    syncMusic();
     if (document.hidden) st.hiddenAt = performance.now();
     else if (st.hiddenAt) { st.pausedMs += performance.now() - st.hiddenAt; st.hiddenAt = 0; }
   });
@@ -421,36 +463,35 @@
   function refreshBest() {
     for (const th of THEMES) {
       const b = store.get('best.' + th.id, null), e = document.querySelector('.level[data-id="' + th.id + '"] .best');
-      if (e) e.textContent = b ? starStr(b.stars) + '  ' + fmt(b.t) : '아직 기록 없음';
+      if (!e) continue;
+      if (b) {
+        showStars(e, b.stars);
+        e.append('  ' + fmt(b.t));
+      } else e.textContent = '아직 기록 없음';
     }
   }
   function buildTitle() {
     const cast = $('#cast');
     for (const def of CAST_LIST) {
-      const c = el('div', 'who'); const cv = el('canvas'); drawPortrait(cv, def, 92);
-      c.appendChild(cv); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
+      const c = el('div', 'who');
+      c.appendChild(portrait(def, 'cast', 92)); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
       cast.appendChild(c);
     }
     const levels = $('#levels');
     THEMES.forEach((th, i) => {
       const b = el('button', 'level'); b.type = 'button'; b.dataset.id = th.id;
       b.style.setProperty('--sw', th.swatch);
-      const cv = el('canvas', 'pv'); cv.width = 640; cv.height = 380; b.appendChild(cv);
+      const preview = el('img', 'pv');
+      preview.src = 'assets/scenes/' + th.id + '/ui/preview.png';
+      preview.alt = '';
+      b.appendChild(preview);
       b.appendChild(el('span', 'no', '스테이지 ' + (i + 1)));
       b.appendChild(el('b', null, th.name));
       b.appendChild(el('span', 'sub', th.sub));
       b.appendChild(el('span', 'best', ''));
       b.addEventListener('click', () => startLevel(th));
       levels.appendChild(b);
-      /* 미리보기는 한 장씩 천천히 그린다 */
-      setTimeout(() => {
-        const sc = buildScene(th, 1000 + i * 77);
-        const c = cv.getContext('2d'), k = cv.width / 760, vh2 = cv.height / k;
-        const x0 = sc.W * 0.5 - 380, y0 = sc.H * 0.6 - vh2 / 2;
-        c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
-        sc.paint(c, { x0, y0, x1: x0 + 760, y1: y0 + vh2 });
-        if (i === 0 && mode === 'title' && !scene) setScene(sc);
-      }, 60 + i * 120);
+      if (i === 0 && mode === 'title' && !scene) setScene(buildScene(th, 1000));
     });
     refreshBest();
   }
@@ -464,5 +505,5 @@
   setSound(soundOn);
   requestAnimationFrame(frame);
   $('#loading').classList.remove('hidden');
-  loadSprites(() => { $('#loading').classList.add('hidden'); buildTitle(); });
+  loadSprites(() => { $('#loading').classList.add('hidden'); buildTitle(); $('#editPicnic').disabled = !sceneImages.picnic; });
 })();

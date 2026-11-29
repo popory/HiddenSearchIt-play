@@ -47,8 +47,8 @@ const CAST_LIST = [
   mkT('mouse', '생쥐 재봉사', '커다란 귀에 빨간 실타래를 들었어요', 'char'),
   mkT('lanterncat', '등불 고양이', '노란 망토를 입고 등불을 들었어요', 'char'),
 ];
-function shuffledCast(rng) {
-  const cast = CAST_LIST.slice();
+function shuffledCast(rng, candidates = CAST_LIST) {
+  const cast = candidates.slice();
   for (let i = cast.length - 1; i > 0; i--) {
     const j = rng.int(0, i);
     [cast[i], cast[j]] = [cast[j], cast[i]];
@@ -144,12 +144,180 @@ Scene.prototype.addFlat = function (type, x, y, o) {
 const SPRITE_IMG = {};
 function spriteFile(key, i, n) { return 'assets/' + key + (n > 1 ? '_' + String(i + 1).padStart(2, '0') : '') + '.png'; }
 const sceneImages = {};
+// 600 × 400 좌표계. 사람·동물·이야기의 네 번째 값은 서 있는 캐릭터 키 대비
+// 전체 그림 높이(자세와 소품 포함)이고, 배경 소품은 직접 지정한 높이다.
+function figureHeight(y) { return 20 + 0.045 * y; }
+const beachLayers = [
+  ['people/gazebo-band', 110, 96, 1.04],
+  ['people/terrace-guests', 169, 32, 0.81],
+  ['people/walking-couple', 209, 91, 1],
+  ['people/small-bather', 332, 43, 0.83],
+  ['people/ball-player', 421, 55, 0.9],
+  ['people/shell-seller', 186, 181, 1],
+  ['people/pastry-seller', 99, 261, 1],
+  ['people/family', 207, 147, 1],
+  ['people/walking-boy', 237, 117, 0.92],
+  ['people/dancing-girls', 356, 150, 0.93],
+  ['people/castle-builders', 441, 157, 0.72],
+  ['people/seated-reader', 321, 117, 0.75],
+  ['people/hoop-boy', 285, 198, 0.92],
+  ['people/deckchair-reader', 287, 144, 0.79],
+  ['people/shell-collectors', 223, 231, 0.73],
+  ['people/net-fisher', 483, 65, 0.9],
+  ['people/wading-boy', 361, 35, 0.86],
+  ['people/seated-woman', 490, 257, 0.74],
+  ['people/picnic-couple', 533, 320, 0.78],
+  ['people/shell-children', 449, 367, 0.66],
+  ['people/striped-bather', 390, 49, 0.9],
+  ['people/basket-carrier', 170, 205, 1],
+  ['people/mother-child', 526, 191, 1],
+  ['people/sand-digger', 384, 182, 0.73],
+  ['props/shell-stall', 136, 195, 85],
+  ['props/fish-stall', 552, 190, 85],
+  ['props/pastry-cart', 43, 273, 83],
+  ['props/toy-cart', 564, 273, 61],
+  ['props/bathing-huts', 273, 83, 48],
+  ['props/blue-parasol', 286, 139, 52],
+  ['props/red-parasol', 383, 114, 47],
+  ['props/sandcastle', 463, 123, 46],
+  ['props/bicycle', 33, 187, 37],
+  ['props/telescope-display', 67, 327, 61],
+  ['props/ring-toss', 451, 234, 44],
+  ['props/picnic-blanket', 525, 318, 25],
+];
+const sceneLayers = {
+  picnic: [
+    ...picnicStoryZones.flatMap(zone => (zone.scenery || []).map(([name, dx, dy, size]) =>
+      [name, zone.x + dx, zone.y + dy, size])),
+  ],
+  beach: beachLayers,
+  plaza: [
+    ['people/brass-band', 201, 146, 1.1],
+    ['people/circle-dancers', 392, 148, 1.13],
+    ['people/hoop-boy', 261, 250, 0.92],
+    ['people/flower-seller', 151, 347, 1.35],
+    ['people/bench-couple', 272, 191, 1.12],
+    ['people/balloon-seller', 150, 180, 1.65],
+    ['people/painter', 119, 249, 1.23],
+    ['people/puppet-audience', 471, 217, 1.6],
+    ['people/baker', 403, 93, 1.48],
+    ['people/market-couple', 142, 109, 1],
+    ['people/basket-girl', 508, 350, 1],
+    ['people/organ-grinder', 541, 241, 1.08],
+    ['props/fruit-stall', 235, 100, 72],
+    ['props/bakery-stall', 372, 94, 64],
+    ['props/toy-stall', 526, 131, 76],
+    ['props/puppet-theatre', 494, 208, 77],
+    ['props/flower-cart', 102, 354, 97],
+    ['props/painting-easels', 82, 244, 51],
+    ['props/balloon-cart', 122, 185, 64],
+    ['props/street-organ', 530, 246, 34],
+    ['props/flower-buckets', 568, 367, 47],
+    ['props/market-barrow', 455, 76, 29],
+    ['props/park-bench', 270, 195, 30],
+    ['props/toy-sailboat', 364, 203, 11],
+  ],
+  snow: [
+    ['people/skating-pair', 417, 115, 1.02],
+    ['people/solo-skater', 466, 95, 1],
+    ['people/sled-child', 152, 294, 0.72],
+    ['people/woodcutter', 507, 316, 0.9],
+    ['people/snowball-thrower', 375, 238, 1],
+    ['people/snowman-builders', 217, 244, 0.96],
+    ['people/cocoa-vendor', 330, 199, 1.47],
+    ['people/knitwear-seller', 96, 311, 1.48],
+    ['people/winter-band', 518, 60, 1],
+    ['people/bridge-couple', 197, 66, 1.15],
+    ['people/scarf-family', 122, 227, 1],
+    ['people/snowball-picker', 401, 251, 0.79],
+    ['props/carousel', 134, 196, 94],
+    ['props/cocoa-stall', 310, 213, 77],
+    ['props/knitwear-stall', 54, 324, 85],
+    ['props/ski-rack', 514, 226, 52],
+    ['props/snowman', 222, 242, 46],
+    ['props/wood-cart', 472, 332, 37],
+    ['props/wooden-sled', 157, 301, 13],
+    ['props/winter-bench', 162, 268, 35],
+    ['props/pastry-stall', 406, 192, 57],
+    ['props/birdhouse', 439, 317, 51],
+    ['props/firewood-stack', 566, 318, 48],
+    ['props/pastry-cart', 301, 82, 25],
+  ],
+  camp: [
+    ['people/fisherman', 169, 95, 1.04],
+    ['people/bridge-family', 76, 167, 1.13],
+    ['people/picnic-family', 180, 216, 0.79],
+    ['people/camp-cook', 253, 184, 1.13],
+    ['people/kettle-tender', 319, 182, 1.12],
+    ['people/archer', 524, 91, 1],
+    ['people/botanist', 499, 192, 0.76],
+    ['people/birdwatcher', 451, 180, 1],
+    ['people/accordionist', 415, 66, 1],
+    ['people/net-child', 143, 128, 0.79],
+    ['people/woodcarver', 483, 308, 1.05],
+    ['people/basket-girl', 559, 154, 1],
+    ['props/ridge-tent', 208, 63, 44],
+    ['props/dining-canopy', 356, 66, 61],
+    ['props/bunting-tent', 352, 119, 54],
+    ['props/cooking-tripods', 275, 184, 60],
+    ['props/prep-table', 185, 173, 37],
+    ['props/archery-target', 568, 88, 28],
+    ['props/canoes', 75, 329, 58],
+    ['props/telescope', 463, 178, 44],
+    ['props/carving-table', 502, 320, 43],
+    ['props/drying-rack', 557, 356, 42],
+    ['props/picnic-blanket', 180, 220, 24],
+    ['props/log-circle', 348, 279, 47],
+  ],
+};
+const layerImages = {};
+const storyLayers = {
+  beach: [
+    ['hat-flight', 369, 270, 1.38, '밀짚모자가 날아간다! 갈매기는 챙을 물고, 아이는 리본 끝을 쫓아요.'],
+    ['bucket-crab', 116, 345, 0.78, '분명 여기 둔 양동이인데… 소라게가 새 집을 메고 걸어가요.'],
+    ['crab-king', 261, 230, 0.78, '모래성 첫 입주자는 왕관 쓴 게! 성을 지은 아이도 알현을 기다려요.'],
+  ],
+  plaza: [
+    ['bread-thief', 316, 247, 1, '빵집에서 가장 긴 바게트가 이동 중이에요. 네 발 달린 손님이 계산을 깜빡했네요!'],
+    ['tuba-nest', 175, 171, 1.1, '튜바를 불려는데 짹짹! 오늘 첫 곡은 나팔 속 아기 새들의 합창이에요.'],
+  ],
+  snow: [
+    ['carrot-snack', 281, 242, 0.93, '눈사람 코가 자꾸 짧아져요. 범인은 까치발을 든 토끼였어요!'],
+    ['sled-puppy', 350, 319, 0.97, '썰매 개가 썰매에 올라탔어요. 뒤따라오는 아이에게 운전을 맡겼나 봐요.'],
+  ],
+  camp: [
+    ['marshmallow', 240, 216, 0.79, '마시멜로를 한 번만 더 구우려 했는데… 너구리 시식단이 먼저 왔어요.'],
+    ['boot-frog', 411, 275, 0.83, '등산화 한 짝이 개굴개굴 울어요. 뒤집으니 초록 손님이 폴짝!'],
+  ],
+};
+
+function picnicObjects(zone) {
+  return zone.scenery.map(([art, dx, dy, scale, savedId]) => {
+    const x = zone.x + dx, y = zone.y + dy;
+    return { id: savedId || art + '@' + dx + ',' + dy, art, x, y, size: art.startsWith('animals/') ? figureHeight(y) * scale : scale };
+  });
+}
+
+function* sceneStories(id, zones = picnicStoryZones) {
+  if (id === 'picnic') {
+    for (const zone of zones) {
+      for (const event of zone.events) {
+        yield { ...event, zone, layout: event.layout, x: event.layout?.x ?? zone.x + event.dx, y: event.layout?.y ?? zone.y + event.dy };
+      }
+    }
+  } else {
+    for (const [image, x, y, scale, caption] of storyLayers[id] || []) {
+      yield { image, x, y, scale, caption };
+    }
+  }
+}
 /* 삽화에서 발을 디딜 수 있는 자리. 좌표는 600 × 400 미리보기 기준이다. */
 const sceneSpots = {
+  picnic: [[134,81],[171,69],[254,66],[299,62],[347,80],[373,54],[448,87],[494,131],[539,160],[398,117],[374,136],[254,121],[233,95],[172,120],[71,160],[155,178],[211,162],[245,207],[291,228],[337,203],[384,184],[417,209],[524,248],[496,313],[392,305],[319,333],[200,340],[170,228],[61,242],[293,279]],
   beach: [[78,111],[154,92],[217,89],[256,103],[328,118],[405,104],[509,121],[82,182],[217,169],[309,175],[360,157],[448,175],[582,202],[124,217],[261,230],[360,208],[441,243],[95,271],[170,301],[369,270],[486,307],[568,347],[416,356],[116,345]],
-  plaza: [[99,112],[163,106],[279,108],[346,108],[457,96],[89,177],[169,171],[217,156],[305,153],[383,167],[449,163],[549,179],[148,248],[208,218],[235,252],[316,247],[413,237],[503,227],[559,253],[196,291],[248,349],[461,305],[478,353],[170,374]],
-  snow: [[135,86],[226,81],[286,123],[360,80],[441,113],[509,138],[552,114],[81,203],[183,183],[223,177],[255,216],[361,213],[421,206],[478,224],[125,231],[205,253],[275,242],[349,258],[425,255],[510,250],[119,310],[195,337],[350,319],[445,344],[534,330]],
-  camp: [[148,110],[240,121],[275,83],[310,117],[408,91],[489,97],[551,117],[153,174],[215,174],[272,181],[324,186],[361,173],[457,183],[518,179],[165,220],[240,216],[323,222],[424,226],[462,208],[551,243],[185,275],[300,275],[411,275],[456,313],[511,329],[212,327]],
+  plaza: [[99,112],[157,110],[279,108],[346,108],[457,96],[89,177],[175,171],[217,156],[305,153],[383,167],[449,163],[549,179],[148,250],[208,218],[235,252],[316,247],[413,237],[503,227],[559,253],[196,291],[248,349],[461,305],[478,353],[170,374]],
+  snow: [[135,86],[226,81],[286,123],[360,80],[441,115],[509,138],[552,114],[81,203],[183,183],[223,177],[255,216],[363,205],[421,206],[478,226],[125,231],[205,253],[281,242],[349,258],[425,255],[510,250],[119,312],[195,337],[350,319],[445,344],[534,330]],
+  camp: [[148,102],[240,121],[275,83],[310,119],[408,91],[489,97],[551,117],[153,174],[215,174],[272,185],[324,186],[361,173],[457,183],[520,179],[165,220],[240,216],[323,222],[424,226],[462,216],[551,243],[185,275],[300,275],[411,275],[456,313],[511,329],[212,327]],
 };
 function loadPicture(url) {
   return new Promise(resolve => {
@@ -161,12 +329,28 @@ function loadPicture(url) {
 }
 async function loadSprites(done, base = '') {
   await Promise.all(THEMES.map(async th => {
-    const im = await loadPicture(base + 'assets/scenes/' + th.id + '.jpg');
+    const im = await loadPicture(base + 'assets/scenes/' + th.id + '/background.jpg');
     if (im.ok) sceneImages[th.id] = im;
   }));
-  const needsFallback = THEMES.some(th => !sceneImages[th.id]);
+  const needsFallback = THEMES.some(th => th.build && !sceneImages[th.id]);
+  await Promise.all(Object.entries(sceneLayers).flatMap(([id, layers]) => {
+    if (!sceneImages[id]) return [];
+    const names = new Set(layers.map(([name]) => name));
+    if (id === 'picnic') {
+      for (const zone of picnicStoryZones) for (const item of zone.landmarks) names.add('props/' + item.prop);
+    }
+    for (const event of sceneStories(id)) names.add('stories/' + event.image);
+    const theme = THEMES.find(th => th.id === id);
+    for (const def of theme.cast || CAST_LIST) names.add('targets/' + def.id);
+    for (const tid of theme.items) names.add('targets/' + tid);
+    return Array.from(names, async name => {
+      const key = id + '/' + name;
+      const im = await loadPicture(base + 'assets/scenes/' + key + '.png');
+      if (im.ok) layerImages[key] = im;
+    });
+  }));
   await Promise.all(Object.entries(window.ASSETS?.sprites || {}).map(async ([key, pool]) => {
-    if (!needsFallback && !key.startsWith('targets/')) return;
+    if (!needsFallback) return;
     SPRITE_IMG[key] = await Promise.all(pool.map((_, i) => loadPicture(base + spriteFile(key, i, pool.length))));
   }));
   done();
@@ -326,6 +510,16 @@ Scene.prototype.forestBand = function (snow) {
 
 /* ---------- 그리기 ---------- */
 function drawEnt(ctx, e) {
+  if (e.art) {
+    if (e.flip) {
+      ctx.save();
+      ctx.translate(e.bx1, e.by0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(e.art, 0, 0, e.bx1 - e.bx0, e.by1 - e.by0);
+      ctx.restore();
+    } else ctx.drawImage(e.art, e.bx0, e.by0, e.bx1 - e.bx0, e.by1 - e.by0);
+    return;
+  }
   const im = e.sp && SPRITE_IMG[e.sp] && SPRITE_IMG[e.sp][e.si];
   if (im && im.ok) {
     const b = window.ASSETS.sprites[e.sp][e.si], s = e.s || 1;
@@ -339,18 +533,77 @@ function drawEnt(ctx, e) {
   PROPS[e.type].draw(ctx, e);
   ctx.restore();
 }
+const picnicLookDefault = Object.freeze({ saturation: 100, brightness: 100, animalShadow: 100, propShadow: 100 });
+let picnicShadow;
+const picnicSilhouettes = new WeakMap();
+function picnicSilhouette(art) {
+  let stamp = picnicSilhouettes.get(art);
+  if (stamp) return stamp;
+  // Keep a soft, low-resolution alpha mask for each sprite; reuse it at every zoom level.
+  stamp = document.createElement('canvas');
+  const scale = 72 / Math.max(art.naturalWidth, art.naturalHeight);
+  stamp.width = Math.ceil(art.naturalWidth * scale) + 4;
+  stamp.height = Math.ceil(art.naturalHeight * scale) + 4;
+  const g = stamp.getContext('2d');
+  g.filter = 'blur(1px)';
+  g.drawImage(art, 2, 2, stamp.width - 4, stamp.height - 4);
+  g.filter = 'none';
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = '#4c5144'; g.fillRect(0, 0, stamp.width, stamp.height);
+  picnicSilhouettes.set(art, stamp);
+  return stamp;
+}
+function paintPicnicShadows(ctx, sc, v) {
+  if (!picnicShadow) {
+    picnicShadow = document.createElement('canvas');
+    picnicShadow.width = 96; picnicShadow.height = 96;
+    const brush = picnicShadow.getContext('2d');
+    const fade = brush.createRadialGradient(48, 48, 0, 48, 48, 48);
+    fade.addColorStop(0, 'rgba(65, 57, 45, .54)');
+    fade.addColorStop(.48, 'rgba(72, 64, 45, .30)');
+    fade.addColorStop(1, 'rgba(72, 64, 45, 0)');
+    brush.fillStyle = fade; brush.fillRect(0, 0, 96, 96);
+  }
+  // Paint onto the ground before any sprites, including when drawing the magnifier.
+  ctx.save();
+  const alpha = ctx.globalAlpha;
+  for (const e of sc.ents) {
+    if (!e.art) continue;
+    const strength = e.isShadowProp ? sc.look.propShadow : sc.look.animalShadow;
+    if (!strength) continue;
+    const width = e.bx1 - e.bx0, height = e.by1 - e.by0;
+    const w = width * .75, h = Math.min(w * .26, height * .16);
+    const left = e.x - w * .5, top = e.by1 - h * .65;
+    if (e.bx1 + height * .30 < v.x0 || e.bx0 > v.x1 || e.by1 + height * .13 < v.y0 || top > v.y1) continue;
+    ctx.save();
+    ctx.globalAlpha = alpha * strength * .00145;
+    ctx.translate(e.x, e.by1);
+    ctx.transform(e.flip ? -1 : 1, 0, -.30, -.13, 0, 0);
+    ctx.drawImage(picnicSilhouette(e.art), -width / 2, -height, width, height);
+    ctx.restore();
+    ctx.globalAlpha = alpha * strength / 235;
+    ctx.drawImage(picnicShadow, left, top, w, h);
+  }
+  ctx.restore();
+}
 /* v = 보이는 월드 영역 {x0,y0,x1,y1} — 밖에 있는 것은 건너뛴다 */
 Scene.prototype.paint = function (ctx, v) {
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, this.W, this.H); ctx.clip();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  if (this.backdrop) ctx.drawImage(this.backdrop, 0, 0, this.W, this.H);
+  if (this.backdrop) {
+    ctx.save();
+    if (this.look && (this.look.saturation !== 100 || this.look.brightness !== 100))
+      ctx.filter = 'saturate(' + this.look.saturation + '%) brightness(' + this.look.brightness + '%)';
+    ctx.drawImage(this.backdrop, 0, 0, this.W, this.H); ctx.restore();
+  }
   else this.theme.ground(ctx, this);
   for (const f of this.flats) {
     if (f.x + f.r < v.x0 || f.x - f.r > v.x1 || f.y + f.r < v.y0 || f.y - f.r > v.y1) continue;
     ctx.save(); ctx.translate(f.x, f.y); if (f.rot) ctx.rotate(f.rot);
     FLATS[f.type](ctx, f); ctx.restore();
   }
+  if (this.backdrop && this.theme.id === 'picnic') paintPicnicShadows(ctx, this, v);
   for (const e of this.ents) {
     if (e.bx1 < v.x0 || e.bx0 > v.x1 || e.by1 < v.y0 || e.by0 > v.y1) continue;
     drawEnt(ctx, e);
@@ -809,6 +1062,11 @@ const THEMES = [
       }
     },
   },
+  {
+    id: 'picnic', name: '꽃송이 동물 피크닉', sub: '사과 과수원에 모인 숲속 친구들', W: 1536, H: 1024, par: 300, swatch: '#e5a8b7',
+    cast: CAST_LIST.filter(def => ['rabbit', 'fox', 'hedgehog', 'otter', 'badger', 'squirrel', 'frog', 'owl', 'mouse', 'lanterncat'].includes(def.id)),
+    items: ['apple', 'acorn', 'teacup', 'book'],
+  },
 ];
 
 /* ============================================================
@@ -908,25 +1166,76 @@ function fillCrowd(sc) {
   }
 }
 
-function buildScene(theme, seed) {
+function addImageLayer(sc, name, x, y, height) {
+  const art = layerImages[sc.theme.id + '/' + name];
+  if (!art) return null;
+  const width = height * art.naturalWidth / art.naturalHeight;
+  const ent = { art, x, y, bx0: x - width / 2, bx1: x + width / 2, by0: y - height, by1: y };
+  sc.ents.push(ent);
+  return ent;
+}
+
+function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefault) {
   const sc = new Scene(theme, seed);
   if (sceneImages[theme.id] && !window.COLLECT) {
     sc.backdrop = sceneImages[theme.id];
     sc.W = sc.backdrop.naturalWidth;
     sc.H = sc.backdrop.naturalHeight;
-    const spots = sceneSpots[theme.id].slice();
-    const cast = shuffledCast(sc.rng);
+    if (theme.id === 'picnic') {
+      sc.look = look;
+      for (const zone of zones) for (const item of zone.landmarks) {
+        const ent = addImageLayer(sc, 'props/' + item.prop, item.x * sc.W / 600, item.y * sc.H / 400, item.size * sc.H / 400);
+        if (ent) { ent.landmark = item; ent.zone = zone; ent.isShadowProp = true; }
+      }
+      for (const zone of zones) for (const obj of zone.objects || picnicObjects(zone)) {
+        const ent = addImageLayer(sc, obj.art, obj.x * sc.W / 600, obj.y * sc.H / 400, obj.size * sc.H / 400);
+        if (ent) { ent.editObject = obj; ent.zone = zone; ent.isShadowProp = obj.art.startsWith('props/'); }
+      }
+    }
+    const layers = theme.id === 'picnic' ? [] : sceneLayers[theme.id] || [];
+    for (const [name, anchorX, anchorY, size] of layers) {
+      const x = anchorX * sc.W / 600, y = anchorY * sc.H / 400;
+      const height = name.startsWith('props/') ? size : figureHeight(anchorY) * size;
+      addImageLayer(sc, name, x, y, height * sc.H / 400);
+    }
+    const occupied = new Set();
+    sc.stories = [];
+    for (const { image, x, y, scale, zone, caption, chapter, layout } of sceneStories(theme.id, zones)) {
+      const height = layout?.size ?? figureHeight(y) * scale;
+      const ent = addImageLayer(sc, 'stories/' + image, x * sc.W / 600, y * sc.H / 400, height * sc.H / 400);
+      if (ent) {
+        sc.stories.push({ ent, zone, caption, chapter, seen: false });
+        if (layout) { ent.editObject = layout; ent.zone = zone; }
+        // Reserve the original story spots even when a custom layout moves the artwork.
+        if (!layout || layout.baseX != null) occupied.add((layout?.baseX ?? x) + ',' + (layout?.baseY ?? y));
+      }
+    }
+    const spots = sceneSpots[theme.id].filter(([x, y]) => !occupied.has(x + ',' + y));
+    const cast = shuffledCast(sc.rng, theme.cast);
     const targets = cast.slice(0, SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
     const visitors = cast.slice(SEARCH_CAST_COUNT, SEARCH_CAST_COUNT + 6);
     for (const def of targets.concat(visitors)) {
       const [[x, y]] = spots.splice(Math.floor(sc.rng() * spots.length), 1);
-      const s = sc.W / 600 * (0.25 + 0.0007 * y);
+      const charHeight = figureHeight(y) * sc.H / 400;
+      const box = window.ASSETS?.sprites['targets/' + def.id]?.[0] || PROPS.sprite.box;
+      const s = def.kind === 'char' ? charHeight / (box[3] - box[1]) : sc.W / 600 * (0.25 + 0.0007 * y);
       const ent = sc.addProp('sprite', x * sc.W / 600, y * sc.H / 400, {
         tid: def.id, isTarget: targets.includes(def), s, flip: def.kind === 'char' && sc.rng.chance(0.5),
       });
+      const art = layerImages[theme.id + '/targets/' + def.id];
+      if (art) {
+        ent.isShadowProp = def.kind !== 'char';
+        const size = Math.max(ent.bx1 - ent.bx0, ent.by1 - ent.by0);
+        const ratio = def.kind === 'char' ? charHeight / art.naturalHeight : size / Math.max(art.naturalWidth, art.naturalHeight);
+        ent.art = art;
+        ent.bx0 = ent.x - art.naturalWidth * ratio / 2;
+        ent.bx1 = ent.x + art.naturalWidth * ratio / 2;
+        ent.by0 = ent.y - art.naturalHeight * ratio;
+        ent.by1 = ent.y;
+      }
       if (ent.isTarget) sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, found: false, foundAt: 0 });
     }
-    sc.ents.sort((a, b) => a.y - b.y);
+    sc.ents.sort((a, b) => Number(!!b.landmark) - Number(!!a.landmark) || a.y - b.y);
     return sc;
   }
   theme.build(sc);
