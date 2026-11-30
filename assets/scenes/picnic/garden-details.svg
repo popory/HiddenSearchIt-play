@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1200" viewBox="0 0 600 400">
+  <defs>
+    <g id="garland">
+      <path d="M0 0 Q20 12 44 1" fill="none" stroke="#694e3e" stroke-width="1.1"/>
+      <path d="M0 -.35 Q20 11.4 44 .65" fill="none" stroke="#f5dfad" stroke-width=".5"/>
+    </g>
+    <g id="track" fill="#926c48" stroke="#ebcba1" stroke-width=".33">
+      <path d="M-1.5 .8 Q-.7 -1 .2 -.8 Q2.3 .3 1.5 1.3 Q.8 1.9 0 1.55 Q-1.9 2 -1.5 .8Z"/>
+      <ellipse cx="-1.55" cy="-.8" rx=".55" ry=".78" transform="rotate(-14)"/>
+      <ellipse cx="-.2" cy="-1.8" rx=".58" ry=".82"/><ellipse cx="1.2" cy="-1.25" rx=".56" ry=".76" transform="rotate(15)"/>
+    </g>
+    <g id="petal">
+      <path d="M-2 -.2 Q-2.2 -1.8 -.6 -1.35 Q.1 -2.1 1.1 -1.55 Q2.4 -.45 1.2 .55 Q.2 1.25 -1 1.15Z" fill="#dc8691" stroke="#aa6867" stroke-width=".24"/>
+      <path d="M-1.55 -.55 Q-.8 -.7 -.1 -.25" fill="none" stroke="#ffdad1" stroke-width=".45"/>
+    </g>
+    <g id="bells">
+      <g fill="none" stroke="#526d48" stroke-width=".65">
+        <path d="M0 0 Q-2 -6 -1 -12 Q.2 -15 2 -13 M-1 -8 Q-4 -11 -5 -8 M-.8 -9 Q1 -11 3 -9"/>
+      </g>
+      <g fill="#c7aff5" stroke="#63578f" stroke-width=".35">
+        <path d="M1 -13 Q3 -15 3.6 -11 L4.4 -10 Q3.3 -9.4 2.7 -10 Q2 -9 1.2 -10 Q.4 -9.8 .2 -10.4Z"/>
+        <path d="M-6 -8 Q-5.6 -10 -4.2 -8 L-3 -5.8 Q-4 -5.4 -4.5 -6 Q-5 -5 -5.7 -5.8 L-6.8 -5.7Z"/>
+        <path d="M2 -9 Q3 -10.4 4 -8.8 L5.5 -6.8 Q4.5 -6 3.8 -6.6 Q3.3 -6 2.7 -6.4 L1.7 -6.2Z"/>
+      </g>
+      <path d="M0 0 Q-5 -.9 -6 -5 Q-2.5 -4.3 0 0 M0 0 Q1 -5 5 -6 Q4 -2.1 0 0" fill="#63825a" stroke="#4f7046" stroke-width=".35"/>
+    </g>
+  </defs>
+  <use xlink:href="#garland" transform="translate(186 16) scale(1.04 1.04)"/>
+  <use xlink:href="#garland" transform="translate(232 17) scale(.95 1.03)"/>
+  <use xlink:href="#garland" transform="translate(462 17) scale(1.14 1.06)"/>
+  <g opacity=".96">
+    <use xlink:href="#bells" transform="translate(69 153) rotate(-13) scale(1.24)"/>
+    <use xlink:href="#bells" transform="translate(76 152) rotate(15) scale(.99)"/>
+    <use xlink:href="#bells" transform="translate(58 210) rotate(8) scale(1.08)"/>
+    <use xlink:href="#bells" transform="translate(88 305) rotate(-11) scale(1.35)"/>
+    <use xlink:href="#bells" transform="translate(95 306) rotate(14) scale(1.12)"/>
+  </g>
+  <!-- 돌바닥에 눌러 그린 분필은 가느다란 덧선을 겹쳐 질감을 낸다. -->
+  <g transform="translate(280 85) matrix(1.2 -.27 .51 .68 0 0)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m2 1 13 -.5 .5 12.6 -14 .8Z" fill="#d88078" fill-opacity=".68" stroke="#fff2d3" stroke-width="2"/>
+    <path d="m-6 14 28 -.8 1 12.5 -29 1Z m14 .2 .4 12.4" fill="#62aaa3" fill-opacity=".67" stroke="#fff3dc" stroke-width="2"/>
+    <path d="m1 27 15 -.4 .4 12.5 -15.8 .9Z" fill="#dfa958" fill-opacity=".70" stroke="#fff3d6" stroke-width="2"/>
+    <path d="m1 40 q6 16 15 -.8" fill="#d889a0" fill-opacity=".68" stroke="#fff4d9" stroke-width="2"/>
+    <path d="m6 5 2 -1 .2 6 m-10 8 q4 -4 5 -.3 q.4 1 -4 4.5 l5 -.2 m11 -5.5 q6 -2 3 1.6 q4 .8 -.3 3.8 l-2 .1 m-7 8 -3 4 6 -.2 m-2 -4.3 .2 7" stroke="#845453" opacity=".94" stroke-width="1.7"/>
+    <path d="m.5 1.4 -.1 10.6 m-5.9 15.7 9 -.3 m12.2 1.7 .4 8.4" stroke="#fcf8e3" stroke-width=".65"/>
+  </g>
+  <g opacity=".7">
+    <use xlink:href="#track" transform="translate(347 390) rotate(29) scale(1.18)"/>
+    <use xlink:href="#track" transform="translate(356 384) rotate(18)"/>
+    <use xlink:href="#track" transform="translate(355 376) rotate(32)"/>
+    <use xlink:href="#track" transform="translate(367 369) rotate(38)"/>
+    <use xlink:href="#track" transform="translate(370 361) rotate(42) scale(.9)"/>
+    <use xlink:href="#track" transform="translate(380 355) rotate(32) scale(.8)"/>
+  </g>
+  <g opacity=".92">
+    <use xlink:href="#petal" transform="translate(523 51) rotate(24)"/>
+    <use xlink:href="#petal" transform="translate(520 55) rotate(-22) scale(.7)"/>
+    <use xlink:href="#petal" transform="translate(508 61) rotate(-36)"/>
+    <use xlink:href="#petal" transform="translate(516 69) rotate(55) scale(.8)"/>
+    <use xlink:href="#petal" transform="translate(535 80) rotate(-29) scale(.9)"/>
+    <use xlink:href="#petal" transform="translate(543 84) rotate(18)"/>
+  </g>
+</svg>

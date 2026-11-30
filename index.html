@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>꼭꼭 숨어라! — 북적북적 숨은그림찾기</title>
 <link rel="icon" href="assets/ui/favicon.svg">
-<link rel="stylesheet" href="style.css?v=d226dd36c3">
+<link rel="stylesheet" href="style.css?v=5394d814c0">
 <link rel="stylesheet" href="assets/ui/skin.css?v=889e5a35d8">
 </head>
 <body>
@@ -17,9 +17,11 @@
   <button id="btnMenu" class="btn" type="button" aria-label="메뉴로 돌아가기"><img class="ui-icon" src="assets/ui/icons/menu.svg" alt=""> <span class="lbl">메뉴</span></button>
   <div id="lvName" class="chip name"></div>
   <div class="spacer"></div>
+  <button id="btnDone" class="btn sun hidden" type="button">마치기</button>
   <div id="timeChip" class="chip time" title="걸린 시간"><span aria-hidden="true"><img class="ui-icon" src="assets/ui/icons/timer.svg" alt=""></span><b id="time">00:00</b><i id="penalty"></i></div>
   <div id="countChip" class="chip" title="찾은 개수"><span aria-hidden="true"><img class="ui-icon" src="assets/ui/icons/count.svg" alt=""></span><b id="count">0 / 12</b></div>
-  <button aria-label="힌트" id="btnHint" class="btn sun" type="button" title="힌트 (H) · 쓰면 +10초"><img class="ui-icon" src="assets/ui/icons/hint.svg" alt=""> <span class="lbl">힌트</span> <b id="hintN">3</b></button>
+  <button id="storyChip" class="chip hidden" type="button" title="구경 수첩 열기" aria-label="구경 수첩"><span aria-hidden="true">📖</span><b id="storyN">0 / 0</b></button>
+  <button aria-label="힌트" id="btnHint" class="btn sun" type="button" title="힌트 (H)"><img class="ui-icon" src="assets/ui/icons/hint.svg" alt=""> <span class="lbl">힌트</span> <b id="hintN">3</b></button>
   <button aria-label="돋보기" id="btnLens" class="btn" type="button" aria-pressed="false" title="돋보기 (M)"><img class="ui-icon" src="assets/ui/icons/lens.svg" alt=""> <span class="lbl">돋보기</span></button>
   <button id="btnSnd" class="btn" type="button" aria-pressed="true" aria-label="소리 켜기/끄기"><img class="ui-icon" src="assets/ui/icons/sound-on.svg" alt=""></button>
   <div class="zoom">
@@ -31,6 +33,7 @@
 
 <!-- 찾아야 할 목록 -->
 <div id="tray" class="tray hidden" aria-label="찾아야 할 목록"></div>
+<div id="notebook" class="notebook hidden" aria-label="구경 수첩"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="loading" class="loading hidden">그림 그리는 중…</div>
 
@@ -44,6 +47,10 @@
         <button id="playPicnic" class="btn sun" type="button" style="margin-top:10px" disabled>꽃송이 동물 피크닉 시작</button>
       </div>
     </header>
+    <div id="resumeRow" class="hidden">
+      <button id="btnResume" class="btn sun" type="button">이어하기</button>
+      <button id="btnRestart" class="btn" type="button">처음부터</button>
+    </div>
 
     <h2>어디로 떠날까요?</h2>
     <div id="levels" class="levels"></div>
@@ -60,24 +67,28 @@
       <li><b>클릭</b> 친구를 찾거나 재미있는 장면을 눌러 이야기를 읽어요.</li>
       <li><b>H</b> 힌트 · <b>M</b> 돋보기</li>
     </ul>
-    <p class="fine">시작할 때마다 찾을 친구들이 달라져요. 헛짚으면 5초가 더해집니다.</p>
+    <p class="fine">시작할 때마다 찾을 친구들이 달라져요. 시간 제한은 없으니 천천히 구경하세요. 이야기를 많이 볼수록 별이 늘어요.</p>
   </div>
 </section>
 
 <dialog id="picnicEditor" aria-labelledby="editorTitle">
   <h2 id="editorTitle">피크닉 구역 편집</h2>
+  <div class="editor-workspace">
+    <div>
   <div class="editor-grid">
     <div>
-      <canvas id="zoneMap" width="900" height="600" aria-label="피크닉 배치 미리보기"></canvas>
+      <div class="zone-preview"><canvas id="zoneMap" width="900" height="600" aria-label="피크닉 배치 미리보기"></canvas><canvas id="zoneLeaves" aria-hidden="true"></canvas></div>
       <fieldset id="picnicLook">
-        <legend>피크닉 색감과 그림자</legend>
-        <label>배경 채도 <input id="saturation" type="range" min="0" max="200" value="100"><output for="saturation">100%</output></label>
-        <label>배경 밝기 <input id="brightness" type="range" min="50" max="150" value="100"><output for="brightness">100%</output></label>
-        <label>캐릭터 그림자 <input id="animalShadow" type="range" min="0" max="200" value="100"><output for="animalShadow">100%</output></label>
-        <label>프랍 그림자 <input id="propShadow" type="range" min="0" max="200" value="100"><output for="propShadow">100%</output></label>
+        <legend>피크닉 그림자</legend>
+        <label hidden>배경 채도 <input id="saturation" type="range" min="100" max="100" value="100"><output for="saturation">100%</output></label>
+        <label hidden>배경 밝기 <input id="brightness" type="range" min="100" max="100" value="100"><output for="brightness">100%</output></label>
+        <label class="look-toggle">캐릭터 그림자 <input id="animalShadowOn" type="checkbox" checked><span>켜짐</span>
+          <input id="animalShadow" type="range" min="0" max="100" step="100" value="100" hidden><output for="animalShadow" hidden>100%</output></label>
+        <label class="look-toggle">소품 그림자 <input id="propShadowOn" type="checkbox" checked><span>켜짐</span>
+          <input id="propShadow" type="range" min="0" max="100" step="100" value="100" hidden><output for="propShadow" hidden>100%</output></label>
         <div class="editor-actions">
-          <button type="button" class="btn" id="lookCompare" aria-pressed="false">조정 전 보기</button>
-          <button type="button" class="btn" id="lookReset">색감·그림자 기본값</button>
+          <button type="button" class="btn" id="lookCompare" aria-pressed="false" hidden>조정 전 보기</button>
+          <button type="button" class="btn" id="lookReset" hidden>그림자 기본값</button>
         </div>
       </fieldset>
       <p>동물이나 소품을 끌어 옮기세요. 선택 테두리 위쪽의 둥근 손잡이를 끌면 크기가 바뀌어요. 겹친 개체는 목록에서 고를 수 있어요.</p>
@@ -86,6 +97,17 @@
       <label>편집할 구역<select id="zoneChoice"></select></label>
       <label>구역 이름<input id="zoneName" maxlength="32"></label>
       <label>이야기 콘셉트<textarea id="zoneConcept" maxlength="200" rows="2"></textarea></label>
+      <details id="autoPanel">
+        <summary>구역 자동 채우기</summary>
+        <p>큰 틀만 정하면 동물과 소품을 알아서 놓아요. 미리보기의 빈 곳을 누르면 그곳이 중심이 돼요.</p>
+        <label>동물 수 <input id="autoCount" type="range" min="0" max="30" value="20"><output for="autoCount">20마리</output></label>
+        <label>가로 범위 <input id="autoWidth" type="range" min="40" max="300" value="120"><output for="autoWidth">120</output></label>
+        <label>세로 범위 <input id="autoHeight" type="range" min="30" max="200" value="80"><output for="autoHeight">80</output></label>
+        <div class="editor-actions">
+          <button type="button" class="btn" id="autoUndo" disabled>자동 배치 전으로</button>
+          <button type="button" class="btn sun" id="autoRun">다시 뽑기</button>
+        </div>
+      </details>
       <label>편집할 사건<select id="zoneEvent"></select></label>
       <label>발견하면 보이는 문장<textarea id="zoneCaption" maxlength="220" rows="2"></textarea></label>
       <div class="editor-row">
@@ -106,6 +128,7 @@
         <label>세로 위치<input id="zoneY" type="number" min="0" max="400"></label>
         <label>높이<input id="zoneSize" type="number" min="4" max="120" step="any"></label>
       </div>
+      <label>앞뒤 순서 보정 (앞 + / 뒤 −)<input id="zoneDepth" type="number" min="-400" max="400" step="1"></label>
     </div>
   </div>
   <details id="seriesPanel" class="editor-fields">
@@ -125,6 +148,14 @@
       <button type="button" class="btn" id="seriesDelete">연작 삭제</button>
     </div>
   </details>
+    </div>
+<aside id="picturePicker" aria-labelledby="pictureTitle">
+  <div class="picture-heading"><h2 id="pictureTitle">그림 선택</h2><button type="button" class="btn" id="pictureReturn">편집 항목으로</button></div>
+  <input id="pictureSearch" type="search" aria-label="그림 검색" placeholder="이름이나 내용으로 검색">
+  <div id="pictureChoices"></div>
+  <p id="pictureEmpty" role="status" hidden>검색 결과가 없어요.</p>
+</aside>
+  </div>
   <p id="zoneStatus" role="status">저장하면 이 브라우저의 피크닉 게임에 적용돼요.</p>
   <div class="editor-actions">
     <button type="button" class="btn" id="zoneReset">이 구역 기본값</button>
@@ -132,12 +163,7 @@
     <button type="button" class="btn sun" id="zoneSave">저장</button>
   </div>
 </dialog>
-<dialog id="picturePicker" aria-labelledby="pictureTitle">
-  <div class="picture-heading"><h2 id="pictureTitle">그림 선택</h2><button type="button" class="btn" id="pictureClose">닫기</button></div>
-  <input id="pictureSearch" type="search" aria-label="그림 검색" placeholder="이름이나 내용으로 검색">
-  <div id="pictureChoices"></div>
-  <p id="pictureEmpty" role="status" hidden>검색 결과가 없어요.</p>
-</dialog>
+
 
 <!-- 결과 -->
 <section id="result" class="screen dim hidden" role="dialog" aria-modal="true" aria-labelledby="resTitle">
@@ -145,26 +171,29 @@
     <h2 id="resTitle" class="win">모두 찾았다!</h2>
     <div id="resStars" class="stars"></div>
     <dl class="stats">
-      <div><dt>기록</dt><dd id="resTime">00:00</dd></div>
+      <div><dt>걸린 시간</dt><dd id="resTime">00:00</dd></div>
       <div><dt>헛짚음</dt><dd id="resMiss">0번</dd></div>
       <div><dt>힌트</dt><dd id="resHint">0번</dd></div>
     </dl>
     <p id="resBest" class="bestline"></p>
+    <p id="resStory" class="storyline hidden"></p>
     <p id="resPar" class="fine"></p>
     <div class="actions">
       <button id="btnNext" class="btn sun big" type="button"><span>다음 스테이지</span> <img class="ui-icon" src="assets/ui/icons/next.svg" alt=""></button>
+      <button id="btnBrowse" class="btn big hidden" type="button">이야기 더 둘러보기</button>
       <button id="btnAgain" class="btn big" type="button"><img class="ui-icon" src="assets/ui/icons/replay.svg" alt=""> 다시 찾기</button>
       <button id="btnHome" class="btn big" type="button"><img class="ui-icon" src="assets/ui/icons/home.svg" alt=""> 메뉴</button>
     </div>
   </div>
 </section>
 
-<script src="assets/manifest.js?v=b82bba164f"></script>
 <script src="js/core.js?v=1b425aea38"></script>
 <script src="js/props.js?v=a9fae306ab"></script>
-<script src="assets/scenes/picnic/stories/zones.js?v=3a86ae1281"></script>
-<script src="js/themes.js?v=b3594e0f14"></script>
-<script src="js/picnic-editor.js?v=0a3a30ab1f"></script>
-<script src="js/game.js?v=3ec174e971"></script>
+<script src="assets/scenes/picnic/stories/zones.js?v=ab3d965744"></script>
+<script src="assets/scenes/picnic/stories/bystanders.js?v=a0abc0bd7d"></script>
+<script src="assets/scenes/depth.js?v=26d79ec806"></script>
+<script src="js/themes.js?v=03882c7840"></script>
+<script src="js/picnic-editor.js?v=f7f01254dc"></script>
+<script src="js/game.js?v=4bb089ef65"></script>
 </body>
 </html>
