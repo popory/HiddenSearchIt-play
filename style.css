@@ -46,11 +46,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hud > * { pointer-events: auto; flex: 0 0 auto; }
 .hud .spacer { flex: 1 1 0; pointer-events: none; }
 .chip.name { background: var(--ink); color: var(--paper); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.short-title { display: none; }
+#lvName:enabled, button.card { cursor: pointer; }
+button.card { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+#fieldNote { width: min(330px, 88vw); box-sizing: border-box; padding: 20px; border: 1px solid #bcab8c; border-radius: 16px; color: #423827; background: #fff8e9; text-align: center; }
+#fieldNote::backdrop { background: rgb(33 46 35 / 48%); }
+#fieldNote h2 { font-size: 1.15rem; }
+#fieldNote p { line-height: 1.55; }
+#notePicture { width: 100%; height: min(148px, 26vh); object-fit: contain; }
+#spotPreview { position: relative; width: min(100%, 240px); aspect-ratio: 100 / 65; margin: 0 auto; overflow: hidden; border-radius: 12px; background: #e5ecd0; }
+#spotPreview img { position: absolute; transform: translateX(-50%); }
+@media (max-width: 760px) {
+  .picnic-play .chip.name:enabled { display: inline-flex; }
+  #lvName:enabled .full-title { display: none; }
+  #lvName:enabled .short-title { display: inline; }
+}
 .chip.time { position: relative; }
 .chip.time b, #count { font-variant-numeric: tabular-nums; }
 .chip.time b { min-width: 50px; text-align: center; }
 #penalty { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px); font-style: normal; font-size: 14px; font-weight: 900; color: #fff; background: var(--coral); border: 2px solid var(--ink); border-radius: 9px; padding: 1px 8px; opacity: 0; pointer-events: none; }
 .chip.penalty { animation: shake .35s; }
+#acornChip b { min-width: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+#acornChip.empty { background: #f3d9c9; }
+#acornChip.empty img { filter: grayscale(.8) opacity(.6); }
 .chip.penalty #penalty { animation: rise 1.1s ease-out; }
 #hintN { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: var(--ink); color: var(--sun); font-size: 13px; }
 .zoom { display: flex; }
@@ -68,7 +86,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tray::-webkit-scrollbar { display: none; }
 .card { position: relative; flex: 0 0 auto; width: 88px; text-align: center; }
-.card .portrait { display: block; margin: 0 auto; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; transition: filter .3s; }
+.card .portrait { display: block; margin: 0 auto; object-fit: contain; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; transition: filter .3s; }
 .card .nm { margin-top: 5px; font-size: 13px; font-weight: 800; line-height: 1.2; }
 .card.found canvas { filter: grayscale(.9) opacity(.4); }
 .card.found .nm { opacity: .55; text-decoration: line-through; }
@@ -109,7 +127,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .who b { font-size: 18px; font-weight: 900; }
 .who span { font-size: 13px; line-height: 1.4; font-weight: 600; opacity: .8; text-wrap: balance; }
 
-.levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .level {
   position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 0 0 12px; overflow: hidden; text-align: left;
   background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink);
@@ -181,7 +199,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .level { padding: 5px 5px 14px; }
 .level:hover, .level:focus-visible { box-shadow: 0 6px 15px #392b1729; border-color: #748774; }
 .level:active { box-shadow: var(--shadow); }
-.level .pv { border: 0; border-radius: 5px; }
+.level .pv { border: 0; border-radius: 5px; object-fit: cover; }
 .level .no { position: absolute; top: 12px; left: 12px; margin: 0; padding: 4px 8px; background: #284b39; color: #fffaf0; font-size: 10px; border-radius: 3px; }
 .level b { margin-top: 11px; font-family: var(--title-font); letter-spacing: -.04em; }
 .level .best { color: #795623; font-size: 12px; }
@@ -199,13 +217,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toast { width: max-content; line-height: 1.5; }
 .toast-title { display: block; margin-bottom: 3px; font-size: 13px; color: #f1d89e; }
 #timeChip.paused b { opacity: .45; }
-#storyChip { background: #fbeed3; }
 #btnDone { background: #365a45; color: #fff8e6; padding: 0 14px; }
 /* 제목 화면의 이어하기 */
 #resumeRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 #btnResume { background: #365a45; color: #fff8e6; height: auto; min-height: 44px; padding-block: 8px; white-space: normal; line-height: 1.35; }
 .resume-tag { display: block; margin-top: 3px; color: #365a45; font-weight: 700; white-space: normal; line-height: 1.35; }
-.storyline { margin: 8px 0 0; font-weight: 800; color: #365a45; }
 /* 목록이 더 이어지는 쪽 가장자리를 흐리게 (game.js 의 syncTrayEdges 가 클래스를 붙인다) */
 .tray { --fade-l: 0px; --fade-r: 0px; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
 .tray.more-l { --fade-l: 44px; }
@@ -289,17 +305,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .picture-card:hover, .picture-trigger:hover { border-color: #56755c; }
 .picture-card:focus-visible, .picture-trigger:focus-visible { outline: 2px solid #236749; outline-offset: 1px; }
 
-/* 구경 수첩 */
-button.chip { font: inherit; color: inherit; cursor: pointer; }
-.notebook { position: fixed; top: 64px; right: 12px; z-index: 6; width: min(320px, calc(100vw - 24px)); max-height: calc(100vh - 220px); overflow-y: auto; padding: 12px 16px 14px; background: #fffaf0; border: 1px solid #ad9e80; border-radius: 12px; box-shadow: 0 10px 30px #0c1d1655; }
-.notebook h3 { margin: 10px 0 4px; font: 900 15px var(--title-font); color: #365a45; }
-.notebook h3:first-child { margin-top: 0; }
-.notebook ul { list-style: none; margin: 0; padding: 0; }
-.notebook li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed #dccfb4; font-size: 14px; font-weight: 700; }
-.notebook li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.notebook li.done { color: #40664d; }
-.notebook li.done b::after { content: " ✓"; }
-@media (max-width: 560px) { .notebook { top: 104px; right: 8px; } }
 /* 편집기: 구역 자동 채우기 */
 #autoPanel { padding: .6em .7em; border: 1px solid #a18a70; border-radius: 8px; background: #fbf1dc; }
 #autoPanel summary { cursor: pointer; font-weight: bold; }
@@ -310,6 +315,8 @@ button.chip { font: inherit; color: inherit; cursor: pointer; }
 
 /* 넓은 피크닉 화면에서는 목록 옆 공간 전체를 그림판에 배정한다. */
 .picnic-play { background: #304b3d; }
+.picnic-play .request-friend .portrait { aspect-ratio: 1; object-fit: cover; object-position: center 30%; }
+.picnic-play .request-friend[data-id='honey-run'] .portrait { object-position: left center; }
 @media (min-width: 1000px) and (min-aspect-ratio: 7/5) {
   .picnic-play { --list-width: 184px; }
   .picnic-play #view { right: auto; width: calc(100% - var(--list-width)); }
@@ -326,7 +333,7 @@ button.chip { font: inherit; color: inherit; cursor: pointer; }
   .picnic-play .hud { flex-wrap: nowrap; gap: 3px; left: 4px; right: 4px; overflow-x: auto; scrollbar-width: none; }
   .picnic-play .hud .zoom, .picnic-play .hud .spacer { display: none; }
   .picnic-play .hud .btn, .picnic-play .hud .chip { padding-inline: 5px; gap: 2px; font-size: 14px; }
-  .picnic-play .toast, .picnic-play .notebook { top: 56px; }
+  .picnic-play .toast { top: 56px; }
 }
 @media (max-width: 380px) {
   .picnic-play .hud { gap: 2px; }
@@ -356,3 +363,34 @@ button.chip { font: inherit; color: inherit; cursor: pointer; }
 #picnicLook label.look-toggle { grid-template-columns: 7em auto 1fr; }
 #picnicLook label.look-toggle input[type=checkbox] { width: 18px; height: 18px; }
 #picnicLook [hidden] { display: none; }
+
+/* 부탁 선물과 내 피크닉 자리 꾸미기 */
+.giftline { margin: 8px 0 0; font-weight: 800; color: #6b4a2a; }
+.decor-h { margin: 14px 0 6px; font-size: 15px; font-weight: 900; color: #365a45; }
+.decor-h b { font-weight: 700; color: #8a7a5c; font-size: 13px; }
+.decor-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 30px; }
+.decor-list:empty::after { content: "아직 없어요. 부탁을 끝내면 생겨요."; font-size: 13px; color: #8a7a5c; }
+.decor-item { position: relative; width: 78px; padding: 6px 4px; border: 1.5px solid #cebea0; border-radius: 12px; background: #fffaf0; font-size: 12px; font-weight: 800; line-height: 1.2; }
+.decor-item img { display: block; width: 52px; height: 52px; margin: 0 auto 4px; object-fit: contain; }
+.decor-item.on { border-color: #42664c; background: #edf4e8; box-shadow: inset 0 0 0 2px #42664c; }
+.decor-item.on::after { content: attr(data-order); position: absolute; top: 4px; right: 6px; width: 18px; height: 18px; border-radius: 50%; background: #42664c; color: #fff8e6; font-size: 11px; line-height: 18px; }
+/* 수수께끼 쪽지 퀘스트: 메인 화면 쪽지 */
+.quest { position: relative; margin-top: 18px; padding: 14px 16px 12px; background: #fffbef; border: 1px dashed #b49a6c; border-radius: 10px; box-shadow: var(--shadow); text-align: left; transform: rotate(-.6deg); }
+.quest.arrive { animation: questIn .7s cubic-bezier(.2, 1.4, .4, 1); }
+.quest-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--title-font); color: #6b4c2a; }
+.quest-head .ui-icon { width: 22px; height: 22px; }
+.quest-head b { font-size: 17px; letter-spacing: -.03em; }
+#questFrom { font-size: 13px; color: #8a6d4a; }
+#questText { margin: 8px 0 6px; line-height: 1.65; color: #3f3528; }
+.quest-more { margin: 0 0 6px; padding: 6px 10px; background: #f6ecd2; border-radius: 6px; font-size: 14px; line-height: 1.5; color: #5d4a2c; }
+.quest-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.quest-btns .btn { height: 36px; font-size: 14px; }
+@keyframes questIn { 0% { opacity: 0; transform: translate(40px, -30px) rotate(8deg); } 100% { opacity: 1; transform: rotate(-.6deg); } }
+@media (prefers-reduced-motion: reduce) { .quest.arrive { animation: none; } }
+
+#resPostcard { margin: 8px auto; }
+#resPostcard img { display: block; width: 100%; max-height: 34vh; height: auto; object-fit: contain; }
+.postcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; margin-top: 12px; }
+.postcards figure { margin: 0; }
+.postcards img { display: block; width: 100%; height: auto; }
+.postcards figcaption, #resPostcard figcaption { margin-top: 4px; font-size: .85rem; }

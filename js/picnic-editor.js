@@ -13,6 +13,15 @@ const picnicEditor = (() => {
   const number = (v, min, max, fallback) => Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fallback;
   const heightValue = (value, fallback) => Number.isFinite(value) ? Math.max(4, Math.min(120, value)) : fallback;
   const objectNames = {
+    'apple-pear-basket':'사과·배 바구니', 'plum-barrow':'자두 손수레',
+    'pie-box':'체크 천 파이 상자', 'honey-jars':'리본 꿀병 세 개',
+    'audience-granny':'음악 듣는 할머니 토끼', 'clap-squirrels':'손뼉 치는 다람쥐 둘', 'shoulder-ride':'아빠 곰 목말 생쥐',
+    'encore-bouquet':'꽃다발 숨긴 고슴도치', 'mushroom-reader':'버섯 아래 책 읽는 여우',
+    'sugar-swim':'찻잔 수영 생쥐', 'cake-face':'크림 범벅 너구리', 'tablecloth-ghost':'식탁보 유령 토끼', 'honey-run':'꿀 도둑 곰',
+    'apple-bonk':'사과 맞은 거북', 'scarecrow-pretend':'허수아비 흉내 너구리', 'barrow-nap':'수레에서 조는 햄스터', 'kite-tangle':'연에 감긴 토끼',
+    'stump-seats':'그루터기 관객석', 'concert-sign':'음악회 안내판', 'leaf-garland':'잎·음표 가랜드',
+    'stump-library':'그루터기 도서관', 'reading-cushions':'독서 방석', 'wildflower-pot':'들꽃 화분', 'sewing-tin':'바느질 깡통',
+    'tea-tray-tower':'찻잔 탑', 'tea-tin-stack':'찻잎 깡통 탑', 'music-stand-wind':'바람 부는 악보대',
     'spoon-cheer':'숟가락 응원 오리', 'race-fawn':'깃발 심판 사슴', 'horn-turtle':'나팔로 듣는 거북',
     'bow-robin':'인사하는 울새', 'butterfly-kitten':'나비를 기다리는 아기 고양이',
     'orchard-sapling':'사과나무 묘목', 'trail-sign':'과수원 이정표',
@@ -21,7 +30,7 @@ const picnicEditor = (() => {
     'carrot-magician':'당근 마술사 토끼', 'balloon-hedgehog':'풍선 장수 고슴도치',
     'flower-basket':'꽃바구니', 'flower-cart':'꽃수레', 'fruit-crates':'과일 상자', 'fruit-press':'착즙기',
     'jam-hamper':'잼 바구니', lemonade:'레모네이드', 'market-barrow':'장터 손수레', 'music-stand':'악보대',
-    'painting-easels':'이젤', 'park-bench':'벤치', 'pastry-cart':'간식 수레', 'picnic-blanket':'돗자리',
+    'painting-easels':'이젤', 'park-bench':'벤치', 'pastry-cart':'간식 수레', 'picnic-blanket':'돗자리', 'my-spot-picnic':'내 피크닉 돗자리', 'gift-flower-arch':'졸린 꽃 아치', 'gift-strawberry-cake':'딸기 케이크 받침', 'gift-mini-pots':'꼬마 화분 셋', 'gift-butterfly-cushion':'나비 방석', 'gift-teapot-vase':'찻주전자 꽃병', 'gift-pinwheel':'꿀벌 꽃 바람개비', 'sparkle-acorn':'금빛 도토리', 'sparkle-brooch':'데이지 브로치', 'sparkle-shell':'리본 가리비', 'sparkle-candy-jar':'웃는 별사탕 병', 'sparkle-button':'무지개 단추', 'sparkle-cookie':'한 입 하트 쿠키', 'sparkle-bell':'리본 은방울', 'sparkle-clover':'네잎클로버 책갈피',
     'picture-books':'그림책', 'prep-table':'준비대', 'tart-stand':'타르트 받침', 'tea-chest':'찻잎 상자',
     'tea-set':'다기', 'tea-table':'찻상', 'washing-tub':'설거지통', 'yarn-basket':'실바구니',
     'applauding-beaver':'박수 치는 비버', 'apple-dance':'사과 춤', 'apple-squirrel':'사과 다람쥐', 'apron-yawn':'하품하는 두더지',
@@ -54,7 +63,7 @@ const picnicEditor = (() => {
     for (const obj of picnicObjects(z)) catalogue.set(obj.art, obj.size);
     for (const p of z.landmarks) catalogue.set('props/' + p.prop, p.size);
   }
-  const assetLabel = art => storyArt.get(art)?.caption || objectNames[art.split('/')[1]] || props[art.split('/')[1]] || art;
+  const assetLabel = art => storyArt.get(art)?.caption || picnicNeighborLabels[art] || objectNames[art.split('/')[1]] || props[art.split('/')[1]] || art;
   // Earlier saves include unedited captions as well as the player's own text.
   const previousCaptions = {
     'duck-bath': '토끼가 차를 따르려는데, 찻잔 속 오리가 발장구를 쳐요. 오늘은 목욕물 한 잔이에요!',
@@ -302,7 +311,7 @@ const picnicEditor = (() => {
     } else {
       art = id === 'zoneProp' ? 'props/' + option.value : option.value;
     }
-    return { value: option.value, label, detail, src: art ? 'assets/scenes/picnic/' + art + '.png?v=picnic-nap-friends' : 'assets/scenes/picnic/ui/preview.png' };
+    return { value: option.value, label, detail, src: art ? 'assets/scenes/picnic/' + art + '.png?v=picnic-1201-teaset' : 'assets/scenes/picnic/ui/preview.png' };
   }
   function syncPictureField(id) {
     const select = $(id), trigger = triggers.get(id), option = select.selectedOptions[0];
@@ -745,6 +754,14 @@ const picnicEditor = (() => {
     if (unnamed >= 0) {
       seriesIdx = unnamed; $('seriesPanel').open = true; showSeries(); $('seriesName').focus();
       $('zoneStatus').textContent = '연작 이름을 입력해 주세요.'; return;
+    }
+    const placed = new Set(draft.flatMap(z => z.objects.map(o => o.art)));
+    for (const req of picnicRequests) {
+      const missing = req.fixed.filter(id => !placed.has('animals/' + id));
+      if (missing.length) {
+        $('zoneStatus').textContent = '「' + req.title + '」에 필요한 친구를 배치해 주세요. ' + missing.map(id => assetLabel('animals/' + id)).join(', ');
+        return;
+      }
     }
     const changes = { series, seriesEdition: 2, look: draftLook };
     for (const [i, z] of draft.entries()) {

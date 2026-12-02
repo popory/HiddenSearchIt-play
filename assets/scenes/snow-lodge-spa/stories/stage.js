@@ -1,0 +1,242 @@
+'use strict';
+
+/* 열세 번째 스테이지 · 눈 덮인 산장 온천 (한 해의 마지막). 기획: docs/stages/snow-lodge-spa/README.md
+   밤 장면 규칙(lights 안에만 배치, 밤빛은 코드)을 따른다. 온천 김의 흐름·옅어짐과 마무리 오로라 연출은
+   R36 그림이 온 뒤 코드로 붙인다. 좌표는 임시값이며 배경(R35)에 맞춰 다시 잡는다. */
+registerStage({
+  id: 'snow-lodge-spa', order: 13, ready: true, night: true, finale: 'aurora', nightTint: [158, 162, 208],
+  name: '눈 덮인 산장 온천', sub: '썰매를 실컷 탄 날 저녁, 김 모락모락 노천 온천과 난롯가',
+  swatch: '#9fb0c8', surround: '#283040', look: { animalShadow: 62, propShadow: 52 },
+  ambient: ['spa-steam-a', 'spa-steam-b', 'fire-a', 'fire-b'],
+  /* 배경 효과: 온천 김이 피어올랐다 옅어지고, 난로 불꽃이 일렁이고, 눈이 내린다(빵집 눈송이를 빌림) */
+  effects: [
+    { type: 'rise', frames: ['spa-steam-a', 'spa-steam-b', 'spa-steam-a'], size: 30, period: 4.5, height: 24, alpha: .7, spots: [[268, 158], [372, 222]] },
+    { type: 'spot', frames: ['fire-a', 'fire-b'], size: 8, period: .3, spots: [[505, 86]] },
+    { type: 'fall', from: 'first-snow-bakery', frames: ['snowflake-a', 'snowflake-b'], size: 4, count: 18, speed: .025, sway: 10, region: [0, -10, 600, 410], alpha: .9 },
+  ],
+  celebrate: ['snowflake-a', 'snowflake-b'], celebrateFrom: 'first-snow-bakery',
+  lights: [
+    [100, 270, 50], [160, 300, 50], [200, 330, 45], [120, 340, 45], [60, 300, 40], [165, 140, 40], [270, 150, 50], [300, 105, 40], [350, 110, 40],
+    [370, 215, 50], [330, 240, 40], [390, 165, 40], [440, 160, 40], [480, 200, 45], [540, 180, 40], [250, 260, 45], [280, 330, 45], [480, 110, 40],
+    [530, 110, 40], [570, 120, 35], [480, 320, 55], [555, 290, 40], [320, 370, 40], [110, 200, 40], [215, 285, 40], [215, 160, 40],
+  ],
+  /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
+  visitors: [
+    ['carrot-magician', 275, 243], ['dough-knead', 290, 350], ['applauding-beaver', 323, 113], ['wool-loop', 370, 128], ['icing-taste', 538, 310], ['ribbon-tug', 485, 200],
+    ['cherry-earrings', 390, 155],
+  ],
+  /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
+  crowd: [
+    ['needle-thread', 483, 215], ['balloon-hedgehog', 308, 341], ['cupcake-mole', 359, 246], ['flag-wave', 228, 238], ['leaf-lens', 469, 191], ['apple-bonk', 351, 130],
+    ['apple-dance', 262, 250], ['cream-whisk', 332, 255], ['tart-pride', 560, 192], ['daisy-sniff', 292, 101], ['route-pointer', 460, 158], ['tea-fox', 492, 108],
+    ['wool-winder', 530, 171], ['clap-squirrels', 84, 297], ['crate-pusher', 324, 374], ['scarecrow-pretend', 561, 107], ['cake-face', 373, 177], ['pear-polish', 121, 343],
+    ['bow-robin', 85, 265], ['back-stretch', 96, 347], ['ear-cup', 179, 310], ['audience-granny', 406, 159], ['twig-conductor', 295, 315], ['bubble-blower', 266, 278],
+    ['butterfly-paw', 222, 305], ['tea-fan', 509, 199], ['berry-offer', 310, 356], ['shoulder-ride', 157, 270], ['juice-giggle', 581, 135], ['sideways-book', 260, 119],
+    ['hamper-cat', 75, 307], ['fork-juggle', 39, 302], ['dish-hedgehog', 182, 354], ['cherry-scooter', 296, 366], ['kneeling-server', 547, 194], ['shy-napkin', 57, 288],
+    ['horn-turtle', 198, 354], ['berry-spines', 215, 330], ['tray-balance', 247, 251], ['napkin-rabbit', 586, 118], ['tart-mouse', 162, 282], ['tea-sniffer', 456, 206],
+    ['sketching-owl', 378, 142], ['lemon-squeeze', 492, 181],
+  ],
+  locals: {
+    'towel-turban': ['수건 두른 알파카', '수건을 둘렀더니 귀 하나만 나왔어요. 다른 귀는 수건 속에서 쉬는 중이에요.'],
+    'peel-spiral': ['귤 까는 햄스터', '귤 껍질을 한 번에 길게 깠어요. 목도리로 두르니 향긋하고 따뜻해요.'],
+    'firewood-balancer': ['장작 나르는 비버', '장작을 한 아름 안았어요. 맨 위 도토리는 난로 앞에서 구워 먹을 거예요.'],
+    'snow-duster': ['눈 터는 당나귀', '어깨 눈은 다 털었는데 꼬리에 눈이 소복이 쌓였어요. 꼬리는 손이 안 닿아요.'],
+    'spa-toes': ['발만 담근 너구리', '온천에 발만 담갔는데도 온몸이 녹아요. 발가락이 저절로 활짝 펴졌어요.'],
+    'quilt-bundle': ['담요 만두 양', '담요를 너무 많이 덮어서 만두가 됐어요. 속은 양, 겉은 담요예요.'],
+    'cocoa-blower': ['코코아 부는 오리', '코코아를 후 불었더니 마시멜로가 날아와 코에 붙었어요. 달콤한 코가 됐어요.'],
+    'snowball-roller': ['눈 굴리는 아기 곰', '눈덩이를 굴렸더니 제 발도장이 빙 둘러 찍혔어요. 이 눈덩이는 제 거예요.'],
+  },
+  moreStories: [
+    { zone: 'hot-spring', image: 'towel-tower', x: 142, y: 141, size: 20, caption: '수건을 하나씩 머리에 올리다 보니 탑이 됐어요. 너구리는 고개를 까딱도 못 하고 온천에 몸을 담가요.' },
+    { zone: 'hot-spring', image: 'steam-hide', x: 415, y: 153, size: 20, caption: '김 속에서 숨바꼭질 중이에요. 몸은 다 숨었는데 귀만 쫑긋 나와서 술래가 웃음을 참고 있어요.' },
+    { zone: 'hot-spring', image: 'orange-juggle', x: 228, y: 246, size: 20, caption: '귤 셋으로 저글링! 그러다 하나가 퐁 하고 온천에 빠졌어요. 이제 그 귤은 온천욕 중이에요.' },
+    { zone: 'lodge-porch', image: 'boot-row', x: 324, y: 382, size: 20, caption: '현관에 나란히 세운 장화들. 맨 끝 장화에서 생쥐가 고개를 쏙 내밀어요. 여기가 제일 따뜻한 방이래요.' },
+    { zone: 'fireside', image: 'fireside-story', x: 575, y: 117, size: 20, caption: '난롯가에서 무서운 이야기를 하자 다들 담요 속으로 쏙. 이야기꾼도 무서워서 같이 들어갔어요.' },
+    { zone: 'lodge-porch', image: 'snow-shake', x: 45, y: 288, size: 20, caption: '강아지가 현관에서 몸을 부르르 털자 옆 친구들이 눈 범벅이 됐어요. 강아지만 뽀송뽀송해요.' },
+    { zone: 'fireside', image: 'cocoa-cheers', x: 501, y: 221, size: 20, caption: '코코아로 건배! 짠 하고 보니 한 잔은 코코아가 아니라 동그란 귤이었어요. 그래도 소리는 제일 컸어요.' },
+    { zone: 'lodge-porch', image: 'boot-measure', x: 139, y: 276, size: 20, caption: '곰이 장화 크기를 고르는 옆에서, 작은 오리가 양발을 장화 한 짝에 나란히 넣고 "저는 이거면 돼요" 해요.' },
+    { zone: 'lodge-porch', image: 'door-broom', x: 233, y: 336, size: 20, caption: '비버가 문 옆 빗자루를 가져가려다, 꼬리를 세운 여우와 누구 것이 더 북슬한지 장난스럽게 대 봐요. 여우 꼬리가 이겼어요.' },
+    { zone: 'lodge-porch', image: 'bell-scarf', x: 97, y: 211, size: 20, caption: '알파카 목도리가 현관 방울에 걸려서, 걸을 때마다 딸랑딸랑. 여우 주인이 손님인 줄 알고 자꾸 문을 열어 줘요.' },
+    { zone: 'lodge-porch', image: 'firewood-seat', x: 305, y: 313, size: 20, caption: '오소리가 장작 한 토막을 나르는데, 그 위에 햄스터가 앉아 썰매 손잡이처럼 양끝을 잡고 있어요. 장작 썰매예요.' },
+    { zone: 'lodge-porch', image: 'ski-poles', x: 96, y: 339, size: 20, caption: '사슴이 젖은 우산을 꽂는 옆에서, 생쥐가 작은 우산 두 개를 스키 지팡이처럼 짚고 서 있어요. 실내 스키 준비 완료예요.' },
+    { zone: 'lodge-porch', image: 'guest-slippers', x: 179, y: 318, size: 20, caption: '오리가 손님용 슬리퍼를 나르다가, 한 짝 안에서 자는 아기 고양이의 분홍 발바닥을 발견했어요.' },
+    { zone: 'lodge-porch', image: 'snow-brush', x: 85, y: 257, size: 20, caption: '토끼가 눈 묻은 털솔인 줄 알고 집었더니, 하얀 고슴도치가 기지개를 켜요. "부츠는 제가 아니라 솔로 털어 주세요."' },
+    { zone: 'hot-spring', image: 'ladle-cloud', x: 240, y: 133, size: 20, caption: '너구리가 나무 국자로 온천물을 떴는데, 국자 안에 개구리가 작은 수건을 머리에 얹고 앉아 있어요. 1인용 온천이에요.' },
+    { zone: 'hot-spring', image: 'foam-crown', x: 361, y: 177, size: 20, caption: '양과 오리가 서로 머리에 온천 거품을 얹어 주다가, 어디까지가 거품이고 어디부터 양털인지 손끝으로 짚어 봐요.' },
+    { zone: 'hot-spring', image: 'hot-stone', x: 282, y: 251, size: 20, caption: '비버가 따뜻한 돌에 앉으려는데 돌이 슬쩍 움직였어요. 수건 두른 거북이었어요. 비버가 꾸벅 자리를 양보해요.' },
+    { zone: 'hot-spring', image: 'bamboo-spout', x: 377, y: 112, size: 26, caption: '곰이 대나무 물줄기를 어깨로 맞으려는데, 등 위에서 작은 참새가 먼저 날개를 씻고 있어요. 줄 서세요.' },
+    { zone: 'hot-spring', image: 'bath-thermometer', x: 377, y: 252, size: 20, caption: '토끼가 물 온도를 재는 사이, 옆의 카피바라는 발끝 하나만 넣고 벌써 편안히 졸고 있어요. 온도는 딱 좋대요.' },
+    { zone: 'hot-spring', image: 'tub-ducks', x: 280, y: 101, size: 20, caption: '생쥐가 나무 목욕통에 장난감 오리를 줄 세우는데, 맨 끝 진짜 아기 오리가 자기도 태엽을 찾아 등을 돌아봐요.' },
+    { zone: 'hot-spring', image: 'steam-glasses', x: 333, y: 136, size: 20, caption: '너구리가 두더지의 김 서린 안경을 닦아 줬더니, 안경 너머 두더지 눈이 두 배로 커 보여요. 둘이 마주 보고 웃음이 터졌어요.' },
+    { zone: 'fireside', image: 'rocking-knit', x: 573, y: 296, size: 20, caption: '양이 흔들의자에서 뜨개질하는데, 흔들림에 맞춰 생쥐가 실타래를 앞뒤로 굴려 줘요. 둘이서 손발이 척척 맞아요.' },
+    { zone: 'fireside', image: 'toast-print', x: 492, y: 100, size: 20, caption: '거북과 오리가 난로 앞에서 식빵을 구웠는데, 토스트에 꽃 모양 집게 자국이 찍혔어요. 오늘 아침은 꽃 토스트예요.' },
+    { zone: 'fireside', image: 'slipper-book', x: 560, y: 192, size: 20, caption: '생쥐가 큰 슬리퍼를 책꽂이로 쓰고 있었어요. 책을 하나 뽑자 그 안의 곰 발가락이 꼼지락해요. 주인이 신고 있었어요.' },
+    { zone: 'fireside', image: 'blanket-window', x: 451, y: 197, size: 20, caption: '토끼 둘이 담요 텐트의 구멍으로 난롯불을 보려는데, 작은 고양이 얼굴이 창문을 꽉 채우고 있어요. "제가 먼저 왔어요."' },
+    { zone: 'fireside', image: 'chess-biscuits', x: 460, y: 150, size: 20, caption: '비버와 여우가 비스킷 체스를 둬요. 잡힌 말들은 옆의 햄스터 접시에 차곡차곡 쌓여요. 진짜 승자는 햄스터예요.' },
+    { zone: 'fireside', image: 'cushion-sigh', x: 516, y: 171, size: 20, caption: '사슴이 쿠션을 토닥이는데 쿠션에서 "후—" 한숨 소리가 나요. 폭신하게 웅크린 양이 쿠션인 척하고 있었어요.' },
+  ],
+  zones: [
+    {
+      id: 'lodge-porch', name: '산장 현관',
+      objects: [
+        { art: 'animals/lodge-bear', x: 120, y: 290, size: 32 },
+        { art: 'animals/boot-stuck-fox', x: 170, y: 320, size: 33 },
+        { art: 'animals/broom-snow-rabbit', x: 215, y: 290, size: 32 },
+        { art: 'props/firewood-pile', x: 55, y: 330, size: 18 },
+      ],
+      events: [
+        { image: 'boot-rescue', layout: { x: 150, y: 372, size: 26 },
+          caption: '장화에 낀 여우를 셋이 줄줄이 잡아당겨요. 하나, 둘, 셋— 쏙! 장화는 빠졌는데 다들 눈밭에 엉덩방아를 찧었어요.' },
+      ],
+    },
+    {
+      id: 'hot-spring', name: '노천 온천',
+      objects: [
+        { art: 'animals/spa-capybara', x: 270, y: 160, size: 24 },
+        { art: 'animals/towel-orange-raccoon', x: 395, y: 225, size: 25 },
+        { art: 'animals/steam-eyes-owl', x: 215, y: 165, size: 22 },
+        { art: 'props/towel-rack', x: 420, y: 180, size: 18 },
+      ],
+      events: [
+        { image: 'orange-float', layout: { x: 330, y: 228, size: 22 },
+          caption: '온천에 띄운 귤 사이로 동그란 머리 하나가 동동. 귤인 줄 알고 집으려던 손님이 눈이 마주쳐서 서로 꾸벅 인사했어요.' },
+      ],
+    },
+    {
+      id: 'fireside', name: '난롯가 거실',
+      objects: [
+        { art: 'animals/orange-granny-mole', x: 500, y: 128, size: 20 },
+        { art: 'animals/blanket-pile-cat', x: 455, y: 105, size: 18 },
+        { art: 'animals/cocoa-mustache-squirrel', x: 560, y: 128, size: 20 },
+        { art: 'props/cocoa-pot', x: 530, y: 125, size: 12 },
+      ],
+      events: [
+        { image: 'aurora-night', layout: { x: 330, y: 86, size: 20 },
+          caption: '창밖 하늘에 초록 커튼이 살랑. 다 같이 코코아를 든 채 올려다봐요. 한 해 동안 찾아 준 친구들 얼굴이 하나씩 떠오르는 밤이에요.' },
+      ],
+    },
+  ],
+  hides: [
+    [80, 280], [140, 280], [190, 340], [110, 350], [60, 305], [220, 320], [240, 125], [300, 110], [345, 115],
+    [385, 170], [345, 250], [300, 245], [440, 165], [470, 210], [500, 190], [540, 185], [255, 265], [270, 330],
+    [310, 370], [290, 300], [555, 290], [520, 330], [480, 115], [540, 112], [160, 135], [115, 205], [395, 140],
+    [575, 125], [250, 240], [200, 305],
+  ],
+  mySpot: {
+    blanket: { art: 'props/picnic-blanket', x: 480, y: 315, size: 26 },
+    propSlots: [[450, 303], [512, 303], [457, 331], [505, 331]],
+    guestSlots: [[465, 298], [487, 300], [515, 325]],
+    guestScale: .8, hides: [[481, 321]],
+    propSize: { 'rocking-chair': 16, 'spa-tub': 15, 'orange-basket': 12 },
+  },
+  labels: {
+    'animals/lodge-bear': '산장지기 곰', 'animals/boot-stuck-fox': '장화 낀 여우', 'animals/broom-snow-rabbit': '빗자루 토끼',
+    'animals/spa-capybara': '온천 주인 카피바라', 'animals/towel-orange-raccoon': '귤 얹은 너구리', 'animals/steam-eyes-owl': '김 속 부엉이',
+    'animals/orange-granny-mole': '귤 할머니 두더지', 'animals/blanket-pile-cat': '담요 무더기 고양이', 'animals/cocoa-mustache-squirrel': '코코아 콧수염 다람쥐',
+    'props/firewood-pile': '장작 더미', 'props/towel-rack': '수건 걸이', 'props/cocoa-pot': '코코아 주전자',
+    'props/rocking-chair': '흔들의자', 'props/spa-tub': '미니 온천 통', 'props/orange-basket': '귤 바구니',
+    'props/picnic-blanket': '내 등불 옆 평상',
+  },
+  requests: [
+    {
+      id: 'snowy-arrivals', title: '눈을 털고 들어온 친구들', from: '산장지기 곰',
+      text: '썰매를 타고 온 손님들이 눈사람이 돼서 들어왔어요! 현관의 우리 셋과 묵을 손님 셋을 찾아 주세요.',
+      fixed: ['lodge-bear', 'boot-stuck-fox', 'broom-snow-rabbit'], guests: 3, gift: 'props/rocking-chair',
+      thanks: '다 들어왔네요! 장화 한 짝에 아직 여우가 끼어 있지만요.',
+    },
+    {
+      id: 'steam-hide', title: '김 속에 숨은 친구들', from: '온천 주인 카피바라',
+      text: '김이 너무 많아서 손님이 안 보여요. 온천의 우리 셋과 들어올 손님 셋을 찾아 주세요.',
+      fixed: ['spa-capybara', 'towel-orange-raccoon', 'steam-eyes-owl'], guests: 3, gift: 'props/spa-tub',
+      thanks: '다 찾았어요! 귤이 하나 더 떠 있는 줄 알았는데 너구리 머리였네요.',
+    },
+    {
+      id: 'cocoa-time', title: '코코아를 기다리는 친구들', from: '귤 할머니 두더지',
+      text: '코코아가 다 끓었단다. 거실의 우리 셋과 같이 마실 손님 셋을 찾아 주겠니?',
+      fixed: ['orange-granny-mole', 'blanket-pile-cat', 'cocoa-mustache-squirrel'], guests: 3, gift: 'props/orange-basket',
+      thanks: '다 모였구나. 한 해 동안 고마웠어. 내년 봄에 벚꽃 강에서 또 보자.',
+    },
+  ],
+  clues: {
+    'lodge-bear': '털모자를 쓴 곰이 장작을 한 아름 안았어요. 장작 위에 다람쥐가 졸고 있어요.',
+    'boot-stuck-fox': '한 발로 콩콩 뛰는 여우예요. 다른 발이 젖은 장화에 끼었어요.',
+    'broom-snow-rabbit': '빗자루를 든 토끼예요. 자기 귀 위에 눈이 잔뜩 쌓였어요.',
+    'spa-capybara': '머리에 귤을 올리고 눈을 감은 채 온천에 담근 카피바라예요.',
+    'towel-orange-raccoon': '온천에서 조는 너구리예요. 수건은 미끄러지고 머리에 귤이 올라갔어요.',
+    'steam-eyes-owl': '김에 온몸이 가려 동그란 눈 두 개만 보이는 부엉이예요.',
+    'orange-granny-mole': '앞치마 두른 두더지 할머니예요. 안경에 귤 껍질 한 조각이 걸렸어요.',
+    'blanket-pile-cat': '담요 무더기에서 귀와 꼬리 끝만 보이는 고양이예요.',
+    'cocoa-mustache-squirrel': '코코아 거품으로 콧수염이 생긴 다람쥐예요. 아주 자랑스러운 표정이에요.',
+  },
+  voices: {
+    'lodge-bear': '장작 가져왔어요. 위에 탄 손님은 장작 아니에요. 난로에 넣으면 안 돼요.',
+    'boot-stuck-fox': '장화가 저를 너무 좋아해요. 한 발로 뛰니까 몸은 벌써 따뜻해졌어요.',
+    'broom-snow-rabbit': '친구들 눈은 다 털어 줬어요! 제 귀요? 귀는 원래 하얀 거예요. 조금 무겁지만요.',
+    'spa-capybara': '…따뜻해요. 귤도 따뜻해요. 모두 따뜻해요. 말하는 것도 따뜻해서 그만할게요.',
+    'towel-orange-raccoon': '쿨… 수건이 왜 이렇게 향긋하죠… 귤 냄새 수건인가 봐요… 쿨…',
+    'steam-eyes-owl': '저 여기 있어요. 김이 걷히면 보일 거예요. 김이 걷히면요. 아직 안 걷혔어요.',
+    'orange-granny-mole': '귤은 겨울에 먹어야 제맛이지. 안경에 묻은 건 아껴 뒀다 먹을 거란다.',
+    'blanket-pile-cat': '담요 하나만 더요. 아직 귀가 춥대요. 꼬리는 괜찮은데 귀는 늘 춥대요.',
+    'cocoa-mustache-squirrel': '보세요, 멋진 콧수염이죠? 한 모금 더 마시면 턱수염도 생길 거예요.',
+  },
+  propLines: {
+    'firewood-pile': '장작이 가지런히 쌓였어요. 맨 위에 다람쥐 하나가 졸아요. 장작보다 먼저 따뜻해졌어요.',
+    'towel-rack': '수건 걸이에 수건이 줄줄이. 하나는 꼬리처럼 늘어졌는데 자세히 보니 진짜 꼬리예요.',
+    'cocoa-pot': '코코아 주전자에서 김이 하트 모양으로 올라와요. 한 잔 따를 때마다 하트가 하나씩.',
+    'rocking-chair': '삐걱삐걱 흔들의자예요. 앉으면 눈이 저절로 감기는 마법이 걸려 있대요.',
+    'spa-tub': '작은 나무 온천 통이에요. 귤 하나 띄우면 손바닥 온천이 완성돼요.',
+    'orange-basket': '귤이 소복한 바구니예요. 맨 위 귤 하나에 누가 웃는 얼굴을 그려 놨어요.',
+    'picnic-blanket': '등불 옆 눈 치운 평상이에요. 한 해 동안 만난 친구와 선물을 여기로 초대할 수 있어요.',
+  },
+  guestLines: {
+    rabbit: '사촌 빵집에서 귤 타르트를 들고 왔어요. 조끼 주머니가 따끈해서 손난로 대신이에요.',
+    fox: '빨간 목도리를 온천 수건 대신 머리에 올렸어요. 따뜻한데 조금 젖었어요.',
+    hedgehog: '온천에 들어가면 가시가 몽글몽글 부드러워져요. 오늘은 안아 줘도 괜찮아요.',
+    otter: '드디어 따뜻한 물이에요! 일 년 동안 차가운 물만 헤엄쳤거든요. 귤 하나 띄워 주세요.',
+    badger: '한 해 동안 찍은 사진을 정리해 왔어요. 벚꽃부터 첫눈까지, 앨범이 두꺼워요.',
+    squirrel: '오로라를 그리려고 초록 물감을 아껴 뒀어요. 일 년 동안 해바라기 그릴 때도 참았어요.',
+    frog: '겨울잠 대신 온천잠을 자기로 했어요. 왕관은 수건 위에 고이 올려 뒀어요.',
+    owl: '내년 소풍 달력을 만들어 왔어요. 첫 장은 벚꽃 강이에요. 벌써 설레요.',
+    mouse: '모두에게 줄 털실 양말을 떴어요. 꼬리 있는 친구는 꼬리 양말도 하나씩.',
+    lanterncat: '일 년 내내 들고 다닌 등불이에요. 오늘은 난롯가에서 같이 쉬기로 했어요.',
+  },
+});
+
+addLocalScenes(stagePacks['snow-lodge-spa'].zones, stagePacks['snow-lodge-spa'].voices, stagePacks['snow-lodge-spa'].labels, {
+  "lodge-porch": [
+    ["animals/porch-key", 120, 247, 25.4, "산장 열쇠 고리 들쥐", "들쥐가 산장 열쇠 고리를 어깨에 걸고 문지기처럼 가슴을 편다."],
+    ["animals/snow-broom", 100, 381, 30.0, "작은 눈비 거위", "거위가 작은 눈비를 날개 밑에 끼워 제 꼬리깃과 나란히 턴다."],
+    ["animals/wood-wedge", 137, 316, 27.7, "장작 쐐기 비버", "비버가 장작 쐐기를 앞니와 나란히 세워 각도를 맞춘다."],
+    ["animals/shoe-tree", 225, 367, 29.5, "장화 모양 잡는 나무틀 토끼", "토끼가 장화 모양 잡는 나무틀을 신발로 알고 발을 대 본다."],
+    ["animals/mat-roll", 188, 273, 26.3, "현관 매트 오소리", "오소리가 현관 매트를 말자 끝에 얹은 자기 발도 같이 들린다."],
+    ["animals/coat-hook", 105, 316, 27.7, "옷걸이 고리 기린", "기린이 옷걸이 고리를 목에 걸고 외투걸이처럼 똑바로 선다."],
+    ["animals/drying-peg", 100, 238, 25.1, "젖은 털 양", "양이 젖은 털을 집게로 집어 작은 양갈래 머리를 만든다."],
+    ["animals/porch-lamp", 157, 343, 28.7, "현관 등 햄스터", "햄스터가 현관 등을 닦다 둥근 유리에 볼이 크게 비친다."],
+    ["animals/boot-jack", 188, 297, 27.1, "장화 벗기 판 강아지", "강아지가 장화 벗기 판에 발을 놓고 온몸을 뒤로 젖힌다."],
+    ["animals/log-cradle", 34, 330, 28.2, "장작 천 가방 다람쥐", "다람쥐가 장작 천 가방을 껴안고 흔들침대처럼 어른다."]
+  ],
+  "hot-spring": [
+    ["animals/cedar-bucket", 304, 182, 23.2, "나무 목욕통 너구리", "너구리가 나무 목욕통을 뒤집어 물을 터는데 머리 위로 마지막 방울이 떨어진다."],
+    ["animals/bath-scoop", 243, 191, 23.5, "긴 국자 새끼 곰", "새끼 곰이 긴 국자를 받치고 얇은 물줄기를 혀끝으로 식힌다."],
+    ["animals/towel-boat", 437, 329, 28.2, "머리 수건 수달", "수달이 머리 수건을 종이배처럼 접어 정수리에 올린다."],
+    ["animals/spring-sandals", 218, 202, 23.9, "나무 샌들 오리", "오리가 나무 샌들을 신고 돌 위에 서서 발가락만 물에 담근다."],
+    ["animals/soap-bubbles", 274, 193, 23.6, "둥근 비누 거품 개구리", "개구리가 둥근 비누 거품에 자기 볼을 맞춰 부풀린다."],
+    ["animals/steam-mirror", 361, 211, 24.2, "김 서린 손거울 두더지", "두더지가 김 서린 손거울에 코로 작은 원을 닦는다."],
+    ["animals/orange-mesh", 297, 151, 22.1, "귤 망 카피바라", "카피바라가 귤 망을 들어 한 알이 제 코처럼 보이게 댄다."],
+    ["animals/bath-stool", 247, 303, 27.3, "목욕 의자 고슴도치", "고슴도치가 목욕 의자에 거꾸로 걸터앉아 손잡이를 꼭 안는다."],
+    ["animals/bamboo-cup", 337, 201, 23.8, "대나무 컵 사슴", "사슴이 대나무 컵으로 어깨에 물을 부으려다 한쪽 뿔만 적신다."],
+    ["animals/cedar-float", 242, 163, 22.5, "편백 조각 작은 생쥐", "작은 생쥐가 편백 조각을 가슴에 안고 등으로 둥둥 뜬다."]
+  ],
+  "fireside": [
+    ["animals/ember-fan", 526, 88, 20.0, "난로 부채로 불 너구리", "너구리가 난로 부채로 불을 살리다 따뜻한 바람에 눈부터 감긴다."],
+    ["animals/hearth-poker", 563, 163, 22.5, "난로 부지깽이 비버", "비버가 난로 부지깽이를 지휘봉처럼 들고 장작 타는 소리에 박자를 맞춘다."],
+    ["animals/sock-mender", 532, 219, 24.4, "양말 양", "양이 양말을 꿰매다 자기 털과 같은 색이라 실 끝을 놓친다."],
+    ["animals/cocoa-grater", 437, 137, 21.7, "초콜릿 가는 판 오리", "오리가 초콜릿 가는 판을 들여다보며 부리의 갈색 점을 문지른다."],
+    ["animals/mug-cozy", 542, 146, 22.0, "찻잔 보온 덮개 안 햄스터", "햄스터가 찻잔 보온 덮개 안에 양손을 넣고 볼까지 기댄다."],
+    ["animals/hearth-cushion", 407, 203, 23.9, "납작한 쿠션 아기 멧돼지", "아기 멧돼지가 납작한 쿠션을 코로 부풀리려 볼을 통통하게 만든다."],
+    ["animals/firelight-book", 466, 88, 20.0, "난롯가 책 토끼", "토끼가 난롯가 책을 거꾸로 잡고 그림 속 아기처럼 고개를 옆으로 기울인다."],
+    ["animals/yarn-basket", 516, 111, 20.8, "뜨개 바구니 고양이", "고양이가 뜨개 바구니에 제 꼬리를 넣고 털실 색을 고른다."],
+    ["animals/orange-clove", 489, 151, 22.1, "정향 꽂은 귤 고슴도치", "고슴도치가 정향 꽂은 귤과 자기 등을 번갈아 살핀다."],
+    ["animals/rocker-slipper", 462, 130, 21.4, "흔들의자 곁 큰 털 두더지", "두더지가 흔들의자 곁 큰 털 슬리퍼를 침낭처럼 끌어올린다."]
+  ]
+});

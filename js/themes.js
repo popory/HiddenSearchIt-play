@@ -154,149 +154,16 @@ const TARGET_BOX = {
 const sceneImages = {};
 // 600 × 400 좌표계. 사람·동물·이야기의 네 번째 값은 서 있는 캐릭터 키 대비
 // 전체 그림 높이(자세와 소품 포함)이고, 배경 소품은 직접 지정한 높이다.
-function figureHeight(y) { return 20 + 0.045 * y; }
-const beachLayers = [
-  ['people/gazebo-band', 110, 96, 1.04],
-  ['people/terrace-guests', 169, 32, 0.81],
-  ['people/walking-couple', 209, 91, 1],
-  ['people/small-bather', 332, 43, 0.83],
-  ['people/ball-player', 421, 55, 0.9],
-  ['people/shell-seller', 186, 181, 1],
-  ['people/pastry-seller', 99, 261, 1],
-  ['people/family', 207, 147, 1],
-  ['people/walking-boy', 237, 117, 0.92],
-  ['people/dancing-girls', 356, 150, 0.93],
-  ['people/castle-builders', 441, 157, 0.72],
-  ['people/seated-reader', 321, 117, 0.75],
-  ['people/hoop-boy', 285, 198, 0.92],
-  ['people/deckchair-reader', 287, 144, 0.79],
-  ['people/shell-collectors', 223, 231, 0.73],
-  ['people/net-fisher', 483, 65, 0.9],
-  ['people/wading-boy', 361, 35, 0.86],
-  ['people/seated-woman', 490, 257, 0.74],
-  ['people/picnic-couple', 533, 320, 0.78],
-  ['people/shell-children', 449, 367, 0.66],
-  ['people/striped-bather', 390, 49, 0.9],
-  ['people/basket-carrier', 170, 205, 1],
-  ['people/mother-child', 526, 191, 1],
-  ['people/sand-digger', 384, 182, 0.73],
-  ['props/shell-stall', 136, 195, 85],
-  ['props/fish-stall', 552, 190, 85],
-  ['props/pastry-cart', 43, 273, 83],
-  ['props/toy-cart', 564, 273, 61],
-  ['props/bathing-huts', 273, 83, 48],
-  ['props/blue-parasol', 286, 139, 52],
-  ['props/red-parasol', 383, 114, 47],
-  ['props/sandcastle', 463, 123, 46],
-  ['props/bicycle', 33, 187, 37],
-  ['props/telescope-display', 67, 327, 61],
-  ['props/ring-toss', 451, 234, 44],
-  ['props/picnic-blanket', 525, 318, 25],
-];
+
 const sceneLayers = {
+  lighthouse: [],
   picnic: [
     ...picnicStoryZones.flatMap(zone => (zone.scenery || []).map(([name, dx, dy, size]) =>
       [name, zone.x + dx, zone.y + dy, size])),
   ],
-  beach: beachLayers,
-  plaza: [
-    ['people/brass-band', 201, 146, 1.1],
-    ['people/circle-dancers', 392, 148, 1.13],
-    ['people/hoop-boy', 261, 250, 0.92],
-    ['people/flower-seller', 151, 347, 1.35],
-    ['people/bench-couple', 272, 191, 1.12],
-    ['people/balloon-seller', 150, 180, 1.65],
-    ['people/painter', 119, 249, 1.23],
-    ['people/puppet-audience', 471, 217, 1.6],
-    ['people/baker', 403, 93, 1.48],
-    ['people/market-couple', 142, 109, 1],
-    ['people/basket-girl', 508, 350, 1],
-    ['people/organ-grinder', 541, 241, 1.08],
-    ['props/fruit-stall', 235, 100, 72],
-    ['props/bakery-stall', 372, 94, 64],
-    ['props/toy-stall', 526, 131, 76],
-    ['props/puppet-theatre', 494, 208, 77],
-    ['props/flower-cart', 102, 354, 97],
-    ['props/painting-easels', 82, 244, 51],
-    ['props/balloon-cart', 122, 185, 64],
-    ['props/street-organ', 530, 246, 34],
-    ['props/flower-buckets', 568, 367, 47],
-    ['props/market-barrow', 455, 76, 29],
-    ['props/park-bench', 270, 195, 30],
-    ['props/toy-sailboat', 364, 203, 11],
-  ],
-  snow: [
-    ['people/skating-pair', 417, 115, 1.02],
-    ['people/solo-skater', 466, 95, 1],
-    ['people/sled-child', 152, 294, 0.72],
-    ['people/woodcutter', 507, 316, 0.9],
-    ['people/snowball-thrower', 375, 238, 1],
-    ['people/snowman-builders', 217, 244, 0.96],
-    ['people/cocoa-vendor', 330, 199, 1.47],
-    ['people/knitwear-seller', 96, 311, 1.48],
-    ['people/winter-band', 518, 60, 1],
-    ['people/bridge-couple', 197, 66, 1.15],
-    ['people/scarf-family', 122, 227, 1],
-    ['people/snowball-picker', 401, 251, 0.79],
-    ['props/carousel', 134, 196, 94],
-    ['props/cocoa-stall', 310, 213, 77],
-    ['props/knitwear-stall', 54, 324, 85],
-    ['props/ski-rack', 514, 226, 52],
-    ['props/snowman', 222, 242, 46],
-    ['props/wood-cart', 472, 332, 37],
-    ['props/wooden-sled', 157, 301, 13],
-    ['props/winter-bench', 162, 268, 35],
-    ['props/pastry-stall', 406, 192, 57],
-    ['props/birdhouse', 439, 317, 51],
-    ['props/firewood-stack', 566, 318, 48],
-    ['props/pastry-cart', 301, 82, 25],
-  ],
-  camp: [
-    ['people/fisherman', 169, 95, 1.04],
-    ['people/bridge-family', 76, 167, 1.13],
-    ['people/picnic-family', 180, 216, 0.79],
-    ['people/camp-cook', 253, 184, 1.13],
-    ['people/kettle-tender', 319, 182, 1.12],
-    ['people/archer', 524, 91, 1],
-    ['people/botanist', 499, 192, 0.76],
-    ['people/birdwatcher', 451, 180, 1],
-    ['people/accordionist', 415, 66, 1],
-    ['people/net-child', 143, 128, 0.79],
-    ['people/woodcarver', 483, 308, 1.05],
-    ['people/basket-girl', 559, 154, 1],
-    ['props/ridge-tent', 208, 63, 44],
-    ['props/dining-canopy', 356, 66, 61],
-    ['props/bunting-tent', 352, 119, 54],
-    ['props/cooking-tripods', 275, 184, 60],
-    ['props/prep-table', 185, 173, 37],
-    ['props/archery-target', 568, 88, 28],
-    ['props/canoes', 75, 329, 58],
-    ['props/telescope', 463, 178, 44],
-    ['props/carving-table', 502, 320, 43],
-    ['props/drying-rack', 557, 356, 42],
-    ['props/picnic-blanket', 180, 220, 24],
-    ['props/log-circle', 348, 279, 47],
-  ],
 };
 const layerImages = {};
 const storyLayers = {
-  beach: [
-    ['hat-flight', 369, 270, 1.38, '밀짚모자가 날아간다! 갈매기는 챙을 물고, 아이는 리본 끝을 쫓아요.'],
-    ['bucket-crab', 116, 345, 0.78, '분명 여기 둔 양동이인데… 소라게가 새 집을 메고 걸어가요.'],
-    ['crab-king', 261, 230, 0.78, '모래성 첫 입주자는 왕관 쓴 게! 성을 지은 아이도 알현을 기다려요.'],
-  ],
-  plaza: [
-    ['bread-thief', 316, 247, 1, '빵집에서 가장 긴 바게트가 이동 중이에요. 네 발 달린 손님이 계산을 깜빡했네요!'],
-    ['tuba-nest', 175, 171, 1.1, '튜바를 불려는데 짹짹! 오늘 첫 곡은 나팔 속 아기 새들의 합창이에요.'],
-  ],
-  snow: [
-    ['carrot-snack', 281, 242, 0.93, '눈사람 코가 자꾸 짧아져요. 범인은 까치발을 든 토끼였어요!'],
-    ['sled-puppy', 350, 319, 0.97, '썰매 개가 썰매에 올라탔어요. 뒤따라오는 아이에게 운전을 맡겼나 봐요.'],
-  ],
-  camp: [
-    ['marshmallow', 240, 216, 0.79, '마시멜로를 한 번만 더 구우려 했는데… 너구리 시식단이 먼저 왔어요.'],
-    ['boot-frog', 411, 275, 0.83, '등산화 한 짝이 개굴개굴 울어요. 뒤집으니 초록 손님이 폴짝!'],
-  ],
 };
 
 function picnicObjects(zone) {
@@ -306,8 +173,10 @@ function picnicObjects(zone) {
   });
 }
 
-function* sceneStories(id, zones = picnicStoryZones) {
-  if (id === 'picnic') {
+const storyZonesByStage = { picnic: picnicStoryZones, lighthouse: lighthouseStoryZones, greenhouse: greenhouseStoryZones };
+for (const pack of stagePackList()) storyZonesByStage[pack.id] = pack.zones;
+function* sceneStories(id, zones = storyZonesByStage[id]) {
+  if (zones) {
     for (const zone of zones) {
       for (const event of zone.events) {
         yield { ...event, zone, layout: event.layout, x: event.layout?.x ?? zone.x + event.dx, y: event.layout?.y ?? zone.y + event.dy };
@@ -321,12 +190,11 @@ function* sceneStories(id, zones = picnicStoryZones) {
 }
 /* 삽화에서 발을 디딜 수 있는 자리. 좌표는 600 × 400 미리보기 기준이다. */
 const sceneSpots = {
+  greenhouse: greenhouseHideSpots,
+  lighthouse: lighthouseHideSpots,
   picnic: [[134,81],[171,69],[254,66],[299,62],[347,80],[373,54],[448,87],[494,131],[539,160],[398,117],[374,136],[254,121],[233,95],[172,120],[71,160],[155,178],[211,162],[245,207],[291,228],[337,203],[384,184],[417,209],[524,248],[496,313],[392,305],[319,333],[200,340],[170,228],[61,242],[293,279]],
-  beach: [[78,111],[154,92],[217,89],[256,103],[328,118],[405,104],[509,121],[82,182],[217,169],[309,175],[360,157],[448,175],[582,202],[124,217],[261,230],[360,208],[441,243],[95,271],[170,301],[369,270],[486,307],[568,347],[416,356],[116,345]],
-  plaza: [[99,112],[157,110],[279,108],[346,108],[457,96],[89,177],[175,171],[217,156],[305,153],[383,167],[449,163],[549,179],[148,250],[208,218],[235,252],[316,247],[413,237],[503,227],[559,253],[196,291],[248,349],[461,305],[478,353],[170,374]],
-  snow: [[135,86],[226,81],[286,123],[360,80],[441,115],[509,138],[552,114],[81,203],[183,183],[223,177],[255,216],[363,205],[421,206],[478,226],[125,231],[205,253],[281,242],[349,258],[425,255],[510,250],[119,312],[195,337],[350,319],[445,344],[534,330]],
-  camp: [[148,102],[240,121],[275,83],[310,119],[408,91],[489,97],[551,117],[153,174],[215,174],[272,185],[324,186],[361,173],[457,183],[520,179],[165,220],[240,216],[323,222],[424,226],[462,216],[551,243],[185,275],[300,275],[411,275],[456,313],[511,329],[212,327]],
 };
+for (const pack of stagePackList()) sceneSpots[pack.id] = pack.hides;
 function loadPicture(url) {
   return new Promise(resolve => {
     const im = new Image();
@@ -335,10 +203,14 @@ function loadPicture(url) {
     im.src = url;
   });
 }
+const sceneImageVersions = { picnic: '?v=picnic-1202-gpt', greenhouse: '?v=greenhouse-1202-soft' };
+for (const pack of stagePackList()) if (pack.version) sceneImageVersions[pack.id] = pack.version;
 /* 원화와 정원 장식을 한 번 합성해 가림 레이어와 돋보기가 같은 그림을 사용한다. */
 async function loadSceneBackdrop(id, base) {
   const dir = base + 'assets/scenes/' + id + '/';
-  const picture = loadPicture(dir + (id === 'picnic' ? 'background.jpg?v=picnic-seated' : 'background.jpg'));
+  const version = id === 'picnic' ? '?v=picnic-seated' : sceneImageVersions[id] || '';
+  const picture = loadPicture(dir + 'background.jpg' + version);
+  if (id === draftStageId) return picture.then(im => im.ok ? im : draftBackdrop(stagePacks[id]));
   if (id !== 'picnic') return picture;
   const [original, details] = await Promise.all([picture, loadPicture(dir + 'garden-details.svg?v=cc451a7c45')]);
   if (!original.ok || !details.ok) return original;
@@ -350,29 +222,134 @@ async function loadSceneBackdrop(id, base) {
   ctx.drawImage(details, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
-async function loadSprites(done, base = '') {
-  await Promise.all(playableThemes.map(async th => {
-    const im = await loadSceneBackdrop(th.id, base);
-    if (im.width) sceneImages[th.id] = im;
-  }));
-  await Promise.all(Object.entries(sceneLayers).flatMap(([id, layers]) => {
-    if (!sceneImages[id]) return [];
-    const names = new Set(layers.map(([name]) => name));
+/* 그림이 오기 전 뼈대 점검용(?draft): 크림색 도면에 구역 상자·숨는 자리·등불 자리를 옅게 그린다. */
+function draftBackdrop(pack) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1536; canvas.height = 1024;
+  const ctx = canvas.getContext('2d'), k = canvas.width / 600;
+  ctx.fillStyle = '#f3e6cf'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.lineWidth = 3;
+  pack.zones.forEach((zone, i) => {
+    const xs = zone.objects.map(o => o.x), ys = zone.objects.map(o => o.y);
+    const x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20, y0 = Math.min(...ys) - 40, y1 = Math.max(...ys) + 10;
+    ctx.fillStyle = ['rgba(184,214,170,.35)', 'rgba(170,200,224,.35)', 'rgba(232,190,200,.35)'][i % 3];
+    ctx.strokeStyle = 'rgba(110,80,60,.35)';
+    ctx.fillRect(x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k);
+    ctx.strokeRect(x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k);
+  });
+  ctx.fillStyle = 'rgba(110,80,60,.3)';
+  for (const [x, y] of pack.hides) { ctx.beginPath(); ctx.arc(x * k, y * k, 6, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(230,160,60,.5)';
+  for (const [x, y, r] of pack.lights || []) { ctx.beginPath(); ctx.arc(x * k, y * k, r * k, 0, 7); ctx.stroke(); }
+  canvas.ok = true;
+  return canvas;
+}
+/* 아직 없는 그림 자리에 같은 크기 비율의 자리표를 둔다. 탭 판정과 숨는 자리 점수가 실제처럼 돌아가게 불투명하게 칠한다. */
+function draftSprite(name) {
+  const kind = name.split('/')[0];
+  const [w, h] = { animals: [240, 300], props: [300, 210], stories: [380, 270], ambient: [80, 80] }[kind] || [200, 200];
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = { animals: '#e9b98f', props: '#c9d6a8', stories: '#d9c2e0', ambient: '#bcd8e6' }[kind] || '#ddd';
+  ctx.strokeStyle = '#6b4a35'; ctx.lineWidth = 8;
+  ctx.beginPath();
+  if (kind === 'animals') ctx.ellipse(w / 2, h * .55, w * .42, h * .42, 0, 0, 7);
+  else ctx.roundRect(6, 6, w - 12, h - 12, 30);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#4a3326'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign = 'center';
+  name.split('/')[1].split('-').forEach((part, i, all) => ctx.fillText(part, w / 2, h * .55 + (i - (all.length - 1) / 2) * 34));
+  canvas.naturalWidth = w; canvas.naturalHeight = h; canvas.ok = true;
+  return canvas;
+}
+/* 반짝 숨은 선물(R12)과 봄 꽃 선물(R11)은 피크닉 폴더 그림을 모든 스테이지가 같이 쓴다 */
+const SPARKLE_ART = ['acorn', 'brooch', 'shell', 'candy-jar', 'button', 'cookie', 'bell', 'clover'].map(n => 'props/sparkle-' + n);
+function sceneArtOwner(id, art) {
+  if (SPARKLE_ART.includes(art) || picnicRequests.some(req => req.moreGifts?.includes(art))) return 'picnic';
+  if (storyZonesByStage[id] && ((art.startsWith('targets/') && !stagePacks[id]?.ownTargets) || art.startsWith('ui/tray/'))) return 'picnic';
+  if (id === 'lighthouse' && lighthouseSharedArt.has(art)) return 'picnic';
+  if (id === 'greenhouse') return greenhouseSharedArt.get(art) || id;
+  if (stagePacks[id]) return stagePacks[id].sharedArt.get(art) || id;
+  return id;
+}
+function sceneArtUrl(id, art) {
+  const owner = sceneArtOwner(id, art);
+  const version = owner === 'picnic' && art.startsWith('ui/tray/') ? '?v=picnic2' : sceneImageVersions[owner] || '';
+  return 'assets/scenes/' + owner + '/' + art + '.png' + version;
+}
+/* 여러 스테이지가 같이 쓰는 원화(피크닉 구경꾼, 숨는 손님)는 주소마다 한 번만 내려받는다. */
+const pictureCache = new Map();
+function cachedPicture(url) {
+  if (!pictureCache.has(url)) {
+    // 실패한 그림은 기억하지 않아 다음에 그 스테이지를 열 때 다시 받는다.
+    pictureCache.set(url, loadPicture(url).then(im => { if (!im.ok) pictureCache.delete(url); return im; }));
+  }
+  return pictureCache.get(url);
+}
+/* 스테이지 하나의 배경과 그림을 불러온다. 스테이지를 누를 때 처음 한 번만 읽고, 다 읽은 뒤에 sceneImages 에 올려 판을 연다. */
+const flyingGuests = {
+  picnic: 'butterfly-pair', lighthouse: 'gull-glide', greenhouse: 'dragonfly',
+  'blossom-river': 'swallow', 'flower-market': 'bee-ribbon', 'garden-wedding': 'dove-ring',
+  'station-departure': 'pigeon-hat', 'sunflower-balloons': 'sparrow-seed', 'firefly-pond': 'owl-flight',
+  'harvest-fair': 'crow-scarf', 'pumpkin-night': 'bat-candy', 'first-snow-bakery': 'robin-bun',
+  'snow-lodge-spa': 'owl-scarf',
+};
+const stageLoads = {};
+function loadStage(theme, base = '') {
+  const id = theme.id;
+  return stageLoads[id] ??= (async () => {
+    const backdrop = await loadSceneBackdrop(id, base);
+    if (!backdrop.width) { delete stageLoads[id]; return false; }
+    const names = new Set((sceneLayers[id] || []).map(([name]) => name));
+    if (flyingGuests[id]) for (const pose of ['a', 'b']) names.add('ambient/' + flyingGuests[id] + '-' + pose);
     if (id === 'picnic') {
       names.add('animals/rose-postmouse');
-      for (const pose of ['sparrow-perch', 'sparrow-rise', 'sparrow-fall', 'blue-wing', 'gold-wing', 'ladybug']) names.add('ambient/' + pose);
+      names.add(picnicMySpot.blanket.art);
+      for (const pose of ['sparrow-perch', 'sparrow-rise', 'sparrow-fall', 'blue-wing', 'gold-wing', 'ladybug', 'ladybug-up', 'ladybug-down', 'petal-a', 'petal-b', 'bee-up', 'bee-down']) names.add('ambient/' + pose);
       for (const zone of picnicStoryZones) for (const item of zone.landmarks) names.add('props/' + item.prop);
     }
+    if (id === 'lighthouse' || id === 'greenhouse') {
+      for (const zone of storyZonesByStage[id]) for (const obj of zone.objects) names.add(obj.art);
+      const spot = id === 'greenhouse' ? greenhouseMySpot : lighthouseMySpot;
+      names.add(spot.blanket.art);
+      const ambient = id === 'greenhouse' ? ['drop-a', 'drop-b', 'steam-a', 'steam-b'] : ['tern-up', 'tern-down', 'firefly-a', 'firefly-b'];
+      if (id === 'lighthouse') names.add('props/laundry-line-b');
+      for (const pose of ambient) names.add('ambient/' + pose);
+    }
+    const pack = stagePacks[id];
+    if (pack) {
+      for (const zone of pack.zones) for (const obj of zone.objects) names.add(obj.art);
+      for (const req of pack.requests) names.add(req.gift);
+      names.add(pack.mySpot.blanket.art);
+      for (const pose of pack.ambient || []) names.add('ambient/' + pose);
+      for (const fx of pack.effects || []) for (const fr of fx.frames) names.add('ambient/' + fr);
+      for (const fr of pack.celebrate || []) names.add('ambient/' + fr);
+    }
+    for (const art of SPARKLE_ART) names.add(art);
+    if (id === 'picnic') for (const r of picnicRequests) for (const art of r.moreGifts || []) names.add(art);
     for (const event of sceneStories(id)) names.add('stories/' + event.image);
-    const theme = THEMES.find(th => th.id === id);
     for (const def of theme.cast || CAST_LIST) names.add('targets/' + def.id);
     for (const tid of theme.items) names.add('targets/' + tid);
-    return Array.from(names, async name => {
-      const key = id + '/' + name;
-      const im = await loadPicture(base + 'assets/scenes/' + key + '.png' + (id === 'picnic' ? '?v=picnic-nap-friends' : ''));
-      if (im.ok) layerImages[key] = im;
-    });
-  }));
+    const queue = [...names];
+    async function worker() {
+      while (queue.length) {
+        const name = queue.shift();
+        const url = base + sceneArtUrl(id, name);
+        let image = await cachedPicture(url);
+        // 요청이 몰려 한 장이 끊기는 경우가 있어 한 번 더 받아 본다.
+        if (!image.ok && id !== draftStageId) image = await new Promise(r => setTimeout(r, 400)).then(() => cachedPicture(url));
+        if (image.ok) layerImages[id + '/' + name] = image;
+        else if (id === draftStageId) layerImages[id + '/' + name] = draftSprite(name);
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(8, queue.length) }, worker));
+    sceneImages[id] = backdrop;
+    return true;
+  })();
+}
+/* 첫 화면에는 타이틀 뒤에 깔 첫 스테이지만 불러온다. 나머지는 고를 때 loadStage 로 읽는다. */
+async function loadSprites(done, base = '') {
+  await loadStage(playableThemes[0], base);
   done();
 }
 function personKey(themeId, p) {
@@ -562,7 +539,7 @@ function makeBandPose(art, instrument, phase) {
     g.bezierCurveTo(193,70,225,69,226,87); g.quadraticCurveTo(225,97,216,100);
     g.lineTo(204,125); g.closePath(); g.clip(); g.clearRect(187,67,45,61); g.restore();
     for (const [x,y,endX,raised,down,stroke] of [[112,144,133,79,167,(1+beat)/2],[196,126,212,51,160,(1-beat)/2]]) {
-      const hit = stroke ** 2;
+      const hit = stroke ** 3;
       const tipX = endX + ((x === 112 ? 153 : 192) - endX) * hit, tipY = raised + (down-raised)*hit;
       g.lineCap = 'round';
       for (const [color,width] of [['#83532e',8.5],['#d0a158',5]]) {
@@ -639,7 +616,7 @@ function drawLemonDrops(ctx, stand, frame) {
   const toY = jug.by0 + (jug.by1 - jug.by0) * .065;
   const h = seller.by1 - seller.by0;
   if (toY <= fromY || Math.hypot(toX-fromX, toY-fromY) > h * 1.65) return;
-  for (const release of [14, 26]) {
+  for (const release of [14, 31]) {
     const age = frame % 65 - release;
     if (age < 0 || age >= 25) continue;
     const r = h * .103;
@@ -678,6 +655,32 @@ function entAlive(e) {
   return e.alive ??= !!e.art && !e.instrument && !e.squeezesLemon && !e.isShadowProp &&
     (!!e.isStory || !!e.editObject?.art?.startsWith('animals/') || CAST_LIST.some(d => d.id === e.tid && d.kind === 'char'));
 }
+/* 대사 속 개그를 몸짓으로도 보여 준다. 머리에 인 친구는 가끔 크게 휘청, 꽃 냄새 맡는 비버는 숨을 들이켰다 에취,
+   트라이앵글 고슴도치는 한참 가만히 있다가 딱 한 번 땡 하고 폴짝, 박수 치는 비버는 박자에 맞춰 통통 튄다. */
+const GAG_OF = { 'tray-balance': 'wobble', 'pear-wobble': 'wobble', 'apple-dance': 'wobble',
+  'daisy-sniff': 'sneeze', 'triangle-player': 'ding', 'applauding-beaver': 'clap' };
+function gagMotion(e, t) {
+  const kind = e.gag ??= GAG_OF[(e.editObject?.art || '').replace('animals/', '')] || '';
+  if (!kind) return null;
+  const seed = (e.bx0 * 7 % 10) / 10, h = e.by1 - e.by0, dir = e.flip ? -1 : 1;
+  if (kind === 'wobble') {
+    const c = (t / 6.5 + seed) % 1, burst = c < .2 ? Math.sin(c / .2 * Math.PI) : 0;
+    return { tilt: .018 * Math.sin(t * 1.9 + seed * 6) + .1 * burst * Math.sin(c * 55), hop: 0, s: 0 };
+  }
+  if (kind === 'sneeze') {
+    const T = ((t / 7 + seed) % 1) * 7;
+    if (T < 1.1) { const k = Math.sin(T / 1.1 * Math.PI / 2); return { tilt: -.07 * k * dir, hop: 0, s: .035 * k }; }
+    if (T < 1.6) { const k = 1 - (T - 1.1) / .5; return { tilt: .12 * k * dir, hop: h * .03 * k, s: -.06 * k }; }
+    return null;
+  }
+  if (kind === 'ding') {
+    const T = ((t / 9 + seed) % 1) * 9;
+    if (T >= .55) return null;
+    const k = Math.sin(T / .55 * Math.PI);
+    return { tilt: .05 * k * Math.sin(T * 25), hop: h * .08 * k, s: .03 * k };
+  }
+  return { tilt: 0, hop: h * .025 * Math.abs(Math.sin(t * 5.5 + seed * 6)), s: 0 };
+}
 function entMotion(e, frame) {
   if (leafMotion.matches || !entAlive(e)) return null;
   const age = e.pokeAt ? (performance.now() - e.pokeAt) / POKE_MS : 1;
@@ -687,6 +690,8 @@ function entMotion(e, frame) {
     // 친구마다 박자와 빠르기가 조금씩 다르다
     const breath = Math.sin(frame * .04 * (1.5 + (e.bx0 * 7 % 10) / 14) + e.by0);
     sy += .013 * breath; sx -= .007 * breath;
+    const gag = gagMotion(e, frame * .04);
+    if (gag) { tilt += gag.tilt; hop += gag.hop; sy += gag.s; sx -= gag.s * .6; }
   }
   if (age < 1) {
     const power = e.pokePower || 1;
@@ -732,8 +737,86 @@ function drawHammock(ctx, bed, shift) {
     ctx.drawImage(layers.cloth, left*w, 0, (right-left)*w, h, bed.bx0+x0, bed.by0, x1-x0, height);
   }
 }
+/* 색이 물 빠지고 외곽선이 옅게 그려진 그림을 기존 그림 톤(밝기 0.5~0.65, 채도 0.45~0.6)에 가깝게 당긴다.
+   GPT가 스타일 가이드대로 다시 그려 오면 여기서 이름을 빼면 된다. 한 번만 계산해 캔버스로 보관한다. */
+// 2026-12-01 요청함 R1로 옅던 7장이 다시 그려져 지금은 비어 있다.
+const TONE_FIX = new Set();
+const toneCache = new WeakMap();
+function toneFixed(img, e) {
+  const name = (e.editObject?.art || '').replace('animals/', '');
+  if (!TONE_FIX.has(name) || !img) return img;
+  let out = toneCache.get(img);
+  if (out) return out;
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+  out = document.createElement('canvas'); out.width = w; out.height = h;
+  const g = out.getContext('2d'); g.drawImage(img, 0, 0);
+  const data = g.getImageData(0, 0, w, h), d = data.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    let r = d[i] / 255, gr = d[i + 1] / 255, b = d[i + 2] / 255;
+    const luma = .3 * r + .59 * gr + .11 * b;
+    r = luma + (r - luma) * 1.4; gr = luma + (gr - luma) * 1.4; b = luma + (b - luma) * 1.4;      // 채도
+    const k = luma < .62 ? .72 + .28 * luma / .62 : 1;                                            // 옅은 선과 그늘을 진하게
+    r = ((r - .5) * 1.12 + .5) * .9 * k; gr = ((gr - .5) * 1.12 + .5) * .9 * k; b = ((b - .5) * 1.12 + .5) * .9 * k;
+    d[i] = Math.max(0, Math.min(255, r * 255)); d[i + 1] = Math.max(0, Math.min(255, gr * 255)); d[i + 2] = Math.max(0, Math.min(255, b * 255));
+  }
+  g.putImageData(data, 0, 0);
+  toneCache.set(img, out);
+  return out;
+}
+/* 최종 원화에서 집게 끝·거북 발·바구니 밑면을 읽어 천의 세 접점을 정한다. */
+function fitWindNapkin(sc) {
+  const cloth = sc.windNapkin;
+  if (!cloth) return;
+  const at = id => sc.ents.find(e => e.editObject?.art === 'animals/' + id);
+  const duck = at('clip-duck'), turtle = at('cloth-turtle'), rabbit = at('basket-rabbit');
+  if (!duck || !turtle || !rabbit) return;
+  const part = (low, high, ratio) => low + (high - low) * ratio;
+  const leftY = part(duck.by0, duck.by1, .31), rightY = part(rabbit.by0, rabbit.by1, .94);
+  const bottomY = turtle.by1 + .35 * sc.H / 400;
+  const height = (bottomY - Math.min(leftY, rightY)) * .93;
+  cloth.bx0 = part(duck.bx0, duck.bx1, .97);
+  cloth.bx1 = part(rabbit.bx0, rabbit.bx1, .30);
+  cloth.by0 = Math.min(leftY, rightY, bottomY - height) - sc.H / 400;
+  cloth.by1 = bottomY + sc.H / 400;
+  const footX = part(turtle.bx0, turtle.bx1, .60), width = cloth.bx1 - cloth.bx0;
+  const footFraction = Math.max(.1, Math.min(.9, (footX - cloth.bx0) / width));
+  cloth.windShape = { leftY, rightY, height, footFraction, poses: [], sag: bottomY - height * .51 - (leftY + rightY) * .5 };
+  cloth.windBounds = { bx0: cloth.bx0, bx1: cloth.bx1, by0: cloth.by0 - height * .16, by1: cloth.by1 };
+}
+
+/* 천 가운데의 주름만 바람에 솟고 부리 양옆과 아래쪽 밑단은 그대로 붙어 있다. */
+function drawWindNapkin(ctx, e, frame) {
+  const art = e.art, shape = e.windShape, width = e.bx1 - e.bx0;
+  const gust = frame < 0 || leafMotion.matches ? 0 : Math.max(0, Math.sin(frame * .04 * Math.PI * 2 / 3.6));
+  const pose = Math.round(gust * 16), scale = art.naturalWidth / width;
+  const top = e.windBounds.by0;
+  let sheet = shape.poses[pose];
+  if (!sheet) {
+    sheet = document.createElement('canvas');
+    sheet.width = art.naturalWidth;
+    sheet.height = Math.ceil((e.windBounds.by1 - top) * scale);
+    const g = sheet.getContext('2d');
+    // 완성 프레임은 원화 해상도에서 한 번만 만든다. 확대해도 경사진 테두리가 계단지지 않는다.
+    for (let x = 0; x < sheet.width; x++) {
+      const v = (x + .5) / sheet.width;
+      // 원화 아랫꼭짓점(폭의 47%)이 거북의 디딘 발 아래에 온다.
+      const u = v < shape.footFraction ? .47 * v / shape.footFraction
+        : .47 + .53 * (v - shape.footFraction) / (1 - shape.footFraction);
+      const curve = Math.sin(Math.PI * u);
+      const lift = shape.height * .16 * (pose / 16) * curve * curve;
+      const middle = shape.leftY + (shape.rightY - shape.leftY) * u + shape.sag * curve;
+      const sourceX = Math.max(0, Math.min(art.naturalWidth - 1, u * art.naturalWidth - .5));
+      g.drawImage(art, sourceX, 0, 1, art.naturalHeight,
+        x, (middle - shape.height * .49 - lift - top) * scale, 1, (shape.height + lift) * scale);
+    }
+    shape.poses[pose] = sheet;
+  }
+  ctx.drawImage(sheet, e.bx0, top, width, sheet.height / scale);
+}
 function drawEnt(ctx, e, frame = -1) {
   if (e.art) {
+    if (e.windShape) { drawWindNapkin(ctx, e, frame); return; }
     if (e.isHammock && frame >= 0 && !leafMotion.matches) {
       drawHammock(ctx, e, hammockShift(e, frame)); return;
     }
@@ -745,7 +828,7 @@ function drawEnt(ctx, e, frame = -1) {
       ctx.save(); ctx.translate(cx, e.by1 - motion.hop); ctx.rotate(motion.tilt);
       ctx.scale(motion.sx, motion.sy); ctx.translate(-cx, -e.by1);
     }
-    const art = e.squeezesLemon ? lemonPose(e.art, frame) : bandPose(e, frame);
+    const art = toneFixed(e.squeezesLemon ? lemonPose(e.art, frame) : bandPose(e, frame), e);
     const width = (e.bx1 - e.bx0) * art.width / e.art.naturalWidth;
     /* 참나무 그늘 안에서는 어두워질 뿐 아니라 채도가 빠지고 잎빛이 살짝 돈다. 그래야 짙은 녹색 바닥에서 떠 보이지 않는다 */
     const dim = 1 - (e.oakBrightness || 1);
@@ -958,7 +1041,9 @@ function paintForestVisitor(ctx, sc, entity, frame) {
   } else {
     ctx.translate(33 + 7.5 * Math.sin(t * .64), 134 - 2.7 * Math.sin(t * .64) + .45 * Math.sin(t * 4));
     ctx.rotate(-.4 + Math.PI / 2 * (1 - Math.tanh(4 * Math.cos(t * .64))));
-    drawAmbientSprite(ctx, 'ladybug', 11, .5);
+    // 기어가는 동안 겉날개를 살짝 들썩인다(R10 프레임). 프레임이 없으면 예전 한 장을 쓴다.
+    const wing = layerImages['picnic/ambient/ladybug-up'] && layerImages['picnic/ambient/ladybug-down'];
+    drawAmbientSprite(ctx, wing ? (Math.sin(t * 9) > .2 ? 'ladybug-up' : 'ladybug-down') : 'ladybug', 11, .5);
   }
   ctx.restore();
 }
@@ -995,14 +1080,22 @@ function drawFencePennants(ctx, sc, frame) {
 
 /* 움직이는 구역만 다시 합성해 원화와 캐릭터의 앞뒤 순서를 보존한다. */
 function paintPicnicCorners(ctx, sc, frame) {
+  if (sc.theme.id === 'lighthouse' && sc.windNapkin?.windShape && frame >= 0 && !leafMotion.matches) {
+    const e = sc.windNapkin.windBounds;
+    const x0 = Math.floor(e.bx0) - 2, x1 = Math.ceil(e.bx1) + 2;
+    const y0 = Math.floor(e.by0) - 2, y1 = Math.ceil(e.by1) + 2;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,x1-x0,y1-y0); ctx.clip();
+    sc.paint(ctx, {x0,y0,x1,y1}, frame); ctx.restore();
+    return;
+  }
   if (frame < 0 || sc.theme.id !== 'picnic' || leafMotion.matches) return;
   if (sc.lemonStand) {
     const { x0, y0, x1, y1 } = sc.lemonStand;
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1-x0, y1-y0); ctx.clip();
     sc.paint(ctx, { x0, y0, x1, y1 }, frame); ctx.restore();
   }
-  for (const e of [...(sc.hammocks || []), ...(sc.band || [])]) {
-    const bounds = e.bandBounds || e;
+  for (const e of [...(sc.hammocks || []), ...(sc.band || []), ...(sc.wobblers || [])]) {
+    const bounds = e.windBounds || e.wobbleBounds || e.bandBounds || e;
     const x0 = Math.floor(bounds.bx0)-2, y0 = Math.floor(bounds.by0)-2;
     const x1 = Math.ceil(bounds.bx1)+2, y1 = Math.ceil(bounds.by1)+2;
     ctx.save(); ctx.beginPath(); ctx.rect(x0,y0,x1-x0,y1-y0); ctx.clip();
@@ -1074,14 +1167,103 @@ Scene.prototype.paint = function (ctx, v, windFrame = -1) {
       }
       continue;
     }
-    const bounds = e.bandBounds || e;
+    const bounds = e.windBounds || e.wobbleBounds || e.bandBounds || e;
     if (bounds.bx1 < v.x0 || bounds.bx0 > v.x1 || bounds.by1 < v.y0 || bounds.by0 > v.y1) continue;
+    if (e.frames) e.art = e.frames[windFrame < 0 ? 0 : Math.floor(windFrame / 18) % 2];
     if (e.path) paintScenery(ctx, this, e, windFrame, v);
     else if (e.visitor) paintForestVisitor(ctx, this, e, windFrame);
     else if (!e.paintedInBackdrop) drawEnt(ctx, e, windFrame);
   }
+  if (this.theme.id === 'lighthouse') drawSunsetGlow(ctx, this, v);
+  if (stagePacks[this.theme.id]?.night) drawNightGlow(ctx, this, v, stagePacks[this.theme.id].lights || [], stagePacks[this.theme.id].nightTint);
+  const fg = foregroundCutout(this);
+  if (fg) ctx.drawImage(fg, 0, 0, this.W, this.H);
+  if (this.sparkle) drawSparkleGlint(ctx, this.sparkle);
   ctx.restore();
 };
+/* 등대 언덕의 "저녁": 배경과 동물 위에 노을빛을 얇게 얹는다. 왼쪽 위 해 쪽은 따뜻한 주황, 오른쪽 아래로 갈수록 연분홍.
+   soft-light 라서 어두운 선과 얼굴은 거의 그대로 두고 밝은 면만 물든다 */
+/* 밤 스테이지: 그림은 낮 밝기로 두고, 남색을 곱해 어둡게 한 뒤 등불 자리만 동그랗게 비워 따뜻하게 밝힌다.
+   lights: [x, y, 반지름] (600×400 도면 기준). 덮개는 장면마다 한 번만 만든다. */
+function nightOverlay(sc, lights, tint = [112, 120, 178]) {
+  if (sc.nightOverlay) return sc.nightOverlay;
+  const canvas = document.createElement('canvas');
+  canvas.width = 600; canvas.height = 400;
+  const g = canvas.getContext('2d');
+  g.fillStyle = 'rgb(' + tint.join(', ') + ')'; g.fillRect(0, 0, 600, 400);
+  g.globalCompositeOperation = 'destination-out';
+  for (const [x, y, r] of lights) {
+    // 빛 웅덩이가 동그란 조명처럼 보이지 않게 반지름을 조금 키우고 가장자리를 길게 흐린다.
+    const R = r * 1.25, grad = g.createRadialGradient(x, y, R * .12, x, y, R);
+    grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(.45, 'rgba(0,0,0,.8)'); grad.addColorStop(.75, 'rgba(0,0,0,.35)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
+  }
+  return sc.nightOverlay = canvas;
+}
+function drawNightGlow(ctx, sc, v, lights, tint) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(nightOverlay(sc, lights, tint), 0, 0, sc.W, sc.H);
+  ctx.globalCompositeOperation = 'soft-light';
+  const kx = sc.W / 600, ky = sc.H / 400;
+  for (const [x, y, r] of lights) {
+    const grad = ctx.createRadialGradient(x * kx, y * ky, 0, x * kx, y * ky, r * kx);
+    grad.addColorStop(0, 'rgba(255, 186, 96, .55)'); grad.addColorStop(1, 'rgba(255, 186, 96, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect((x - r) * kx, (y - r) * ky, 2 * r * kx, 2 * r * ky);
+  }
+  ctx.restore();
+}
+/* 앞가림(pack.foreground): 화면 가장자리의 꽃가지·장미처럼 맨 앞에 있는 배경 부분을 오려 동물 위에 다시 그린다.
+   다각형(600×400 도면) 안에서 분홍 꽃잎 색(빨강이 초록보다 30 이상 밝고 파랑이 초록보다 많이 낮지 않은 색)만 남긴다. 스테이지마다 한 번만 만든다 */
+const foregroundCache = {};
+function foregroundCutout(sc) {
+  const id = sc.theme.id, spec = stagePacks[id]?.foreground;
+  if (!spec || !sc.backdrop) return null;
+  if (foregroundCache[id] !== undefined) return foregroundCache[id];
+  const W = 1536, H = 1024, canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  g.beginPath();
+  for (const poly of spec) poly.forEach(([x, y], i) => i ? g.lineTo(x * W / 600, y * H / 400) : g.moveTo(x * W / 600, y * H / 400));
+  g.clip();
+  g.drawImage(sc.backdrop, 0, 0, W, H);
+  let data;
+  try { data = g.getImageData(0, 0, W, H); } catch (err) { return foregroundCache[id] = null; }
+  const d = data.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], gg = d[i + 1], b = d[i + 2];
+    if (!(d[i + 3] && r > 190 && r - gg > 30 && b > gg - 15)) d[i + 3] = 0;
+  }
+  g.putImageData(data, 0, 0);
+  return foregroundCache[id] = canvas;
+}
+/* 반짝 숨은 선물 위로 3초마다 작은 별빛이 한 번 반짝인다. 밤빛 위에 그려 어두운 스테이지에서도 보인다 */
+function drawSparkleGlint(ctx, e) {
+  if (leafMotion.matches) return;
+  const phase = (performance.now() / 3000) % 1;
+  if (phase > .18) return;
+  const k = Math.sin(phase / .18 * Math.PI), r = (e.bx1 - e.bx0) * .55 * k;
+  const x = e.bx0 + (e.bx1 - e.bx0) * .7, y = e.by0 + (e.by1 - e.by0) * .25;
+  ctx.save(); ctx.globalAlpha = .9 * k; ctx.fillStyle = '#fffbe8';
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, d = i % 2 ? r * .22 : r; ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function drawSunsetGlow(ctx, sc, v) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'soft-light';
+  const g = ctx.createLinearGradient(0, 0, sc.W, sc.H);
+  g.addColorStop(0, 'rgba(255, 168, 82, 0.55)');
+  g.addColorStop(0.55, 'rgba(255, 150, 120, 0.32)');
+  g.addColorStop(1, 'rgba(214, 132, 160, 0.28)');
+  ctx.fillStyle = g;
+  ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = 'rgba(255, 196, 140, 0.06)';
+  ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+  ctx.restore();
+}
 
 /* ============================================================
    테마
@@ -1108,441 +1290,33 @@ function ballLook(rng) {
   return { c1: a, c2: b };
 }
 
+const picnicCast = CAST_LIST.filter(def => ['rabbit', 'fox', 'hedgehog', 'otter', 'badger', 'squirrel', 'frog', 'owl', 'mouse', 'lanterncat'].includes(def.id));
 const THEMES = [
-  /* ------------------------------------------------ 해변 */
   {
-    id: 'beach', name: '북적북적 해수욕장', sub: '파라솔 숲 사이 어딘가에', W: 2600, H: 1650, par: 360,
-    minY: 30, cell: [46, 40], density: 0.44, spacing: 24, swatch: '#3bb8ea',
-    items: ["chest", "slipper", "potion", "crown"],
-    mode: {
-      hats: ['straw', 'straw', 'cap', 'bucket', 'cap', 'swimcap'], items: ['icecream', 'balloon', 'drink', 'flag', 'icecream'], shades: 0.2,
-      tweak(p, rng) {
-        if (rng.chance(0.62)) {
-          p.shoes = null; p.sleeve = 'short'; p.bottom = { type: 'swim', c: rng.pick(PAL.bright) };
-          if (rng.chance(0.45)) p.top = { bare: true, c1: p.skin };
-        } else if (rng.chance(0.5)) p.shoes = null;
-      },
-    },
-    zone(sc, x, y) {
-      const p = sc.g.pier;
-      if (x > p.x0 + 8 && x < p.x1 - 8 && y > p.y0 + 12 && y < p.y1) return 'land';
-      const s = sc.shore(x);
-      if (y < s - 2) return 'water';
-      return y < s + 10 ? 'none' : 'land';
-    },
-    person(sc, x, y, z) {
-      const rng = sc.rng;
-      if (z === 'water') {
-        if (y < 28 || !rng.chance(0.36)) return null;
-        const p = randPerson(rng, this.mode, { x, y, pose: 'swim', arms: rng.chance(0.45) ? 'cheer' : 'stand', item: null });
-        p.acc = p.acc.filter(a => a !== 'backpack');
-        if (rng.chance(0.3)) p.tube = rng.pick(PAL.bright);
-        if (rng.chance(0.3)) p.hat = { type: 'swimcap', c1: rng.pick(PAL.bright) }; else if (p.hat && rng.chance(0.6)) p.hat = null;
-        return p;
-      }
-      if (z !== 'land') return null;
-      const pr = sc.g.pier, onPier = x > pr.x0 && x < pr.x1 && y < sc.shore(x);
-      const p = randPerson(rng, this.mode, { x, y });
-      if (onPier && rng.chance(0.45)) { p.pose = 'hold'; p.item = 'rod'; }
-      else if (rng.chance(0.04)) p.acc.push('board');
-      return p;
-    },
-    ground(ctx, sc) {
-      const W = sc.W, H = sc.H;
-      ctx.fillStyle = '#f7df9f'; ctx.fillRect(0, 0, W, H);
-      paintBlobs(ctx, sc.g.dunes);
-      shorePath(ctx, sc, 36); ctx.fillStyle = '#e6c682'; ctx.fill();
-      shorePath(ctx, sc, 9); ctx.fillStyle = '#ffffff'; ctx.fill();
-      const gr = ctx.createLinearGradient(0, 0, 0, H * 0.3);
-      gr.addColorStop(0, '#1f86c9'); gr.addColorStop(0.6, '#35a9dc'); gr.addColorStop(1, '#74d6e8');
-      shorePath(ctx, sc, 0); ctx.fillStyle = gr; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2;
-      for (const off of [-30, -78, -140]) {
-        ctx.beginPath();
-        for (let x = 0; x <= W + 24; x += 24) { const y = sc.shore(x + off * 1.5) + off; if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-        ctx.stroke();
-      }
-    },
-    build(sc) {
-      const W = sc.W, H = sc.H, rng = sc.rng, m = this.mode, g = sc.g, th = this;
-      g.ph = rng.range(0, 6.28); const base = H * 0.25;
-      sc.shore = x => base + 22 * Math.sin(x / 180 + g.ph) + 11 * Math.sin(x / 61 + g.ph * 2.3);
-      g.dunes = blobs(rng, 26, W, base + 120, H, 90, 240, 26, 60, ['#f2d58d', '#fbe6ad']);
-      const px = W * rng.range(0.56, 0.72);
-      g.pier = { x0: px - 44, x1: px + 44, y0: base - 230, y1: base + 86 };
-      sc.addFlat('pier', px, (g.pier.y0 + g.pier.y1) / 2, { w: 88, h: g.pier.y1 - g.pier.y0, r: 200 });
-
-      /* 바다 */
-      for (let i = 0; i < 6; i++) {
-        const x = rng.range(80, W - 80), y = rng.range(52, base - 120);
-        if (Math.abs(x - px) < 120 || sc.near(x, y, 170)) continue;
-        sc.addProp('boat', x, y, { c1: rng.pick(PAL.bright), c3: rng.pick(PAL.bright), flip: rng.chance(0.5) });
-      }
-      for (let x = 60; x < W; x += rng.range(150, 230)) { if (Math.abs(x - px) > 70) sc.addProp('buoy', x, sc.shore(x) - rng.range(150, 175), {}); }
-      sc.scatter(2, 200, (x, y) => sc.addProp('fin', x, y, { flip: rng.chance(0.5) }), { zone: 'water', y0: 34, y1: base - 90 });
-
-      /* 아래쪽 가장자리의 줄무늬 오두막 */
-      for (let x = rng.range(20, 90); x < W;) {
-        const n = rng.int(2, 5);
-        for (let i = 0; i < n && x < W; i++, x += 58) sc.addProp('hut', x, H + 34, { c1: rng.pick(PAL.bright), c2: rng.pick(['#e8453c', '#2f7fe0', '#7b4f2c', '#35b56a']), force: true });
-        x += rng.range(140, 340);
-      }
-      /* 구조대 망루 */
-      for (const fx of [rng.range(0.12, 0.3), rng.range(0.78, 0.9)]) {
-        const x = W * fx, y = sc.shore(x) + rng.range(110, 150);
-        sc.addProp('tower', x, y, {});
-        sc.addPerson(randPerson(rng, m, { x: x - 2, y: y + 1, lift: 57, pose: 'hold', item: 'flag', itemC: '#e8453c', s: 1, shoes: null,
-          hat: { type: 'cap', c1: '#e8453c', c2: '#ffffff' }, top: { c1: '#e8453c', c2: '#ffffff', pat: 'solid' }, bottom: { type: 'swim', c: '#e8453c' } }));
-      }
-      /* 배구 · 줄다리기 · 강강술래 · 아이스크림 줄 */
-      sc.scatter(2, 420, (x, y) => {
-        if (x < 160 || x > W - 160) return false;
-        sc.addProp('net', x, y, {});
-        for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) sc.addPerson(randPerson(rng, m, { x: x + sx * rng.range(22, 64), y: y + rng.range(-26, 30), pose: rng.pick(['cheer', 'wave', 'cheer']), flip: sx > 0 }));
-        sc.addProp('ball', x + rng.range(-30, 30), y + 4, { lift: rng.range(58, 74), c1: '#ffd23f', c2: '#2f7fe0' });
-      }, { y0: base + 200, y1: H - 170 });
-      sc.scatter(1, 300, (x, y) => { if (x < 200 || x > W - 200) return false; sc.tug(x, y, 5, m); }, { y0: base + 160, y1: H - 140 });
-      sc.scatter(1, 260, (x, y) => { if (x < 140 || x > W - 140) return false; sc.ring(x, y, 62, 30, 13, m); sc.addProp('castle', x, y + 4, { c1: '#e8453c', s: 1.2 }); }, { y0: base + 180, y1: H - 140 });
-      sc.scatter(3, 300, (x, y) => {
-        if (x > W - 330) return false;
-        sc.addProp('icecart', x, y, { c1: rng.pick(['#ff9ec4', '#8fd8f0', '#ffd23f']) });
-        sc.addPerson(randPerson(rng, m, { x: x - 4, y: y - 9, pose: 'hold', item: 'icecream', hat: { type: 'chef', c1: '#ffffff' }, s: 1 }));
-        sc.queue(x + 46, y + 4, rng.int(6, 10), 19, m);
-      }, { y0: base + 170, y1: H - 140 });
-      sc.scatter(4, 200, (x, y) => sc.picnic(x, y, m), { y0: base + 120, y1: H - 90 });
-
-      /* 파라솔 숲 */
-      sc.scatter(11, 130, (x, y) => sc.addProp('palm', x, y, { flip: rng.chance(0.5) }), { y0: base + 90 });
-      sc.scatter(Math.round(W * H / 88000), 92, (x, y) => sc.parasolSet(x, y, m), { y0: base + 70, y1: H - 70 });
-      sc.scatter(26, 62, (x, y) => sc.sunbather(x, y, m), { y0: base + 60 });
-      sc.scatter(12, 80, (x, y) => {
-        sc.addProp('castle', x, y, { c1: rng.pick(PAL.bright) });
-        sc.addPerson(randPerson(rng, m, { x: x + rng.pick([-32, 32]), y: y + 6, pose: 'sit', s: 0.82 }));
-        if (rng.chance(0.6)) sc.addProp('pail', x + rng.range(-14, 14), y + 13, { c1: rng.pick(PAL.bright) });
-      }, { y0: base + 50 });
-      sc.scatter(5, 150, (x, y) => sc.addProp('boards', x, y, {}), { y0: base + 60 });
-      sc.scatter(10, 90, (x, y) => sc.addProp('rock', x, y, { c1: rng.pick(['#9aa3b5', '#b3a48c', '#8d99ae']), s: rng.range(0.85, 1.3) }), { y0: base + 40 });
-      sc.scatter(14, 90, (x, y) => sc.addProp('pile', x, y, { c1: '#f0cf80', c2: 'rgba(160,120,50,.45)', s: rng.range(0.9, 1.2) }), { y0: base + 60 });
-      sc.scatter(14, 40, (x, y) => sc.addProp('crab', x, y, { flip: rng.chance(0.5) }), { y0: base + 10 });
-      sc.scatter(13, 40, (x, y) => sc.addProp('ball', x, y, ballLook(rng)), { y0: base + 40 });
-
-      /* 바닥 장식 */
-      for (let i = 0; i < 120; i++) sc.addFlat('shell', rng.range(0, W), rng.range(base + 30, H), { c: rng.pick(['#ff9ec4', '#ffffff', '#f08a24', '#ffd9a8']), v: rng.chance(0.4), rot: rng.range(0, 6), r: 6, layer: 0 });
-      for (let i = 0; i < 320; i++) sc.addFlat('dot', rng.range(0, W), rng.range(base + 30, H), { c: 'rgba(196,160,84,.5)', s: rng.range(1, 2.2), r: 3, layer: 0 });
-      for (let i = 0; i < 100; i++) { const x = rng.range(0, W), y = rng.range(12, base - 40); if (th.zone(sc, x, y) === 'water') sc.addFlat('wave', x, y, { r: 10, layer: 0 }); }
-    },
+    id: 'greenhouse', name: '비 오는 날 유리 온실', sub: '소나기를 피해 화분 사이에서 여는 작은 다과회',
+    W: 1536, H: 1024, par: 300, swatch: '#89aa93', cast: picnicCast, items: [], hideBase: 1,
   },
-
-  /* ------------------------------------------------ 광장 */
   {
-    id: 'plaza', name: '시끌벅적 축제 광장', sub: '분수와 노점, 그리고 퍼레이드', W: 2800, H: 1800, par: 450,
-    minY: 186, cell: [46, 40], density: 0.46, spacing: 24, swatch: '#ff6b5e',
-    items: ["watch", "teacup", "bell", "book"],
-    mode: { hats: ['cap', 'cap', 'straw', 'tophat', 'party', 'party', 'bucket', 'beanie'], items: ['balloon', 'balloon', 'icecream', 'flag', 'drink', 'umbrella'] },
-    zone(sc, x, y) { return y > 184 ? 'land' : 'none'; },
-    person(sc, x, y, z) { return z === 'land' ? randPerson(sc.rng, this.mode, { x, y }) : null; },
-    ground(ctx, sc) {
-      const W = sc.W, H = sc.H;
-      ctx.fillStyle = '#ecdcbd'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#dccaa6'; ctx.fillRect(0, 0, W, 182);
-      ctx.beginPath();
-      for (let x = 0; x < W; x += 56) { ctx.moveTo(x, 182); ctx.lineTo(x, H); }
-      for (let y = 182; y < H; y += 56) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-      ctx.strokeStyle = 'rgba(150,120,80,.26)'; ctx.lineWidth = 1.2; ctx.stroke();
-      const f = sc.g.fountain;
-      for (const q of [[270, '#e2cfa8'], [205, '#f3e6c8'], [140, '#e2cfa8']]) {
-        ell(ctx, f.x, f.y, q[0], q[0] * 0.42); ctx.fillStyle = q[1]; ctx.fill();
-        ctx.strokeStyle = 'rgba(150,120,80,.4)'; ctx.lineWidth = 1.5; ctx.stroke();
-      }
-      for (const d of sc.g.grass) { ell(ctx, d.x, d.y, d.rx, d.ry); ctx.fillStyle = '#a9d873'; ctx.fill(); ctx.strokeStyle = '#7fb651'; ctx.lineWidth = 4; ctx.stroke(); }
-      line(ctx, 0, 182, W, 182, 'rgba(42,33,54,.5)', 1.6);
-    },
-    build(sc) {
-      const W = sc.W, H = sc.H, rng = sc.rng, m = this.mode, g = sc.g;
-      /* 위쪽을 둘러싼 집들 */
-      const HC = ['#ffd9a8', '#ffc9c2', '#c9e4f5', '#d9f0c2', '#fff3c4', '#e3d0f5', '#f7b9a0', '#b8e0d4'];
-      const RC = ['#c0543d', '#8a5a33', '#5b6b8c', '#b0413e', '#3d6b5a', '#7a4f8a'];
-      for (let x = rng.range(-20, 20); x < W + 40;) {
-        const w = rng.int(44, 60), h = rng.int(104, 150); x += w;
-        sc.addProp('house', x, rng.range(170, 176), { w, h, c1: rng.pick(HC), c2: rng.pick(RC), c3: rng.pick(['#7b4f2c', '#2f4a7a', '#35b56a', '#b0413e']),
-          roof: rng.chance(0.3) ? 'flat' : 'gable', rows: Math.floor((h - 81) / 40) + 1, awn: rng.chance(0.45) ? rng.pick(PAL.bright) : null, force: true });
-        x += w + rng.range(2, 8);
-      }
-      g.fountain = { x: W * rng.range(0.52, 0.62), y: H * rng.range(0.52, 0.6) };
-      g.grass = [];
-      for (let i = 0; i < 9 && g.grass.length < 6; i++) {
-        const q = { x: rng.range(0.05, 0.95) * W, y: rng.range(0.3, 0.95) * H, rx: rng.range(120, 220), ry: rng.range(60, 100) };
-        if (Math.hypot(q.x - g.fountain.x, (q.y - g.fountain.y) * 2) > 560) g.grass.push(q);
-      }
-      sc.addProp('fountain', g.fountain.x, g.fountain.y, {});
-      sc.ring(g.fountain.x, g.fountain.y + 4, 156, 70, 26, m);
-
-      /* 무대와 관객 */
-      const sx = W * rng.range(0.16, 0.24), sy = H * rng.range(0.33, 0.38);
-      sc.addProp('stage', sx, sy, { c1: rng.pick(['#3b3f7a', '#22577a', '#5a3d7a']) });
-      ['guitar', 'mic', 'guitar', 'flag', 'mic'].forEach((it, i) => sc.addPerson(randPerson(rng, m, {
-        x: sx - 96 + i * 48, y: sy + 1 + i * 0.01, lift: 36, pose: 'hold', item: it, s: 1.05,
-        hat: rng.chance(0.6) ? { type: rng.pick(['tophat', 'party', 'crown']), c1: rng.pick(PAL.bright), c2: '#ffd23f' } : null })));
-      sc.audience(sx - 160, sy + 34, 17, 5, 20, 17, m);
-
-      /* 시장 골목 */
-      const r0 = H * 0.3 + rng.range(-10, 20);
-      for (let x = W * 0.42; x < W - 60; x += rng.range(104, 128)) sc.stallSet(x, r0, m);
-      for (let x = 70; x < W * 0.5; x += rng.range(104, 128)) sc.stallSet(x, H * 0.88, m);
-
-      /* 노천 카페 */
-      const cx = W * rng.range(0.7, 0.78), cy = H * rng.range(0.74, 0.8);
-      for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
-        const x = cx + c * 96 + r * 30, y = cy + r * 84; if (x > W - 50) continue;
-        sc.addProp('table', x, y, { c1: rng.pick(PAL.bright) });
-        sc.addPerson(randPerson(rng, m, { x: x - 23, y: y + 3, lift: 8, pose: 'sit', flip: false }));
-        if (rng.chance(0.8)) sc.addPerson(randPerson(rng, m, { x: x + 23, y: y + 4, lift: 8, pose: 'sit', flip: true }));
-      }
-      /* 퍼레이드 */
-      const py = H * rng.range(0.68, 0.73), lead = W * rng.range(0.07, 0.13);
-      for (let i = 0; i < 20; i++) {
-        const x = lead + i * 27, y = py + Math.sin(i * 0.55) * 26; if (sc.blocked(x, y)) continue;
-        const pose = i === 0 ? 'wave' : rng.pick(['hold', 'hold', 'wave', 'walk', 'cheer']), carry = pose === 'hold' || pose === 'wave';
-        sc.addPerson(randPerson(rng, m, { x, y, flip: true, pose, item: carry ? rng.pick(['flag', 'balloon', 'flag']) : null,
-          hat: { type: i === 0 ? 'tophat' : 'party', c1: rng.pick(PAL.bright), c2: '#ffd23f' } }));
-      }
-      sc.scatter(1, 260, (x, y) => { if (x < 200 || x > W - 200) return false; sc.tug(x, y, 5, m); }, { y0: H * 0.45, y1: H * 0.62 });
-      sc.scatter(2, 300, (x, y) => {
-        if (x > W - 300) return false;
-        sc.addProp('icecart', x, y, { c1: rng.pick(['#ffd23f', '#8fd8f0']) });
-        sc.addPerson(randPerson(rng, m, { x: x - 4, y: y - 9, pose: 'hold', item: 'icecream', hat: { type: 'chef', c1: '#ffffff' }, s: 1 }));
-        sc.queue(x + 46, y + 4, rng.int(5, 9), 19, m);
-      }, { y0: 300 });
-
-      /* 나무 · 벤치 · 가로등 · 동상 */
-      sc.scatter(20, 120, (x, y) => sc.addProp('tree', x, y, { c1: rng.pick(['#4fae4a', '#3f9d58', '#6bbf4a']), fruit: rng.chance(0.3) ? rng.pick(['#e8453c', '#ffd23f', '#ff9ec4']) : null, s: rng.range(0.9, 1.15) }), { y0: 280 });
-      sc.scatter(16, 90, (x, y) => {
-        sc.addProp('bench', x, y, {});
-        if (rng.chance(0.6)) sc.addPerson(randPerson(rng, m, { x: x + rng.range(-10, 6), y: y + 0.5, lift: 10, pose: 'sit' }));
-      }, { y0: 240 });
-      sc.scatter(14, 130, (x, y) => sc.addProp('lamp', x, y, {}), { y0: 230 });
-      sc.scatter(16, 80, (x, y) => sc.addProp('bush', x, y, { dot: rng.chance(0.5) ? rng.pick(['#e8453c', '#ffd23f', '#ff9ec4']) : null }), { y0: 230 });
-      sc.scatter(8, 80, (x, y) => sc.addProp('crate', x, y, { fruit: rng.chance(0.5) ? rng.pick(['#e8453c', '#f08a24']) : null }), { y0: 230 });
-      sc.scatter(3, 300, (x, y) => sc.addProp('statue', x, y, { pose: rng.pick(['wave', 'cheer', 'hold']), hat: rng.chance(0.5) ? { type: 'tophat', c1: '#aab2c2', c2: '#9aa3b5' } : null }), { y0: 300 });
-      sc.scatter(12, 60, (x, y) => sc.addProp('balloon', x, y, { c1: rng.pick(PAL.bright) }), { y0: 230 });
-      sc.scatter(5, 60, (x, y) => sc.addProp('balloon', x, y, { c1: '#ffd23f' }), { y0: 230 });
-
-      for (let i = 0; i < 9; i++) sc.addFlat('manhole', rng.range(40, W - 40), rng.range(220, H - 20), { r: 12, layer: 0 });
-      for (const d of g.grass) for (let i = 0; i < 26; i++) {
-        const a = rng.range(0, TAU), k = Math.sqrt(rng()) * 0.9;
-        sc.addFlat(rng.chance(0.6) ? 'flower' : 'tuft', d.x + Math.cos(a) * d.rx * k, d.y + Math.sin(a) * d.ry * k, { c: rng.chance(0.6) ? rng.pick(['#ffffff', '#ff9ec4', '#e8453c', '#ffd23f']) : '#6fa84a', r: 6, layer: 0 });
-      }
-      for (let i = 0; i < 160; i++) sc.addFlat('dot', rng.range(0, W), rng.range(190, H), { c: 'rgba(150,120,80,.3)', s: rng.range(1, 2), r: 3, layer: 0 });
-    },
-  },
-
-  /* ------------------------------------------------ 눈 마을 */
-  {
-    id: 'snow', name: '꽁꽁 눈꽃 마을', sub: '얼음 연못과 눈싸움 한복판', W: 3000, H: 1900, par: 540,
-    minY: 146, cell: [46, 40], density: 0.46, spacing: 24, swatch: '#9fd0e6',
-    items: ["mitten", "wand", "key", "pouch"],
-    mode: {
-      hats: ['beanie'], items: ['snowball', 'snowball', 'drink', 'flag'],
-      tweak(p, rng) {
-        p.top.coat = true; if (rng.chance(0.75)) p.top.pat = 'solid';
-        p.sleeve = 'long'; p.bottom = { type: 'pants', c: rng.pick(PAL.pants) }; p.shoes = rng.pick(['#3a3350', '#7b4f2c', '#5b6b8c']);
-        if (rng.chance(0.55)) p.scarf = rng.pick(PAL.bright);
-        if (rng.chance(0.68)) p.hat = { type: rng.pick(['beanie', 'beanie', 'beanie', 'earmuff']), c1: rng.pick(PAL.bright), c2: rng.pick(['#ffffff', '#ffd23f', '#3a3350']) };
-        p.mitt = rng.pick(PAL.bright); p.acc = p.acc.filter(a => a !== 'sunglasses');
-      },
-    },
-    zone(sc, x, y) {
-      const p = sc.g.pond, dx = (x - p.x) / p.rx, dy = (y - p.y) / p.ry, d = dx * dx + dy * dy;
-      if (d < 0.86) return 'ice';
-      if (d < 1.12) return 'none';
-      return y > 146 ? 'land' : 'none';
-    },
-    person(sc, x, y, z) {
-      const rng = sc.rng;
-      if (z === 'ice') return rng.chance(0.62) ? randPerson(rng, this.mode, { x, y, pose: rng.pick(['walk', 'walk', 'cheer', 'wave']) }) : null;
-      if (z !== 'land') return null;
-      const p = randPerson(rng, this.mode, { x, y });
-      if (rng.chance(0.08)) { p.pose = 'ski'; p.item = null; }
-      return p;
-    },
-    ground(ctx, sc) {
-      ctx.fillStyle = '#f3f8fe'; ctx.fillRect(0, 0, sc.W, sc.H);
-      paintBlobs(ctx, sc.g.drifts);
-      const pt = sc.g.path; ctx.beginPath(); ctx.moveTo(pt[0][0], pt[0][1]);
-      for (let i = 1; i < pt.length - 1; i++) ctx.quadraticCurveTo(pt[i][0], pt[i][1], (pt[i][0] + pt[i + 1][0]) / 2, (pt[i][1] + pt[i + 1][1]) / 2);
-      ctx.lineTo(pt[pt.length - 1][0], pt[pt.length - 1][1]);
-      ctx.strokeStyle = '#e6edf7'; ctx.lineWidth = 58; ctx.stroke(); ctx.strokeStyle = '#eef0ea'; ctx.lineWidth = 44; ctx.stroke();
-      const p = sc.g.pond;
-      ell(ctx, p.x, p.y, p.rx + 12, p.ry + 9); ctx.fillStyle = '#ffffff'; ctx.fill();
-      ell(ctx, p.x, p.y, p.rx, p.ry); ctx.fillStyle = '#c5eaf6'; ctx.fill(); ctx.strokeStyle = '#9fd0e6'; ctx.lineWidth = 3; ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.6;
-      for (const q of sc.g.scratch) { ctx.beginPath(); ctx.ellipse(p.x + q.x, p.y + q.y, q.r, q.r * 0.4, q.rot, q.a, q.a + 1.6); ctx.stroke(); }
-    },
-    build(sc) {
-      const W = sc.W, H = sc.H, rng = sc.rng, m = this.mode, g = sc.g;
-      g.pond = { x: W * rng.range(0.55, 0.66), y: H * rng.range(0.52, 0.6), rx: W * 0.125, ry: H * 0.1 };
-      g.drifts = blobs(rng, 44, W, 100, H, 80, 230, 22, 56, ['#e6effa', '#e9f1fb', '#fbfdff']);
-      g.path = [[-20, H * 0.82], [W * 0.2, H * 0.72], [W * 0.38, H * 0.84], [W * 0.6, H * 0.9], [W * 0.8, H * 0.76], [W + 20, H * 0.7]];
-      g.scratch = []; for (let i = 0; i < 26; i++) g.scratch.push({ x: rng.range(-0.7, 0.7) * g.pond.rx, y: rng.range(-0.6, 0.6) * g.pond.ry, r: rng.range(18, 50), rot: rng.range(0, 3), a: rng.range(0, 6) });
-      sc.forestBand(true);
-
-      sc.scatter(6, 330, (x, y) => sc.addProp('cabin', x, y, { snow: true, flip: rng.chance(0.5) }), { y0: 260, y1: H - 80 });
-      sc.scatter(3, 260, (x, y) => sc.addProp('igloo', x, y, {}), { y0: 240 });
-      /* 눈싸움 */
-      sc.scatter(2, 300, (x, y) => {
-        if (x < 230 || x > W - 230) return false;
-        for (const sx of [-1, 1]) {
-          sc.addProp('fort', x + sx * 105, y, {});
-          for (let i = 0; i < 4; i++) sc.addPerson(randPerson(rng, m, { x: x + sx * (120 + rng.range(0, 48)), y: y + rng.range(-22, 22), pose: rng.pick(['wave', 'wave', 'hold']), item: 'snowball', flip: sx > 0 }));
-        }
-        for (let i = 0; i < 6; i++) sc.addProp('snowball', x + rng.range(-84, 84), y + rng.range(-6, 6), { lift: rng.range(20, 54) });
-      }, { y0: 280, y1: H - 100 });
-      /* 모닥불 둘레 */
-      sc.scatter(2, 300, (x, y) => { sc.addProp('fire', x, y, {}); sc.ring(x, y + 2, 58, 26, 9, m, { pose: 'sit' }); }, { y0: 300, y1: H - 80 });
-      /* 핫초코 노점 */
-      sc.scatter(2, 400, (x, y) => { if (x > W - 300 || !sc.stallSet(x, y, m)) return false; sc.queue(x + 60, y + 18, rng.int(5, 9), 19, m); }, { y0: 320 });
-      /* 펭귄 손님 */
-      for (let i = 0; i < 10; i++) {
-        const a = rng.range(0, TAU), x = g.pond.x + Math.cos(a) * (g.pond.rx + rng.range(24, 64)), y = g.pond.y + Math.sin(a) * (g.pond.ry + rng.range(18, 42));
-        if (!sc.near(x, y, 22)) sc.addProp('penguin', x, y, { flip: rng.chance(0.5) });
-      }
-      sc.scatter(10, 80, (x, y) => {
-        const flip = rng.chance(0.5);
-        sc.addProp('sled', x, y, { c1: rng.pick(PAL.bright), flip });
-        if (rng.chance(0.75)) sc.addPerson(randPerson(rng, m, { x: x - (flip ? -2 : 2), y: y + 0.5, lift: 5, pose: 'sit', s: 0.85, flip }));
-      });
-      /* 눈사람들 — 목표와 헷갈리는 것 포함 */
-      const looks = [{ hat: 'top', scarf: '#2f7fe0' }, { hat: 'top', scarf: '#35b56a' }, { hat: 'top' }, { hat: 'bucket', scarf: '#e8453c' }, { hat: 'bucket', scarf: '#e8453c' },
-        { hat: 'beanie', scarf: '#e8453c', hatC: '#3a3350' }, { hat: 'bucket', scarf: '#ffd23f' }, { hat: 'beanie', hatC: '#e8453c' }, { scarf: '#e8453c' }, { hat: 'bucket' }];
-      let li = 0;
-      sc.scatter(16, 90, (x, y) => sc.addProp('snowman', x, y, Object.assign({ s: rng.range(0.95, 1.1) }, looks[li++ % looks.length])));
-      sc.scatter(20, 100, (x, y) => sc.addProp('pile', x, y, { s: rng.range(0.9, 1.3) }));
-      sc.scatter(36, 90, (x, y) => sc.addProp('pine', x, y, { snow: true, s: rng.range(0.85, 1.15) }));
-      sc.scatter(10, 130, (x, y) => sc.addProp('lamp', x, y, {}));
-      sc.scatter(10, 100, (x, y) => sc.addProp('bench', x, y, {}));
-      sc.scatter(4, 200, (x, y) => sc.addProp('sign', x, y, {}));
-
-      for (let i = 0; i < 240; i++) sc.addFlat('sparkle', rng.range(0, W), rng.range(140, H), { c: rng.chance(0.5) ? '#ffffff' : 'rgba(150,190,235,.75)', s: rng.range(2, 4), r: 5, layer: 0 });
-      for (let i = 0; i < 30; i++) sc.addFlat('track', rng.range(60, W - 60), rng.range(180, H - 20), { b: rng.range(-14, 14), rot: rng.range(-0.5, 0.5), r: 70, layer: 0 });
-    },
-  },
-
-  /* ------------------------------------------------ 캠핑 숲 */
-  {
-    id: 'camp', name: '와글와글 캠핑 숲', sub: '강줄기 따라 텐트가 빼곡', W: 3200, H: 2000, par: 630,
-    minY: 146, cell: [46, 40], density: 0.46, spacing: 24, swatch: '#58b35a',
-    items: ["apple", "mushroom", "acorn", "feather"],
-    mode: { hats: ['cap', 'bucket', 'bucket', 'straw', 'beanie'], items: ['marsh', 'net', 'drink', 'flag', 'net'], packs: 0.24 },
-    zone(sc, x, y) {
-      const d = Math.abs(y - sc.river(x));
-      for (const b of sc.g.bridges) if (Math.abs(x - b) < 34 && d < 92) return 'land';
-      if (d < 58) return 'water';
-      if (d < 76) return 'none';
-      return y > 146 ? 'land' : 'none';
-    },
-    person(sc, x, y, z) {
-      const rng = sc.rng;
-      if (z === 'water') {
-        if (!rng.chance(0.16)) return null;
-        const p = randPerson(rng, this.mode, { x, y, pose: 'swim', arms: rng.chance(0.5) ? 'cheer' : 'stand', item: null });
-        p.acc = p.acc.filter(a => a !== 'backpack'); if (rng.chance(0.4)) p.tube = rng.pick(PAL.bright);
-        return p;
-      }
-      return z === 'land' ? randPerson(rng, this.mode, { x, y }) : null;
-    },
-    ground(ctx, sc) {
-      const W = sc.W;
-      ctx.fillStyle = '#a5d86f'; ctx.fillRect(0, 0, W, sc.H);
-      paintBlobs(ctx, sc.g.patches);
-      riverPath(ctx, sc, 74); ctx.fillStyle = '#dccb8e'; ctx.fill();
-      riverPath(ctx, sc, 62); ctx.fillStyle = '#62c0ea'; ctx.fill(); ctx.strokeStyle = '#3f9fd0'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.setLineDash([18, 30]);
-      for (const off of [-32, 0, 30]) {
-        ctx.lineDashOffset = off;
-        ctx.beginPath(); for (let x = 0; x <= W + 30; x += 30) { const y = sc.river(x) + off; if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-        ctx.stroke();
-      }
-      ctx.setLineDash([]); ctx.lineDashOffset = 0;
-    },
-    build(sc) {
-      const W = sc.W, H = sc.H, rng = sc.rng, m = this.mode, g = sc.g, th = this;
-      g.ph = rng.range(0, 6.28);
-      sc.river = x => H * 0.52 + H * 0.055 * Math.sin(x / W * 7.5 + g.ph) + H * 0.018 * Math.sin(x / W * 21 + g.ph * 2);
-      g.bridges = [W * rng.range(0.22, 0.32), W * rng.range(0.66, 0.78)];
-      g.patches = blobs(rng, 56, W, 0, H, 80, 240, 26, 64, ['#97cd61', '#b3e27d', '#9bd066']);
-      for (const bx of g.bridges) sc.addFlat('bridge', bx, sc.river(bx), { w: 84, h: 172, r: 110 });
-      sc.forestBand(false);
-
-      /* 강 위 */
-      for (let i = 0; i < 7; i++) {
-        const x = rng.range(80, W - 80), y = sc.river(x) + rng.range(-26, 30), fl = rng.chance(0.5);
-        if (g.bridges.some(b => Math.abs(b - x) < 120) || sc.near(x, y, 110)) continue;
-        sc.addPerson(randPerson(rng, m, { x: x - 9, y: y - 0.6, pose: 'sit', flip: fl, s: 1 }));
-        sc.addPerson(randPerson(rng, m, { x: x + 10, y: y - 0.5, pose: 'sit', flip: fl, s: 1 }));
-        sc.addProp('canoe', x, y, { c1: rng.pick(PAL.bright) });
-      }
-      for (let i = 0; i < 18; i++) {
-        const x = rng.range(30, W - 30), y = sc.river(x) + rng.range(-46, 46);
-        if (th.zone(sc, x, y) === 'water' && !sc.blocked(x, y) && !sc.near(x, y, 30)) sc.addProp('duck', x, y, { c1: rng.chance(0.7) ? '#ffd23f' : '#ffffff', flip: rng.chance(0.5) });
-      }
-      for (let i = 0; i < 10; i++) {
-        const x = rng.range(60, W - 60), y = sc.river(x) - 66;
-        if (g.bridges.some(b => Math.abs(b - x) < 70) || sc.near(x, y, 40)) continue;
-        sc.addPerson(randPerson(rng, m, { x, y, pose: 'hold', item: 'rod', flip: false }));
-      }
-      /* 푸드트럭 · 모닥불 · 줄다리기 · 소풍 */
-      sc.scatter(3, 420, (x, y) => {
-        if (x > W - 380) return false;
-        sc.addProp('van', x, y, { c1: rng.pick(['#ff9ec4', '#8fd8f0', '#ffd23f', '#a7e0d0']) });
-        sc.queue(x + 76, y + 6, rng.int(5, 9), 19, m);
-      }, { y0: 260 });
-      sc.scatter(9, 250, (x, y) => {
-        sc.addProp('fire', x, y, {});
-        const n = rng.int(5, 8);
-        for (let i = 0; i < n; i++) {
-          const a = i / n * TAU + 0.4;
-          sc.addPerson(randPerson(rng, m, { x: x + Math.cos(a) * 56, y: y + 2 + Math.sin(a) * 25, pose: 'sit', item: rng.chance(0.6) ? 'marsh' : null, flip: Math.cos(a) > 0 }));
-        }
-        if (rng.chance(0.7)) sc.addProp('log', x + rng.pick([-1, 1]) * 88, y + rng.range(-4, 10), {});
-      }, { y0: 240 });
-      sc.scatter(1, 280, (x, y) => { if (x < 200 || x > W - 200) return false; sc.tug(x, y, 6, m); }, { y0: 260 });
-      sc.scatter(7, 200, (x, y) => sc.picnic(x, y, m), { y0: 220 });
-      sc.scatter(8, 200, (x, y) => {
-        sc.addProp('ptable', x, y, {});
-        sc.addPerson(randPerson(rng, m, { x: x - 13, y: y + 5, lift: 7, pose: 'sit', flip: false }));
-        if (rng.chance(0.7)) sc.addPerson(randPerson(rng, m, { x: x + 14, y: y - 9, pose: 'stand' }));
-      }, { y0: 220 });
-      /* 텐트 마을 */
-      sc.scatter(20, 150, (x, y) => {
-        sc.addProp('tent', x, y, { c1: rng.pick(PAL.bright), c2: rng.pick(['#ffffff', '#ffd23f', '#f4efe2']), s: rng.range(0.95, 1.2) });
-        if (rng.chance(0.5)) sc.addPerson(randPerson(rng, m, { x: x + rng.range(-46, 46), y: y + rng.range(8, 18), pose: rng.pick(['sit', 'stand', 'wave']) }));
-      }, { y0: 230 });
-      sc.scatter(30, 120, (x, y) => sc.addProp('tree', x, y, { c1: rng.pick(['#4fae4a', '#3f9d58', '#6bbf4a']), fruit: rng.chance(0.25) ? '#e8453c' : null, s: rng.range(0.9, 1.2) }));
-      sc.scatter(18, 110, (x, y) => sc.addProp('pine', x, y, { s: rng.range(0.9, 1.15) }));
-      sc.scatter(28, 80, (x, y) => sc.addProp('bush', x, y, { dot: rng.chance(0.4) ? rng.pick(['#e8453c', '#9a6be0', '#ffd23f']) : null, c1: rng.pick(['#58b35a', '#4a9e52']) }));
-      sc.scatter(14, 80, (x, y) => sc.addProp('stump', x, y, {}));
-      sc.scatter(12, 90, (x, y) => sc.addProp('rock', x, y, { s: rng.range(0.85, 1.3) }));
-      sc.scatter(10, 120, (x, y) => sc.addProp('log', x, y, {}));
-      sc.scatter(5, 200, (x, y) => sc.addProp('sign', x, y, {}));
-      sc.scatter(26, 44, (x, y) => sc.addProp('mushroom', x, y, { c1: rng.chance(0.72) ? '#e8453c' : rng.pick(['#9a6be0', '#f08a24', '#19b5a5']), s: rng.range(0.9, 1.3) }));
-
-      for (let i = 0; i < 560; i++) {
-        const x = rng.range(0, W), y = rng.range(150, H);
-        if (th.zone(sc, x, y) !== 'land') continue;
-        if (i % 2) sc.addFlat('flower', x, y, { c: rng.pick(['#ffffff', '#ff9ec4', '#ffd23f', '#c9a8ff']), r: 6, layer: 0 });
-        else sc.addFlat('tuft', x, y, { c: '#6fa84a', r: 7, layer: 0 });
-      }
-    },
+    id: 'lighthouse', name: '등대 언덕의 저녁 피크닉', sub: '저녁 빵과 초대장을 들고 바닷바람 부는 언덕으로',
+    W: 1536, H: 1024, par: 300, swatch: '#cf9870',
+    cast: picnicCast,
+    items: [],
   },
   {
     id: 'picnic', name: '꽃송이 동물 피크닉', sub: '사과 과수원에 모인 숲속 친구들', W: 1536, H: 1024, par: 300, swatch: '#e5a8b7',
-    cast: CAST_LIST.filter(def => ['rabbit', 'fox', 'hedgehog', 'otter', 'badger', 'squirrel', 'frog', 'owl', 'mouse', 'lanterncat'].includes(def.id)),
+    cast: picnicCast,
     items: ['apple', 'acorn', 'teacup', 'book'],
   },
 ];
 
+for (const pack of stagePackList()) {
+  THEMES.push({ id: pack.id, name: pack.name, sub: pack.sub, W: 1536, H: 1024, par: 300, swatch: pack.swatch, cast: picnicCast, items: [], hideBase: pack.hideBase ?? .5 });
+}
+
 /* 메뉴와 플레이에 공개할 스테이지만 고른다. */
-const playableThemes = THEMES.filter(th => th.id === 'picnic');
+const playableThemes = ['picnic', 'lighthouse', 'greenhouse']
+  .concat(stagePackList().filter(pack => pack.ready || pack.id === draftStageId).map(pack => pack.id))
+  .map(id => THEMES.find(th => th.id === id));
 
 /* ============================================================
    주인공 배치 · 닮은꼴 · 군중 채우기
@@ -1654,7 +1428,7 @@ function addImageLayer(sc, name, x, y, height) {
 /* 같은 시간값을 사용해 지도와 돋보기 안의 잎이 같은 위치에 나타나게 한다. */
 const leafMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function picnicAirFrame(scene, now) {
-  if (scene?.theme.id !== 'picnic') return -1;
+  if (!storyZonesByStage[scene?.theme.id]) return -1;
   return leafMotion.matches ? 0 : Math.floor(now / 40);
 }
 const leafColors = ['#e8a832', '#c96332', '#86a345', '#e2bd4e'];
@@ -1676,7 +1450,8 @@ function drawAppleLeaves(ctx, scene, frame) {
     const loft = Math.min(startY * .6, scene.H * (.10 + .12 * (i % 3)));
     const y = startY + Math.min(h * .95, (scene.H - startY) * .85) * t
       - loft * Math.sin(wave) + h * .09 * Math.sin(4 * wave + seed) * Math.sin(wave);
-    const radius = Math.max(minRadius, h * (.066 + .014 * (i % 3)));
+    // 가운데 잔디까지 날아와도 동물 얼굴보다 작게 보이도록 나무 높이에 비해 작게 잡는다.
+    const radius = Math.max(minRadius, h * (.044 + .009 * (i % 3)));
     ctx.save();
     ctx.translate(x, y); ctx.rotate(wind * (.45 + .8 * Math.sin(4 * wave + seed)));
     ctx.scale(radius, radius * (.65 + .22 * Math.cos(6 * wave + seed)));
@@ -1771,10 +1546,303 @@ function drawBandNotes(ctx, scene, frame) {
   }
 }
 
+// 찻집 그림의 가로·세로 비율로 꽃 위치를 잡아 편집기에서 옮기거나 키워도 함께 움직인다.
+const beeFlowers = [[.27, .14], [.045, .71], [.905, .72], [.33, .53]];
+function drawTeaBee(ctx, shop, frame) {
+  const beat = frame * .04 / 2.1;
+  const stop = Math.floor(beat), phase = beat - stop;
+  const from = beeFlowers[stop % beeFlowers.length];
+  const to = beeFlowers[(stop + 1) % beeFlowers.length];
+  const travel = Math.max(0, (phase - .24) / .76);
+  const blend = travel * travel * (3 - 2 * travel);
+  const arc = Math.sin(Math.PI * travel);
+  const w = shop.bx1 - shop.bx0, h = shop.by1 - shop.by0;
+  const x = shop.bx0 + w * (from[0] + (to[0] - from[0]) * blend);
+  const y = shop.by0 + h * (from[1] + (to[1] - from[1]) * blend
+    - .13 * arc - .018 * Math.sin(beat * Math.PI * 4));
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(to[0] < from[0] ? -1 : 1, 1);
+  drawAmbientSprite(ctx, Math.floor(frame / 3) % 2 ? 'bee-down' : 'bee-up', h * .255, .5);
+  ctx.restore();
+}
+
+/* 과수원 사다리 나무 둘레를 노란 나비가 느릿느릿 맴돈다. 왼쪽 숲의 파란 나비와 짝을 이룬다. */
+function drawOrchardButterfly(ctx, sc, frame) {
+  const t = frame * .04;
+  const x = 548 + 24 * Math.sin(t * .47) + 5 * Math.sin(t * 1.31);
+  const y = 192 + 11 * Math.sin(t * .94 + .7) + 2.5 * Math.sin(t * 3.1);
+  ctx.save(); ctx.scale(sc.W / 600, sc.H / 400);
+  ctx.translate(x, y);
+  ctx.rotate(-.25 + .3 * Math.cos(t * .47));
+  ctx.scale(.74 + .26 * Math.cos(t * 7.8), 1);
+  drawAmbientSprite(ctx, 'gold-wing', 12, .5);
+  ctx.restore();
+}
+
+/* 비눗방울 생쥐의 막대에서 방울이 하나씩 떠올라 흔들리다 톡 터진다. */
+function drawSoapBubbles(ctx, sc, frame) {
+  if (!('bubbleMouse' in sc)) sc.bubbleMouse = sc.ents.find(e => /\/bubble-blower\./.test(e.art?.src || '')) || null;
+  const e = sc.bubbleMouse;
+  if (!e) return;
+  const w = e.bx1 - e.bx0, h = e.by1 - e.by0, side = e.flip ? -1 : 1;
+  // 그림 속 큰 방울 자리에서 출발해 바람을 타고 옆으로 흘러간다.
+  const ox = e.flip ? e.bx0 + w * .1 : e.bx1 - w * .1, oy = e.by0 + h * .12;
+  const seconds = frame * .04;
+  ctx.save();
+  for (let i = 0; i < 3; i++) {
+    const t = (seconds / 3.6 + i * .34) % 1;
+    const pop = t > .9 ? (t - .9) / .1 : 0;
+    const x = ox + side * h * (.12 + .6 * t) + h * .04 * Math.sin(t * 8 + i * 2);
+    const y = oy - h * (.04 + .32 * t) + h * .05 * Math.sin(t * 5 + i);
+    const r = h * (.045 + .035 * Math.min(1, t * 3) - .01 * i) * (1 + .5 * pop);
+    ctx.globalAlpha = Math.min(1, t * 10) * (1 - pop);
+    const fill = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+    fill.addColorStop(0, 'rgba(255,255,255,.12)'); fill.addColorStop(.7, 'rgba(206,232,255,.3)');
+    fill.addColorStop(1, 'rgba(236,190,240,.6)');
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.lineWidth = Math.max(.6, r * .09); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x - r * .38, y - r * .4, r * .2, r * .11, -.7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* 물받이 원화 안에서 양동이와 꽃무늬 찻잔의 수면 중심, 낙하 주기와 시작 시차. */
+const greenhouseDrips = [[.155, .23, 2.5, .1], [.35, .51, 2.1, 0]];
+/* 온실의 빗줄기는 유리창에, 물방울과 김은 그림 속 그릇과 찻잔에 맞춘다. */
+function drawGreenhouseAir(ctx, sc, frame) {
+  const sx = sc.W / 600, sy = sc.H / 400, seconds = frame * .04;
+  ctx.save();
+  ctx.scale(sx, sy);
+  ctx.lineCap = 'round';
+  ctx.save();
+  ctx.beginPath();
+  // 창틀과 기둥을 비워 두어 빗방울과 무지개가 유리 너머로 보인다.
+  for (const [left, right] of [[115, 142], [153, 177], [182, 211], [216, 236], [249, 271],
+    [277, 302], [309, 330], [344, 369], [375, 398], [404, 423], [434, 459], [466, 488]]) {
+    ctx.rect(left, 25, right - left, 49);
+  }
+  ctx.clip();
+  if (sc.rainbow) {
+    const bands = ['#e0997f', '#edbd80', '#ead899', '#a8cba0', '#96c5c7', '#abaac9'];
+    ctx.globalAlpha = .66;
+    ctx.lineWidth = 3.8;
+    bands.forEach((color, i) => {
+      ctx.beginPath();
+      ctx.ellipse(365, 78, 114 - i * 3.6, 49 - i * 3.3, -.04, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    });
+  } else if (!leafMotion.matches) {
+    ctx.lineWidth = 1.35;
+    ctx.strokeStyle = 'rgba(234,248,244,.6)';
+    ctx.beginPath();
+    for (let i = 0; i < 23; i++) {
+      const y = ((seconds * (18 + i % 4 * 3) + i * 19) % 81) - 8;
+      const x = 6 + i * 26 - y * .17;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 1.25, y + 7);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  const bowl = sc.catchBowls;
+  if (bowl && !sc.rainbow) for (const [u, v, period, delay] of greenhouseDrips) {
+    const x = (bowl.bx0 + (bowl.bx1 - bowl.bx0) * u) / sx;
+    const rimY = (bowl.by0 + (bowl.by1 - bowl.by0) * v) / sy;
+    const top = 28;
+    const phase = (seconds / period + delay) % 1;
+    const fall = Math.min(1, Math.max(0, (phase - .25) / .55));
+    const art = layerImages['greenhouse/ambient/drop-' + (phase < .2 ? 'a' : 'b')];
+    if (art && phase < .8) {
+      const w = 4.8, h = w * art.naturalHeight / art.naturalWidth;
+      const y = top + (rimY - top) * fall * fall;
+      ctx.drawImage(art, x - w / 2, y - h, w, h);
+    } else if (phase >= .8) {
+      const spread = (phase - .8) * 5;
+      ctx.beginPath();
+      ctx.ellipse(x, rimY, 1 + 6 * spread, .6 + 2 * spread, 0, 0, TAU);
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(222,244,242,' + (1 - spread) + ')';
+      ctx.stroke();
+    }
+  }
+
+  const cat = sc.steamCat;
+  if (cat) {
+    const art = layerImages['greenhouse/ambient/steam-' + (Math.sin(seconds * 3) < 0 ? 'b' : 'a')];
+    if (art) {
+      const w = (cat.bx1 - cat.bx0) / sx * .4, h = w * art.naturalHeight / art.naturalWidth;
+      const x = (cat.bx0 + (cat.bx1 - cat.bx0) * .76) / sx;
+      const y = (cat.by0 + (cat.by1 - cat.by0) * .46) / sy;
+      ctx.globalAlpha = .8;
+      ctx.drawImage(art, x - w / 2 + .55 * Math.sin(seconds * 2), y - h, w, h);
+    }
+  }
+  ctx.restore();
+}
+
+/* 등대 언덕 저녁: 덤불 셋 둘레를 반딧불이가 천천히 맴돌며 불빛을 깜빡인다(R10). 자리는 600×400 도면 기준 */
+const lighthouseFireflies = [[520, 300, 11, 0], [228, 196, 9, 2.1], [470, 205, 10, 4.3]];
+function drawLighthouseFireflies(ctx, sc, frame) {
+  const a = layerImages['lighthouse/ambient/firefly-a'], b = layerImages['lighthouse/ambient/firefly-b'];
+  if (!a || !b) return;
+  const t = leafMotion.matches ? 0 : frame * .04;
+  ctx.save(); ctx.scale(sc.W / 600, sc.H / 400);
+  for (const [x, y, r, d] of lighthouseFireflies) {
+    const p = t * .5 + d, glow = Math.sin(t * 2.3 + d * 3) > 0;
+    const art = glow ? b : a, w = 6, h = w * art.naturalHeight / art.naturalWidth;
+    ctx.globalAlpha = glow ? 1 : .8;
+    ctx.drawImage(art, x + r * Math.cos(p) - w / 2, y - 8 + r * .45 * Math.sin(p * 1.7) - h / 2, w, h);
+  }
+  ctx.restore();
+}
+/* 꽃 찻집 지붕에서 장미 꽃잎이 하나씩 팔랑 떨어진다(R10). 앞면(a)과 옆면(b)을 번갈아 그려 뒤집히는 것처럼 보인다 */
+function drawTeaPetals(ctx, shop, frame) {
+  const a = layerImages['picnic/ambient/petal-a'], b = layerImages['picnic/ambient/petal-b'];
+  if (!a || !b || frame < 0) return;
+  const t = leafMotion.matches ? 0 : frame * .04, w = (shop.bx1 - shop.bx0), h = (shop.by1 - shop.by0);
+  for (let i = 0; i < 4; i++) {
+    const life = (t * .18 + i / 4) % 1, x = shop.bx0 + w * (.2 + .6 * ((i * .37) % 1)) + Math.sin(life * 9 + i) * w * .06;
+    const y = shop.by0 + h * (.15 + .8 * life), size = w * .035;
+    ctx.save(); ctx.globalAlpha = Math.min(1, (1 - life) * 3);
+    ctx.translate(x, y); ctx.rotate(Math.sin(life * 7 + i) * .6);
+    ctx.drawImage(Math.sin(life * 14 + i) > 0 ? a : b, -size / 2, -size / 2, size, size);
+    ctx.restore();
+  }
+}
+/* ============================================================
+   스테이지 배경 효과(pack.effects). 좌표·크기는 600×400 도면 기준, 크기는 가로 폭.
+   type: fall(위에서 떨어짐) · rise(피어오르며 흐려짐) · spot(제자리 두 장 번갈아) · float(둥실 오르내림)
+         drift(경로를 따라 흘러감) · wander(작은 원을 그리며 맴돌고 깜빡임)
+   from: 다른 스테이지 그림을 빌릴 때 그 스테이지 ID. 부탁을 끝내면 celebrate 프레임이 화면 가득 쏟아진다.
+   ============================================================ */
+const fxHash = i => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
+function fxArt(sc, fx, i) {
+  return layerImages[sc.theme.id + '/ambient/' + fx.frames[i % fx.frames.length]];
+}
+function fxDraw(ctx, art, x, y, w, rot = 0, alpha = 1, flip = false) {
+  if (!art || w <= 0 || alpha <= 0) return;
+  const h = w * art.naturalHeight / art.naturalWidth;
+  ctx.save(); ctx.globalAlpha = Math.min(1, alpha); ctx.translate(x, y); if (rot) ctx.rotate(rot); if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(art, -w / 2, -h / 2, w, h); ctx.restore();
+}
+function fxFall(ctx, sc, fx, t, count = fx.count, speedMul = 1) {
+  const [x0, y0, x1, y1] = fx.region || [0, -10, 600, 410];
+  for (let i = 0; i < count; i++) {
+    const seed = fxHash(i + (fx.seed || 0)), life = (t * (fx.speed || .05) * speedMul * (.7 + seed * .6) + seed) % 1;
+    const x = x0 + fxHash(i * 7 + 3) * (x1 - x0) + Math.sin(t * .9 + i * 1.7) * (fx.sway ?? 10);
+    const y = y0 + life * (y1 - y0), fade = Math.min(1, life * 6, (1 - life) * 6);
+    const flip = Math.sin(t * 2.2 + i) > 0;
+    fxDraw(ctx, fxArt(sc, fx, flip ? 1 : 0), x, y, fx.size * (.7 + seed * .6), Math.sin(t * 1.3 + i) * .6, fade * (fx.alpha ?? 1), flip);
+  }
+}
+function drawPackEffects(ctx, sc, frame) {
+  const pack = stagePacks[sc.theme.id];
+  if (!pack?.effects) return;
+  const t = leafMotion.matches ? 0 : frame * .04;
+  ctx.save(); ctx.scale(sc.W / 600, sc.H / 400);
+  for (const fx of pack.effects) {
+    if (fx.type === 'fall') fxFall(ctx, sc, fx, t);
+    else if (fx.type === 'spot') {
+      fx.spots.forEach(([x, y, w], i) => fxDraw(ctx, fxArt(sc, fx, Math.floor(t / (fx.period || .6) + i * .5) % 2), x, y, w || fx.size, 0, fx.alpha ?? 1));
+    } else if (fx.type === 'float') {
+      fx.spots.forEach(([x, y, w], i) => {
+        const p = t * 2 * Math.PI / (fx.period || 6) + i * 2.1;
+        fxDraw(ctx, fxArt(sc, fx, Math.sin(p * 3) > 0 ? 0 : 1), x + Math.sin(p * .5) * (fx.drift || 6), y + Math.sin(p) * (fx.amp || 6), w || fx.size);
+      });
+    } else if (fx.type === 'rise') {
+      fx.spots.forEach(([x, y, w], i) => {
+        for (let k = 0; k < 3; k++) {
+          const life = (t / (fx.period || 3) + k / 3 + i * .37) % 1;
+          fxDraw(ctx, fxArt(sc, fx, k), x + Math.sin(life * 4 + i) * 4, y - life * (fx.height || 30), (w || fx.size) * (.6 + life * .8), 0, (1 - life) * Math.min(1, life * 5) * (fx.alpha ?? .9));
+        }
+      });
+    } else if (fx.type === 'drift') {
+      const path = fx.path, n = path.length - 1;
+      for (let i = 0; i < fx.count; i++) {
+        const u = ((t / (fx.period || 30) + i / fx.count) % 1) * n, k = Math.min(n - 1, Math.floor(u)), f = u - k;
+        const x = path[k][0] + (path[k + 1][0] - path[k][0]) * f, y = path[k][1] + (path[k + 1][1] - path[k][1]) * f + Math.sin(t * 1.5 + i) * 1.5;
+        fxDraw(ctx, fxArt(sc, fx, Math.sin(t * 1.1 + i) > 0 ? 0 : 1), x, y, fx.size, Math.sin(t * .7 + i) * .3, Math.min(1, f * 4 + (k ? 1 : 0), (n - u) * 2));
+      }
+    } else if (fx.type === 'wander') {
+      fx.spots.forEach(([cx, cy, r], i) => {
+        const p = t * (.4 + fxHash(i) * .4) + i * 2.3, glow = Math.sin(t * 2.3 + i * 3) > 0;
+        fxDraw(ctx, fxArt(sc, fx, glow ? 1 : 0), cx + Math.cos(p) * r, cy + Math.sin(p * 1.6) * r * .5, fx.size, 0, glow ? 1 : .75);
+      });
+    }
+  }
+  /* 부탁을 끝낸 순간: 그 스테이지 축하 프레임이 5초 동안 화면 가득 쏟아진다 */
+  const cel = pack.celebrate, since = sc.celebrateAt ? (performance.now() - sc.celebrateAt) / 1000 : 99;
+  if (cel && since < 5) {
+    ctx.globalAlpha = Math.min(1, (5 - since) / 1.2);
+    fxFall(ctx, sc, { frames: cel, size: 10, speed: .2, region: [0, -20, 600, 420], sway: 18, seed: 50 }, since * 25, 46, 1);
+    ctx.globalAlpha = 1;
+  }
+  if (sc.aurora) drawAurora(ctx, t);
+  ctx.restore();
+}
+/* 산장 온천 마무리: 세 부탁을 모두 끝내면 밤하늘에 초록·분홍 오로라 커튼이 천천히 일렁인다 */
+function drawAurora(ctx, t) {
+  ctx.save(); ctx.globalCompositeOperation = 'screen';
+  const bands = [['rgba(120, 230, 170, .5)', 18, 0], ['rgba(170, 140, 230, .34)', 34, 1.7], ['rgba(250, 170, 200, .24)', 50, 3.1]];
+  for (const [color, base, ph] of bands) {
+    const g = ctx.createLinearGradient(0, 0, 0, base + 40);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.55, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0);
+    for (let x = 0; x <= 600; x += 20) ctx.lineTo(x, base + Math.sin(x * .018 + t * .35 + ph) * 12 + Math.sin(x * .05 + t * .8) * 4);
+    for (let x = 600; x >= 0; x -= 20) ctx.lineTo(x, base + 34 + Math.sin(x * .014 + t * .3 + ph) * 10);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawPicnicAir(ctx, scene, frame) {
   if (frame < 0) return;
+  if (!leafMotion.matches && flyingGuests[scene.theme.id]) {
+    // 두 장은 몸통과 접점이 같아 진행 방향을 바꾸어도 날개만 움직인다.
+    const tick = frame - (scene.flightStart ??= frame);
+    const phase = tick % 375;
+    if (phase < 190) {
+      const reverse = Math.floor(tick / 375) % 2 === 1;
+      const pose = Math.floor(tick / 4) % 2 ? 'b' : 'a';
+      const art = layerImages[scene.theme.id + '/ambient/' + flyingGuests[scene.theme.id] + '-' + pose];
+      if (art) {
+        const u = phase / 189, width = scene.W * .038;
+        const x = (reverse ? 1.04 - 1.08 * u : -.04 + 1.08 * u) * scene.W;
+        const y = (.15 + .035 * Math.sin(u * 7) + .008 * Math.sin(u * 21)) * scene.H;
+        const h = width * art.naturalHeight / art.naturalWidth;
+        ctx.save(); ctx.translate(x, y); if (reverse) ctx.scale(-1, 1);
+        ctx.drawImage(art, -width / 2, -h / 2, width, h); ctx.restore();
+      }
+    }
+  }
+  if (stagePacks[scene.theme.id]) { drawPackEffects(ctx, scene, frame); return; }
+  if (scene.theme.id === 'greenhouse') {
+    drawGreenhouseAir(ctx, scene, frame);
+    return;
+  }
+  if (scene.theme.id === 'lighthouse') {
+    const t = leafMotion.matches ? 0 : frame * .04;
+    const phase = t * 2 * Math.PI / 9;
+    const art = layerImages['lighthouse/ambient/tern-' + (Math.sin(t * 17) < 0 ? 'down' : 'up')];
+    if (!art) return;
+    const x = (45 + 29 * Math.sin(phase)) * scene.W / 600;
+    const y = (210 - 8 * Math.cos(phase) + 1.4 * Math.sin(phase * 3)) * scene.H / 400;
+    const width = scene.W * .032, height = width * art.naturalHeight / art.naturalWidth;
+    ctx.save(); ctx.translate(x, y);
+    if (Math.cos(phase) < 0) ctx.scale(-1, 1);
+    ctx.drawImage(art, -width / 2, -height / 2, width, height); ctx.restore();
+    drawLighthouseFireflies(ctx, scene, frame);
+    return;
+  }
   if (!leafMotion.matches) {
     drawBandNotes(ctx, scene, frame);
+    drawSoapBubbles(ctx, scene, frame);
+    drawOrchardButterfly(ctx, scene, frame);
     for (const [i, shop] of (scene.teaShops || []).entries()) drawTeaSteam(ctx, shop, frame * .04 + i * 1.7);
     const light = scene.oakLight ??= makeOakLight(scene);
     ctx.save();
@@ -1785,16 +1853,22 @@ function drawPicnicAir(ctx, scene, frame) {
     });
     ctx.restore();
   }
+  if (scene.teaShops?.length) drawTeaBee(ctx, scene.teaShops[0], leafMotion.matches ? 0 : frame);
   if (scene.appleTrees?.length) drawAppleLeaves(ctx, scene, frame);
+  if (scene.teaShops?.length) drawTeaPetals(ctx, scene.teaShops[0], frame);
 }
 
-function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefault) {
+function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = picnicLookDefault) {
   const sc = new Scene(theme, seed);
   if (sceneImages[theme.id]) {
     sc.backdrop = sceneImages[theme.id];
-    sc.W = theme.id === 'picnic' ? theme.W : sc.backdrop.width;
-    sc.H = theme.id === 'picnic' ? theme.H : sc.backdrop.height;
+    const zoned = !!zones;
+    sc.W = zoned ? theme.W : sc.backdrop.width;
+    sc.H = zoned ? theme.H : sc.backdrop.height;
     sc.scenery = sceneryLayers(sc);
+    if (theme.id === 'lighthouse') sc.look = { ...picnicLookDefault, animalShadow: 76, propShadow: 63 };
+    if (theme.id === 'greenhouse') sc.look = { ...picnicLookDefault, animalShadow: 72, propShadow: 58 };
+    if (stagePacks[theme.id]?.look) sc.look = { ...picnicLookDefault, ...stagePacks[theme.id].look };
     if (theme.id === 'picnic') {
       sc.look = look;
       const backdropTrees = picnicStoryZones.flatMap(z => z.landmarks.filter(tree => tree.paintedInBackdrop));
@@ -1812,14 +1886,30 @@ function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefa
           }
         }
       }
+    }
+    if (zoned) {
       for (const zone of zones) for (const obj of zone.objects || picnicObjects(zone)) {
         const ent = addImageLayer(sc, obj.art, obj.x * sc.W / 600, obj.y * sc.H / 400, obj.size * sc.H / 400);
         if (ent) {
           ent.editObject = obj; ent.zone = zone; ent.isShadowProp = obj.art.startsWith('props/');
+          if (theme.id === 'lighthouse' && obj.art === 'props/blue-napkin') sc.windNapkin = ent;
+          if (theme.id === 'lighthouse' && obj.art === 'props/laundry-line' && layerImages['lighthouse/props/laundry-line-b']) ent.frames = [ent.art, layerImages['lighthouse/props/laundry-line-b']];
+          if (theme.id === 'greenhouse' && obj.art === 'props/catch-bowls') sc.catchBowls = ent;
+          if (theme.id === 'greenhouse' && obj.art === 'animals/steam-cat') sc.steamCat = ent;
         }
       }
+      if (sc.windNapkin) fitWindNapkin(sc);
+      // 내 피크닉 자리: 부탁 선물과 초대한 손님 (game.js 가 theme.decor 로 넘긴다)
+      for (const d of theme.decor || []) {
+        const height = d.guest ? figureHeight(d.y) * (d.size || 1) : d.size;
+        const ent = addImageLayer(sc, d.art, d.x * sc.W / 600, d.y * sc.H / 400, height * sc.H / 400);
+        if (!ent) continue;
+        ent.isDecor = true;
+        if (d.guest) ent.tid = d.guest;
+        else { ent.editObject = { id: 'decor:' + d.art, art: d.art, x: d.x, y: d.y, size: d.size }; ent.isShadowProp = true; }
+      }
     }
-    const layers = theme.id === 'picnic' ? [] : sceneLayers[theme.id] || [];
+    const layers = zoned ? [] : sceneLayers[theme.id] || [];
     for (const [name, anchorX, anchorY, size] of layers) {
       const x = anchorX * sc.W / 600, y = anchorY * sc.H / 400;
       const height = name.startsWith('props/') ? size : figureHeight(anchorY) * size;
@@ -1838,15 +1928,25 @@ function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefa
         if (!layout || layout.baseX != null) occupied.add((layout?.baseX ?? x) + ',' + (layout?.baseY ?? y));
       }
     }
-    const solidProps = sc.ents.filter(e => !e.paintedInBackdrop && (e.landmark || e.isShadowProp));
-    const spots = sceneSpots[theme.id].filter(([x, y]) => !occupied.has(x + ',' + y));
+    const solidProps = sc.ents.filter(e => !e.paintedInBackdrop && (e.landmark || e.isShadowProp || (zoned && theme.id !== 'picnic')));
+    const spots = sceneSpots[theme.id].concat(theme.hides || [], stagePacks[theme.id]?.coverSpots || []).filter(([x, y]) => !occupied.has(x + ',' + y));
     const cast = shuffledCast(sc.rng, theme.cast);
-    const targets = cast.slice(0, SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
-    const visitors = cast.slice(SEARCH_CAST_COUNT, SEARCH_CAST_COUNT + 6);
+    // 부탁 판은 숨는 손님 수(searchCount)와 물건 목록(items)을 테마 대신 정한다.
+    const targets = cast.slice(0, theme.searchCount ?? SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
+    const visitors = cast.filter(def => !targets.includes(def)).slice(0, 6);
     for (const def of targets.concat(visitors)) {
       const start = Math.floor(sc.rng() * spots.length);
-      let pick = start, best = -1;
+      let pick = start, best = -1e9;
       // 얼굴이나 물건 중심이 전경에 완전히 묻히지 않는 빈자리를 먼저 쓴다.
+      // 꼭꼭 숨는 친구(theme.hideSkill): 친해진 손님은 세 부분 중 하나(9점), 단짝은 둘(6점)이 소품에 가려진 자리를 고른다.
+      // 그래도 한 부분은 반드시 다 보이게(4점 이상) 해서 찾을 수 없는 자리는 고르지 않는다.
+      // hideBase: 그 스테이지 손님이 처음부터 갖는 숨는 솜씨. 빈 땅이 많아 손님이 다 보이던 스테이지는 1(한 부분은 가려진 자리)
+      // hideBase 가 0~1 사이면 그 비율만큼의 손님만(판마다 무작위로) 한 부분이 가려진 자리를 고른다.
+      const base = (theme.hideBase || 0) >= 1 || sc.rng() < (theme.hideBase || 0) ? 1 : 0;
+      const skill = targets.includes(def) ? Math.max(base, theme.hideSkill?.[def.id] || 0) : 0;
+      const goal = skill === 2 ? 6 : skill === 1 ? 9 : 12;
+      const score = v => v < 4 ? v - 100 : 12 - Math.abs(v - goal);
+      const cover = skill ? sc.ents.filter(e => !e.paintedInBackdrop && !e.isTarget && !e.isStory) : solidProps;
       for (let n = 0; n < spots.length; n++) {
         const i = (start + n) % spots.length, [px, py] = spots[i];
         const foot = py * sc.H / 400, cx = px * sc.W / 600;
@@ -1855,12 +1955,12 @@ function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefa
         for (const part of [.35, .65, .8]) {
           const cy = foot - height * part;
           if (behindScenery(sc, foot, cx, cy)) continue;
-          const covered = solidProps.some(e => e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * sc.H / 400 > foot &&
+          const covered = cover.some(e => e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * sc.H / 400 > foot &&
             cx > e.bx0 && cx < e.bx1 && cy > e.by0 && cy < e.by1);
           visible += covered ? 1 : 4;
         }
-        if (visible > best) { best = visible; pick = i; }
-        if (visible === 12) break;
+        if (score(visible) > best) { best = score(visible); pick = i; }
+        if (visible === goal) break;
       }
       const [[x, y]] = spots.splice(pick, 1);
       const charHeight = figureHeight(y) * sc.H / 400;
@@ -1883,6 +1983,15 @@ function buildScene(theme, seed, zones = picnicStoryZones, look = picnicLookDefa
       if (ent.isTarget) sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, found: false, foundAt: 0 });
     }
     if (theme.id === 'picnic') {
+      // 발을 축으로 기울 때 원래 사각형 밖으로 나가는 머리와 소품까지 함께 다시 그린다.
+      sc.wobblers = sc.ents.filter(e => GAG_OF[e.editObject?.art?.slice(8)] === 'wobble');
+      for (const e of sc.wobblers) {
+        const h = e.by1 - e.by0, halfWidth = (e.bx1 - e.bx0) / 2;
+        const side = Math.ceil(.13 * h + .02 * halfWidth) + 2;
+        const vertical = Math.ceil(.13 * halfWidth + .03 * h) + 2;
+        e.wobbleBounds = { bx0: e.bx0 - side, bx1: e.bx1 + side,
+          by0: e.by0 - vertical, by1: e.by1 + vertical };
+      }
       sc.hammocks = sc.ents.filter(e => e.landmark?.prop === 'leaf-hammock' || e.editObject?.art === 'props/leaf-hammock');
       for (const bed of sc.hammocks) bed.isHammock = true;
       for (const rabbit of sc.ents.filter(e => e.editObject?.art === 'animals/hammock-nap')) {

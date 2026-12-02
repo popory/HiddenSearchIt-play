@@ -33,14 +33,11 @@
     + '|' + (sc.stories || []).length + '|' + sc.ents.length;
   function saveProgress() {
     if (mode !== 'play' || !scene || !st.theme || !st.sig) return;
-    const idx = (list, ok) => list.map((x, i) => ok(x) ? i : -1).filter(i => i >= 0);
     store.set('save.' + st.theme.id, {
-      v: 1, seed: st.seed, sig: st.sig, at: Date.now(), time: elapsed(), done: st.done,
+      v: 1, seed: st.seed, sig: st.sig, request: st.request?.id, at: Date.now(), time: elapsed(), done: st.done,
       misses: st.misses, hints: st.hints, hintsUsed: st.hintsUsed,
       found: scene.targets.filter(t => t.found).map(t => t.id), total: scene.targets.length,
-      seen: idx(scene.stories || [], s => s.seen), stories: (scene.stories || []).length,
-      checked: idx(scene.ents, e => e.checked),
-      cam: { x: cam.x, y: cam.y, z: cam.z },
+      cam: { x: cam.x, y: cam.y, z: cam.z }, place: st.place, hide: st.hide, rainbow: scene.rainbow || undefined, sparkle: st.sparkle || undefined,
     });
     store.set('save.last', st.theme.id);
   }
@@ -124,7 +121,7 @@
   let currentAirFrame = -1;
   function render(now) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = scene?.theme.id === 'picnic' ? '#304b3d' : '#263050'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (!scene) return;
     const z = cam.z, ox = vw / 2 - cam.x * z, oy = vh / 2 - cam.y * z;
     ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
@@ -245,15 +242,6 @@
       if (age < 1) { r *= 1 + (1 - easeOut(age)) * 1.8; dirty = true; }
       drawEffect('found-ring', cx, cy, r * 1.08);
     }
-    /* 찾아보기에서 이미 센 친구에게 작은 체크 표시 */
-    for (const e of new Set((scene.quests || []).flatMap(q => q.ents))) {
-      if (!e.checked) continue;
-      const r = clamp(9 / z, 5, 15), x = e.bx1 - r * 0.7, y = e.by0 + r * 0.7;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = '#40664d'; ctx.fill();
-      ctx.lineWidth = r * 0.22; ctx.strokeStyle = '#f5e9c9'; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x - r * 0.45, y); ctx.lineTo(x - r * 0.1, y + r * 0.38); ctx.lineTo(x + r * 0.5, y - r * 0.38);
-      ctx.lineWidth = r * 0.3; ctx.lineJoin = 'round'; ctx.stroke();
-    }
     drawEmotes(now, z);
     marks = marks.filter(f => now - f.t0 < f.dur);
     for (const f of marks) {
@@ -267,7 +255,7 @@
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, TAU); ctx.clip();
-    ctx.fillStyle = scene?.theme.id === 'picnic' ? '#304b3d' : '#263050'; ctx.fillRect(mouse.x - R, mouse.y - R, 2 * R, 2 * R);
+    ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(mouse.x - R, mouse.y - R, 2 * R, 2 * R);
     ctx.setTransform(dpr * lz, 0, 0, dpr * lz, dpr * (mouse.x - w.x * lz), dpr * (mouse.y - w.y * lz));
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz }, currentAirFrame);
@@ -322,18 +310,16 @@
   const elapsed = () => { const now = performance.now(); return st.done ? st.final : (now - st.t0 - st.pausedMs - reading(now)) / 1000 + st.penalty; };
   function stopReading() { st.pausedMs += reading(performance.now()); st.readFrom = st.readTo = 0; }
   function startReading(ms) { stopReading(); if (st.done) return; st.readFrom = performance.now(); st.readTo = st.readFrom + ms; }
-  /* 별은 빠르기가 아니라 얼마나 구경했는지로 준다: 모두 찾기 1개, 이야기 절반 2개, 이야기 전부 3개 */
+  /* 별은 빠르기가 아니라 스스로 찾았는지로 준다: 힌트 없이 3개, 힌트 1~2번 2개, 그보다 많으면 1개 */
   function starsNow() {
     if (scene.targets.some(t => !t.found)) return 0;
-    const s = scene.stories || [], n = s.filter(q => q.seen).length;
-    return !s.length || n === s.length ? 3 : n * 2 >= s.length ? 2 : 1;
+    return st.hintsUsed === 0 ? 3 : st.hintsUsed <= 2 ? 2 : 1;
   }
   /* 예전 기록의 stars 는 시간 기준이라 이어받지 않고, look 값으로 새로 센다 */
   function saveBest() {
-    const s = scene.stories || [], seen = s.filter(q => q.seen).length, stars = starsNow();
+    const stars = starsNow();
     const b = store.get('best.' + st.theme.id, null) || {};
-    store.set('best.' + st.theme.id, { look: Math.max(b.look || 0, stars), t: b.t == null ? st.final : Math.min(b.t, st.final),
-      seen: Math.max(b.seen || 0, seen), total: s.length });
+    store.set('best.' + st.theme.id, { look: Math.max(b.look || 0, stars), t: b.t == null ? st.final : Math.min(b.t, st.final) });
     return stars > (b.look || 0);
   }
   function showStars(element, count) {
@@ -358,9 +344,10 @@
     $('#count').textContent = scene.targets.filter(t => t.found).length + ' / ' + scene.targets.length;
     $('#hintN').textContent = st.hints;
     $('#btnHint').disabled = st.hints <= 0 || st.done;
-    const stories = scene.stories || [];
-    $('#storyChip').classList.toggle('hidden', !stories.length);
-    $('#storyN').textContent = stories.filter(s => s.seen).length + ' / ' + stories.length;
+    acornTick();
+    $('#acornN').textContent = st.acorns;
+    $('#acornChip').classList.toggle('hidden', st.done);
+    $('#acornChip').classList.toggle('empty', !st.done && st.acorns <= 0);
     $('#timeChip').classList.toggle('paused', !st.done && reading(performance.now()) > 0 && performance.now() < st.readTo);
   }
   function flashPenalty(sec) {
@@ -375,12 +362,67 @@
     image.width = image.height = size;
     return image;
   }
+  function openNote(title, text, src) {
+    const note = $('#fieldNote'), image = $('#notePicture');
+    $('#noteTitle').textContent = title;
+    $('#noteText').textContent = text;
+    image.hidden = !src;
+    if (src) image.src = src;
+    note.showModal();
+    startReading(Infinity);
+  }
+  $('#fieldNote').addEventListener('close', stopReading);
+  $('#lvName').addEventListener('click', () => {
+    const req = st.request;
+    if (req) openNote(req.from + '의 부탁 · ' + req.title, req.text);
+  });
+
+  const friendClues = {
+    'tuba-otter': '커다란 금빛 튜바에 입을 대고 있어요.',
+    'walnut-drummer': '양손에 북채를 하나씩 들고 호두 북을 쳐요.',
+    'accordion-frog': '두 앞발 사이에 주름진 아코디언이 보여요.',
+    'jam-lick': '달콤한 잼을 몰래 맛보는 다람쥐예요.',
+    'cream-whiskers': '고양이 수염에 하얀 크림이 묻었어요.',
+    'honey-run': '꿀병을 안고 뛰어요. 벌들이 뒤따라와요!',
+    'apple-squirrel': '사과를 모으느라 두 볼이 빵빵해요.',
+    'harvest-rabbit': '긴 귀를 쫑긋 세우고 사과를 따요.',
+    'plum-catch': '앞발을 벌리고 떨어지는 자두를 받아요.'
+  };
+  /* 고정 친구 목록 그림은 원래 캐릭터 그림을 줄여 쓰므로, 투명 여백을 잘라 정사각에 꽉 차게 보여 준다(옆으로 긴 그림이 작아 보이지 않게) */
+  function cropOnLoad(img) {
+    const crop = () => {
+      if (img.dataset.cropped || !img.naturalWidth) return;
+      const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      let d; try { d = g.getImageData(0, 0, w, h).data; } catch (err) { return; }
+      let x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 24) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      if (x1 < 0) return;
+      const side = Math.max(x1 - x0, y1 - y0) + 8, out = document.createElement('canvas');
+      out.width = out.height = side;
+      out.getContext('2d').drawImage(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1, (side - (x1 - x0)) / 2, (side - (y1 - y0)) / 2, x1 - x0 + 1, y1 - y0 + 1);
+      img.dataset.cropped = '1';
+      img.src = out.toDataURL();
+    };
+    if (img.complete) crop(); else img.addEventListener('load', crop, { once: true });
+  }
   function buildTray() {
     const tray = $('#tray'); tray.innerHTML = '';
     for (const t of scene.targets) {
-      const card = el('div', 'card'); card.dataset.id = t.id; card.title = t.desc;
-      card.appendChild(portrait(t.def, 'tray', 68, 'assets/scenes/' + scene.theme.id + '/ui/tray/' + t.id + (scene.theme.id === 'picnic' ? '.png?v=picnic2' : '.png')));
+      const card = el(st.request ? 'button' : 'div', 'card'); card.dataset.id = t.id; card.title = t.desc;
+      if (t.bystander) card.classList.add('request-friend');
+      const face = portrait(t.def, 'tray', 68, t.tray || localArt(scene.theme, 'ui/tray/' + t.id));
+      if (t.bystander) cropOnLoad(face);
+      card.appendChild(face);
       card.appendChild(el('div', 'nm', t.name));
+      if (st.request) {
+        card.type = 'button';
+        card.setAttribute('aria-label', t.name + ' · 생김새 보기');
+        card.addEventListener('click', () => openNote(t.name, t.desc, t.ent.art?.src || card.querySelector('img').src));
+      }
       tray.appendChild(card);
     }
     tray.scrollLeft = 0; tray.scrollTop = 0;
@@ -394,11 +436,98 @@
   $('#tray').addEventListener('scroll', syncTrayEdges, { passive: true });
   window.addEventListener('resize', syncTrayEdges);
 
-  /* fresh 가 아니면 저장된 판이 있을 때 그 판을 이어서 연다 */
-  function startLevel(th, fresh) {
+  /* 부탁과 성장 기록은 장소별로 나누고 숨는 손님은 같은 원화와 목록 그림을 쓴다. */
+  const stages = {
+    picnic: {
+      requests: picnicRequests, spot: picnicMySpot, label: art => picnicEditor.label(art),
+      clues: friendClues, voices: picnicBystanderLines, props: picnicPropLines, guests: picnicTargetLines,
+      friendLines: picnicFriendLines, surround: '#304b3d'
+    },
+    lighthouse: {
+      requests: lighthouseRequests, spot: lighthouseMySpot, label: art => lighthouseLabels[art] || picnicEditor.label(art),
+      clues: lighthouseClues, voices: lighthouseBystanderLines, props: lighthousePropLines,
+      guests: lighthouseTargetLines, surround: '#455a5a'
+    },
+    greenhouse: {
+      requests: greenhouseRequests, spot: greenhouseMySpot, label: art => greenhouseLabels[art] || picnicEditor.label(art),
+      clues: greenhouseClues, voices: greenhouseBystanderLines, props: greenhousePropLines,
+      guests: greenhouseTargetLines, surround: '#3d5148'
+    }
+  };
+  for (const pack of stagePackList()) {
+    stages[pack.id] = {
+      requests: pack.requests, spot: pack.mySpot, label: art => pack.labels[art] || picnicEditor.label(art),
+      clues: pack.clues, voices: { ...picnicBystanderLines, ...pack.voices }, props: pack.propLines, guests: pack.guestLines, surround: pack.surround
+    };
+  }
+  function nextRequest(theme = st.theme) {
+    const list = stages[theme.id].requests;
+    const previous = store.get('request.' + theme.id, '');
+    return list[(list.findIndex(r => r.id === previous) + 1) % list.length];
+  }
+  function localArt(theme, art) {
+    return sceneArtUrl(theme.id, art);
+  }
+  const growth = (theme = st.theme) => {
+    const g = store.get('growth.' + theme.id, null) || {};
+    return { done: g.done || {}, gifts: g.gifts || [], guests: g.guests || [], met: g.met || {}, place: { props: g.place?.props || [], guests: g.place?.guests || [] } };
+  };
+  const saveGrowth = g => store.set('growth.' + st.theme.id, g);
+  function spotDecor(place, spot) {
+    if (!spot) return [];
+    const b = spot.blanket, list = [{ art: b.art, x: b.x, y: b.y, size: b.size }];
+    place.props.slice(0, spot.propSlots.length).forEach((art, i) => {
+      const [x, y] = spot.propSlots[i]; list.push({ art, x, y, size: spot.propSize?.[art.slice(6)] || (art.startsWith('props/sparkle-') ? 8 : 14) });
+    });
+    place.guests.slice(0, spot.guestSlots.length).forEach((id, i) => {
+      const [x, y] = spot.guestSlots[i]; list.push({ art: 'targets/' + id, x, y, guest: id, size: spot.guestScale || 1 });
+    });
+    return list;
+  }
+  /* 친해진 정도: 0 처음, 1 세 번째 만남부터, 2 여섯 번째 만남부터(사연) */
+  const FRIEND_STEPS = [3, 6];
+  const friendStage = id => { const n = growth().met[id] || 0; return n >= FRIEND_STEPS[1] ? 2 : n >= FRIEND_STEPS[0] ? 1 : 0; };
+  /* 숨는 손님마다 숨는 솜씨: 1 친해짐(3번째 만남부터), 2 단짝(6번째부터). 솜씨가 좋을수록 소품 뒤에 반쯤 가려진 자리를 고른다 */
+  const hideSkills = th => { const met = growth(th).met, out = {}; for (const def of th.cast || []) { const n = met[def.id] || 0; if (n >= FRIEND_STEPS[0]) out[def.id] = n >= FRIEND_STEPS[1] ? 2 : 1; } return out; };
+  function requestTheme(th, req, place, hide) {
+    if (!req) return th;
+    const seated = place.guests, spot = stages[th.id].spot;
+    // 내 자리에 앉은 손님은 이번 판에 숨지 않는다. 같은 친구가 둘 보이면 헷갈리기 때문이다.
+    return { ...th, searchCount: req.guests, items: [], cast: (th.cast || CAST_LIST).filter(d => !seated.includes(d.id)),
+      decor: spotDecor(place, spot), hides: spot?.hides || [], hideSkill: hide || {} };
+  }
+  function addRequestTargets(sc, req) {
+    if (!req) return;
+    const fixed = [];
+    for (const key of req.fixed) {
+      const ent = sc.ents.find(e => e.editObject?.art === 'animals/' + key && !e.isTarget);
+      if (!ent) continue;
+      ent.isTarget = true;
+      const stage = stages[sc.theme.id];
+      const name = stage.label('animals/' + key);
+      fixed.push({ id: key, name, desc: stage.clues[key] || name, ent, found: false, foundAt: 0, bystander: true,
+        tray: localArt(sc.theme, 'animals/' + key) });
+    }
+    sc.targets = fixed.concat(sc.targets);
+  }
+  /* fresh 가 아니면 저장된 판이 있을 때 그 판을 이어서 연다. reqId 를 주면 그 부탁으로 새 판을 연다 */
+  function setStageAddress(id) {
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    const url = new URL(location.href);
+    if (id) url.searchParams.set('stage', id);
+    else url.searchParams.delete('stage');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+  function startLevel(th, fresh, reqId) {
     if (!playableThemes.includes(th)) return;
+    // 스테이지 그림은 처음 고를 때 불러온다. 다 읽으면 같은 인자로 다시 연다.
     if (!th.build && !sceneImages[th.id]) {
-      toast('피크닉 그림을 불러오지 못했어요. 새로고침해 주세요.');
+      $('#loading').classList.remove('hidden');
+      loadStage(th).then(ok => {
+        if (ok) return startLevel(th, fresh, reqId);
+        $('#loading').classList.add('hidden');
+        toast(th.name + ' 그림을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+      });
       return;
     }
     initAudio();
@@ -407,86 +536,96 @@
       const picnic = th.id === 'picnic' ? picnicEditor.readProject() : null;
       let save = fresh ? null : loadSave(th);
       const seed = save ? save.seed : (Math.random() * 2147483647) | 0;
-      const sc = buildScene(th, seed, picnic?.zones, picnic?.look);
+      const requests = stages[th.id].requests;
+      const req = requests.find(r => r.id === (save ? save.request : reqId)) || (save ? null : nextRequest(th));
+      // 예전 편집본에서 빠진 부탁 친구만 이번 판의 기본 자리에 되돌린다.
+      if (req && picnic) {
+        const placed = new Set(picnic.zones.flatMap(z => z.objects.map(o => o.art)));
+        const missing = new Set(req.fixed.map(id => 'animals/' + id).filter(art => !placed.has(art)));
+        if (missing.size) for (const base of picnicStoryZones) {
+          const zone = picnic.zones.find(z => z.id === base.id);
+          for (const obj of picnicObjects(base)) if (missing.delete(obj.art)) zone.objects.push(obj);
+        }
+      }
+      // 이번 부탁에서 받은 선물과 손님은 다음 판에 앉는다. 이어하기는 판을 열 때의 배치를 쓴다.
+      const place = req ? save?.place || growth(th).place : undefined;
+      // 꼭꼭 숨는 친구: 판을 열 때의 친해진 정도로 손님이 숨는 솜씨를 정한다. 이어하기는 그때 값을 쓴다.
+      const hide = req ? save?.hide || hideSkills(th) : undefined;
+      const sc = buildScene(requestTheme(th, req, place, hide), seed, picnic?.zones, picnic?.look);
+      if (finaleDone(th)) sc.aurora = true;
+      addRequestTargets(sc, req);
+      liftStories(sc, th);
+      if (req && sc.targets.length !== req.fixed.length + req.guests) {
+        $('#loading').classList.add('hidden');
+        toast(th.name + '의 친구 그림을 모두 불러오지 못했어요. 새로고침해 주세요.');
+        return;
+      }
       const sig = sceneSig(sc), stale = !!save && save.sig !== sig;
       if (stale) save = null;
+      st.sparkle = req ? placeSparkle(sc, th, save?.sparkle) : null;
+      if (req) store.set('request.' + th.id, req.id);
+      st.request = req;
+      st.place = place;
+      st.hide = hide;
+      st.reward = null;
       setScene(sc);
       mode = 'play';
-      document.body.classList.toggle('picnic-play', th.id === 'picnic');
+      setStageAddress(th.id);
+      document.body.classList.add('picnic-play');
       Object.assign(st, { theme: th, t0: performance.now(), pausedMs: 0, hiddenAt: 0, penalty: 0, misses: 0, hints: HINTS, hintsUsed: 0, done: false, final: 0, readFrom: 0, readTo: 0, browse: false, seed, sig });
       if (save) {
         for (const t of sc.targets) if (save.found.includes(t.id)) t.found = true;
-        for (const i of save.seen || []) if (sc.stories?.[i]) sc.stories[i].seen = true;
-        for (const i of save.checked || []) if (sc.ents[i]) sc.ents[i].checked = 1;
         const done = !!save.done && sc.targets.every(t => t.found);
+        if (done && th.id === 'greenhouse' && save.rainbow) sc.rainbow = true;
         Object.assign(st, { t0: performance.now() - (save.time || 0) * 1000, misses: save.misses || 0, hints: save.hints ?? HINTS, hintsUsed: save.hintsUsed || 0,
           done, browse: done, final: done ? save.time || 0 : 0 });
       }
-      $('#btnDone').classList.toggle('hidden', !st.done); $('#notebook').classList.add('hidden');
-      sc.quests = buildQuests();
+      $('#btnDone').classList.toggle('hidden', !st.done);
       music.currentTime = 0;
       syncMusic();
-      marks = []; confetti = []; hint = null; emotes = []; pokes = []; hushBubble();
+      marks = []; confetti = []; hint = null; emotes = []; pokes = []; st.acorns = ACORNS; st.acornAt = performance.now(); hushBubble();
       buildTray();
+      syncQuestButton();
       $('#tray').classList.remove('hidden'); INSET_B = $('#tray').offsetHeight + 28; calcMinZ();
-      $('#lvName').textContent = th.name;
-      $('#title').classList.add('hidden'); $('#result').classList.add('hidden');
+      const title = $('#lvName');
+      title.disabled = !req;
+      title.replaceChildren(el('span', 'full-title', req ? req.title : th.name), el('span', 'short-title', '부탁'));
+      title.setAttribute('aria-label', req ? req.title + ' · 부탁 다시 읽기' : th.name);
+      $('#title').classList.add('hidden'); $('#result').classList.add('hidden'); $('#decor').classList.add('hidden');
       $('#hud').classList.remove('hidden'); $('#tray').classList.remove('hidden');
       $('#loading').classList.add('hidden');
       updateHud(); resize(); fit(); syncTrayEdges();
       if (save) {
         for (const t of sc.targets) if (t.found) document.querySelector('#tray .card[data-id="' + t.id + '"]')?.classList.add('found');
         if (save.cam) { cam.x = save.cam.x; cam.y = save.cam.y; cam.z = clamp(save.cam.z, minZ, MAXZ); clampCam(); dirty = true; }
-        const left = sc.targets.filter(t => !t.found).length, more = (sc.stories || []).filter(s => !s.seen).length;
-        toast(left ? '앞으로 ' + left + '가지 남았어요. 보던 자리에서 이어서 찾아보세요!' : '남은 이야기 ' + more + '개를 마저 구경해요. 다 봤으면 ‘마치기’를 눌러요.', 3600, '이어서 하기');
+        const left = sc.targets.filter(t => !t.found).length;
+        toast(left ? '앞으로 ' + left + '가지 남았어요. 보던 자리에서 이어서 찾아보세요!' : '모두 찾았어요. 천천히 구경하다가 ‘마치기’를 눌러요.', 3600, '이어서 하기');
+      } else if (req) {
+        startReading(7000);
+        toast((stale ? '그림 배치가 바뀌어 새 판으로 시작해요. ' : '') + req.text, 7000, req.from + '의 부탁');
       } else toast((stale ? '그림 배치가 바뀌어 새 판으로 시작해요. ' : '') + '숨은 친구와 물건 ' + sc.targets.length + '가지를 모두 찾아보세요!');
       saveProgress();
     }, 60);
   }
   function toTitle() {
-    saveProgress();
+    saveProgress(); setStageAddress(null);
     mode = 'title'; camAnim = null; hint = null; marks = []; confetti = []; emotes = []; hushBubble();
     clearTimeout(toastTimer); $('#toast').classList.remove('show');
     syncMusic();
-    $('#hud').classList.add('hidden'); $('#tray').classList.add('hidden'); $('#result').classList.add('hidden');
-    $('#btnDone').classList.add('hidden'); $('#notebook').classList.add('hidden');
+    $('#hud').classList.add('hidden'); $('#tray').classList.add('hidden'); $('#result').classList.add('hidden'); $('#decor').classList.add('hidden');
+    $('#btnDone').classList.add('hidden');
     $('#title').classList.remove('hidden');
     document.body.classList.remove('picnic-play'); resize();
-    refreshBest(); dirty = true;
+    refreshBest(); showQuest(); dirty = true;
   }
 
   const STORY_MS = 5800;
-  const seriesOf = story => story.chapter ? story.chapter.split(' · ')[0] : '';
-  function seriesDone() {
-    const groups = new Map();
-    for (const s of scene.stories || []) { const k = seriesOf(s); if (k) groups.set(k, (groups.get(k) ?? true) && s.seen); }
-    return { done: [...groups.values()].filter(Boolean).length, total: groups.size };
-  }
-  function readStory(story, sx, sy) {
-    const stories = scene.stories, first = !story.seen;
-    story.seen = true;
-    const count = stories.filter(s => s.seen).length, series = seriesOf(story);
-    let title = story.chapter || story.zone?.name || '그림 속 이야기';
-    if (first) {
-      burst(sx, sy, 10, 2);
-      const best = store.get('stories.' + st.theme.id, 0);
-      if (count > best) store.set('stories.' + st.theme.id, count);
-      if (count === stories.length) {
-        title = '이야기를 모두 모았어요! · ' + title;
-        sfx.win(); for (let i = 0; i < 4; i++) setTimeout(() => burst(vw * (0.2 + i * 0.2), vh * 0.3, 22, 7), i * 130);
-      } else if (series && stories.every(s => seriesOf(s) !== series || s.seen)) {
-        title = '연작 완성! · ' + title;
-        sfx.series(); burst(vw / 2, vh * 0.28, 36, 7);
-      } else sfx.story();
-      if (st.done) {
-        newStar = saveBest() || newStar;
-        if (count === stories.length) setTimeout(showResult, STORY_MS);
-      }
-    }
+  /* 이야기 장면은 세거나 모으지 않는다. 누르면 그 장면의 글만 보여 준다 */
+  function readStory(story) {
+    sfx.story();
     startReading(STORY_MS);
     poke(story.ent, .6);
-    toast(story.caption, STORY_MS, title);
-    updateHud(); refreshNotebook(); saveProgress();
+    toast(story.caption, STORY_MS, story.chapter || story.zone?.name || '그림 속 이야기');
   }
   /* 찾는 대상이 아닌 친구나 소품을 눌렀을 때는 이름을 알려 준다 */
   function bystanderAt(p) {
@@ -502,51 +641,24 @@
     }
     if (!e) return null;
     const art = e.editObject?.art;
-    if (art && art.startsWith('animals/')) return { name: picnicEditor.label(art), key: art.slice(8), ent: e };
-    if (art && art.startsWith('props/')) return { name: picnicEditor.label(art), prop: art.slice(6), ent: e };
+    if (art && art.startsWith('animals/')) return { name: stages[st.theme.id].label(art), key: art.slice(8), ent: e };
+    if (art && art.startsWith('props/')) return { name: stages[st.theme.id].label(art), prop: art.slice(6), ent: e };
     return { name: CAST_LIST.find(d => d.id === e.tid)?.name || '이 친구', ent: e };
   }
-  /* 찾아보기 목록: bystanders.js 의 picnicQuests 에서 지금 그림에 실제로 있는 동물만 추려 자동으로 센다 */
-  function buildQuests() {
-    if (st.theme.id !== 'picnic' || typeof picnicQuests === 'undefined') return [];
-    return picnicQuests.map(q => ({ ...q, ents: scene.ents.filter(e => !e.isTarget && e.editObject?.art?.startsWith('animals/') && q.who.includes(e.editObject.art.slice(8))) }))
-      .filter(q => q.ents.length);
-  }
-  const questsDone = () => (scene.quests || []).filter(q => q.ents.every(e => e.checked)).length;
-  function meetBystander(who, sx, sy) {
-    const line = (who.key && typeof picnicBystanderLines !== 'undefined' && picnicBystanderLines[who.key]) ||
-      (who.prop && typeof picnicPropLines !== 'undefined' && picnicPropLines[who.prop]) || '';
-    let title = who.name;
-    const e = who.ent, mine = e.checked ? [] : (scene.quests || []).filter(q => q.ents.includes(e));
-    if (mine.length) {
-      e.checked = performance.now(); burst(sx, sy, 8, 2);
-      const whole = mine.find(q => q.ents.every(x => x.checked));
-      if (whole) { title = '찾아보기 완성! · ' + whole.text; sfx.series(); burst(vw / 2, vh * 0.28, 36, 7); }
-      else { title += ' · ' + mine.map(q => q.text + ' ' + q.ents.filter(x => x.checked).length + '/' + q.ents.length).join(' · '); sfx.story(); }
-    }
+  function meetBystander(who) {
+    const stage = stages[st.theme.id];
+    const line = (who.key && stage.voices[who.key]) || (who.prop && (stage.props[who.prop] || picnicPropLines[who.prop])) || '';
+    const title = who.name, e = who.ent;
     const text = line || (st.done ? '반가워요! 천천히 구경해요.' : bystanderLine(who));
-    poke(e); if (entAlive(e)) emote(e, mine.some(q => q.id === 'music') ? 'note' : emoteOf(e));
+    poke(e); if (entAlive(e)) emote(e, emoteOf(e));
     /* 동물의 말은 그 친구 옆 말풍선으로, 소품 안내는 위쪽 알림으로 */
     if (who.prop || !entAlive(e)) toast(text, line ? 4200 : 2600, title);
     else say(e, text, line ? 4200 : 2600, title);
-    refreshNotebook(); dirty = true; saveProgress();
-  }
-  /* 구경 수첩: 이야기·연작·찾아보기 진행을 한곳에서 본다 */
-  function refreshNotebook() {
-    const box = $('#notebook'); if (box.classList.contains('hidden') || !scene) return;
-    const stories = scene.stories || [], rows = [];
-    const row = (text, n, total) => { const li = el('li', n >= total ? 'done' : ''); li.append(el('span', null, ''), el('b', null, n + ' / ' + total)); li.firstChild.textContent = text; return li; };
-    const section = (title, items) => { if (!items.length) return; const h = el('h3'); h.textContent = title; const ul = el('ul'); ul.append(...items); rows.push(h, ul); };
-    section('그림 속 이야기', [row('찾은 이야기', stories.filter(s => s.seen).length, stories.length)]);
-    const groups = new Map();
-    for (const s of stories) { const k = seriesOf(s); if (!k) continue; const g = groups.get(k) || { n: 0, total: 0 }; g.total++; if (s.seen) g.n++; groups.set(k, g); }
-    section('이어지는 이야기', [...groups].map(([k, g]) => row(k, g.n, g.total)));
-    section('찾아보기', (scene.quests || []).map(q => row(q.text, q.ents.filter(e => e.checked).length, q.ents.length)));
-    box.replaceChildren(...rows);
+    dirty = true; saveProgress();
   }
   /* 찾는 물건과 헷갈리기 쉬운 소품. 누르면 벌점 대신 어떤 것을 찾아야 하는지 알려 준다 */
   const LOOKALIKES = {
-    apple: ['fruit-crates', 'market-barrow', 'jam-hamper', 'fruit-press', 'tart-stand', 'pastry-cart', 'picnic-blanket', 'apple-tree', 'apple-handcart'],
+    apple: ['fruit-crates', 'market-barrow', 'jam-hamper', 'fruit-press', 'tart-stand', 'pastry-cart', 'picnic-blanket', 'apple-tree', 'apple-handcart', 'apple-pear-basket', 'plum-barrow', 'pie-box'],
     teacup: ['tea-set', 'tea-table', 'washing-tub', 'tea-chest', 'lemonade', 'prep-table', 'flower-teahouse', 'garden-parasol'],
     book: ['picture-books', 'music-stand', 'painting-easels', 'park-bench'],
   };
@@ -559,38 +671,103 @@
 
   /* 찾을 대상을 찾았을 때 나오는 한 줄 (bystanders.js 의 picnicTargetLines). 찾은 뒤에 다시 눌러도 볼 수 있다 */
   const TARGET_MS = 4800;
-  const targetLine = t => (st.theme.id === 'picnic' && typeof picnicTargetLines !== 'undefined' && picnicTargetLines[t.id]) || '';
+  const targetLine = t => {
+    const stage = stages[st.theme.id], level = friendStage(t.id);
+    const special = level && stage.friendLines?.[t.id]?.[level - 1];
+    return special || (t.bystander ? stage.voices : stage.guests)[t.id] || '';
+  };
+  const friendTitle = t => t.name + ['', ' · 친해졌어요', ' · 단짝이 됐어요'][friendStage(t.id)];
+  /* 단짝 사연 장면(R8): 피크닉 고정 친구가 단짝이 되는 순간(여섯 번째 만남) 사연 그림을 펼쳐 보인다. 다시 누르면 또 볼 수 있다 */
+  const FRIEND_STORIES = { picnic: ['tuba-otter', 'walnut-drummer', 'accordion-frog', 'jam-lick', 'cream-whiskers', 'honey-run', 'apple-squirrel', 'harvest-rabbit', 'plum-catch'] };
+  const friendStory = t => t.bystander && friendStage(t.id) === 2 && FRIEND_STORIES[st.theme.id]?.includes(t.id) &&
+    'assets/scenes/' + st.theme.id + '/stories/friend-' + t.id + '.png' + (sceneImageVersions[st.theme.id] || '');
 
+  /* 도토리 기회: 찾는 중에 찾을 대상이 아닌 곳(빈 땅, 구경꾼, 소품, 이야기)을 누르면 하나씩 든다.
+     4초마다 하나씩 다시 차고, 다 쓰면 하나가 찰 때까지 누를 수 없다. 판이 끝나지는 않는다.
+     찾을 대상을 맞히는 클릭과, 다 찾은 뒤 구경하는 클릭에는 들지 않는다 */
+  const ACORNS = 8, ACORN_MS = 4000;
+  function acornTick(now = performance.now()) {
+    if (st.acorns >= ACORNS) { st.acornAt = now; return; }
+    while (st.acorns < ACORNS && now - st.acornAt >= ACORN_MS) { st.acorns++; st.acornAt += ACORN_MS; }
+    if (st.acorns >= ACORNS) st.acornAt = now;
+  }
+  function outOfAcorns() {
+    if (st.done) return false;
+    acornTick();
+    if (st.acorns > 0) return false;
+    sfx.miss(); hushBubble(); shakeAcorns();
+    toast('도토리를 다 썼어요. 다람쥐가 주워 올 때까지 눈으로 찾아봐요!', 2400, '잠깐만요');
+    return true;
+  }
+  function spendAcorn() {
+    if (st.done) return;
+    acornTick();
+    st.acorns = Math.max(0, st.acorns - 1);
+    if (!st.acorns) shakeAcorns();
+    updateHud();
+  }
+  function shakeAcorns() { const c = $('#acornChip'); c.classList.remove('penalty'); void c.offsetWidth; c.classList.add('penalty'); }
+  /* 그림의 그 자리 픽셀이 불투명한지 본다. 그림마다 한 번만 픽셀을 읽어 둔다 */
+  const alphaCache = new WeakMap();
+  function opaqueAt(e, x, y) {
+    if (!e.art || x < e.bx0 || x > e.bx1 || y < e.by0 || y > e.by1) return false;
+    const img = e.art;
+    let a = alphaCache.get(img);
+    if (!a) {
+      const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return true;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0);
+      try { a = { w, h, d: g.getImageData(0, 0, w, h).data }; } catch (err) { return true; }
+      alphaCache.set(img, a);
+    }
+    let u = (x - e.bx0) / (e.bx1 - e.bx0);
+    if (e.flip) u = 1 - u;
+    const px = Math.min(a.w - 1, Math.floor(u * a.w)), py = Math.min(a.h - 1, Math.floor((y - e.by0) / (e.by1 - e.by0) * a.h));
+    return a.d[(py * a.w + px) * 4 + 3] > 40;
+  }
   function clickAt(sx, sy) {
     if (mode !== 'play' || (st.done && !st.browse)) return;
     const p = s2w(sx, sy);
     if (p.x < 0 || p.y < 0 || p.x > scene.W || p.y > scene.H) return;
+    if (outOfAcorns()) return;
     const tol = 5 + 9 / cam.z; let best = null, bd = 1e9, onFound = false, again = null;
+    /* 다른 그림의 보이는 픽셀을 누르면 그 그림을 누른 것으로 본다. 찾을 대상 둘레의 여유 판정은 빈 곳을 눌렀을 때만 쓴다 */
+    const blocker = scene.ents.find(o => !o.isTarget && !o.paintedInBackdrop && opaqueAt(o, p.x, p.y));
     for (const t of scene.targets) {
       const e = t.ent;
       if (p.x < e.bx0 - tol || p.x > e.bx1 + tol || p.y < e.by0 - tol || p.y > e.by1 + tol) continue;
       if (behindScenery(scene, e.depth, p.x, p.y)) continue;
+      if (blocker && !opaqueAt(e, p.x, p.y)) continue;
       if (t.found) { onFound = true; again = t; continue; }
       const d = Math.hypot(p.x - (e.bx0 + e.bx1) / 2, p.y - (e.by0 + e.by1) / 2);
       if (d < bd) { bd = d; best = t; }
     }
     if (best) { found(best, sx, sy); return; }
+    const quest = questStoryAt(p);
+    if (quest) { solveQuest(quest, sx, sy); return; }
+    const sp = scene.sparkle;
+    if (sp && !st.sparkle?.taken && (opaqueAt(sp, p.x, p.y) || Math.hypot(p.x - (sp.bx0 + sp.bx1) / 2, p.y - (sp.by0 + sp.by1) / 2) < tol + (sp.bx1 - sp.bx0) / 2)) { takeSparkle(sx, sy); return; }
+    // 단짝 친구의 보이는 부분을 다시 누르면 겹친 구경꾼보다 먼저 사연 그림을 펼친다
+    if (again && friendStory(again) && opaqueAt(again.ent, p.x, p.y)) { poke(again.ent); emote(again.ent, 'heart'); openNote(friendTitle(again), targetLine(again), friendStory(again)); return; }
+    spendAcorn();
     const stories = scene.stories || [];
     const underPointer = stories.filter(({ ent: e }) =>
       p.x >= e.bx0 && p.x <= e.bx1 && p.y >= e.by0 && p.y <= e.by1 && !behindScenery(scene, e.depth, p.x, p.y));
-    const story = underPointer.findLast(s => !s.seen) || underPointer.at(-1);
+    const story = underPointer.at(-1);
     /* 이야기 장면과 구경꾼이 겹치면 누른 자리에 더 가까운 쪽을 고른다. 그래야 가려진 친구도 누를 수 있다 */
     const who = bystanderAt(p);
     const far = e => Math.hypot(p.x - (e.bx0 + e.bx1) / 2, p.y - (e.by0 + e.by1) / 2) / Math.max(e.bx1 - e.bx0, e.by1 - e.by0);
-    if (story && !(who && far(who.ent) < far(story.ent))) { readStory(story, sx, sy); return; }
-    if (who) { meetBystander(who, sx, sy); return; }
+    if (story && !(who && far(who.ent) < far(story.ent))) { readStory(story); return; }
+    if (who) { meetBystander(who); return; }
     const courier = scene.gateCourier;
     if (courier && Math.abs(p.x * 600 / scene.W - courier.x) < courier.width * .43 &&
         p.y * 400 / scene.H > courier.y - courier.height && p.y * 400 / scene.H < courier.y &&
         !behindScenery(scene, 0, p.x, p.y)) {
       toast(picnicBystanderLines['rose-postmouse'], 4200, '장미문 우편배달 생쥐'); return;
     }
-    if (again && targetLine(again)) { poke(again.ent); emote(again.ent, 'heart'); say(again.ent, targetLine(again), TARGET_MS, again.name); return; }
+    if (again && targetLine(again)) { poke(again.ent); emote(again.ent, 'heart'); say(again.ent, targetLine(again), TARGET_MS, friendTitle(again)); return; }
     /* 배경 그림 속 명소(연못, 참나무 문)는 bystanders.js 의 picnicSpots 자리를 누르면 글이 나온다 */
     const ux = p.x * 600 / scene.W, uy = p.y * 400 / scene.H;
     const spot = st.theme.id === 'picnic' && typeof picnicSpots !== 'undefined' &&
@@ -609,6 +786,7 @@
       sfx.miss(); updateHud(); dirty = true;
     }
   }
+  const HIDE_QUIPS = ['', '앗, 꽤 잘 숨었는데 들켰네요!', '이번엔 진짜 잘 숨었는데! 역시 단짝은 다르네요.'];
   function found(t, sx, sy) {
     t.found = true; t.foundAt = performance.now();
     stopReading();
@@ -616,10 +794,16 @@
     const card = document.querySelector('#tray .card[data-id="' + t.id + '"]'); if (card) card.classList.add('found');
     const left = scene.targets.filter(q => !q.found).length;
     updateHud();
-    const line = targetLine(t);
-    poke(t.ent, 1.5); emote(t.ent, 'spark');
+    let bond = false;
+    if (st.request) { const g = growth(); g.met[t.id] = (g.met[t.id] || 0) + 1; bond = g.met[t.id] === FRIEND_STEPS[1]; saveGrowth(g); }
+    // 꼭꼭 숨는 친구가 들켰을 때의 한마디를 원래 대사 앞에 붙인다
+    const quip = !t.bystander && HIDE_QUIPS[st.hide?.[t.id] || 0];
+    const line = (quip ? quip + ' ' : '') + targetLine(t);
+    poke(t.ent, 1.5); emote(t.ent, friendStage(t.id) ? 'heart' : 'spark');
+    const story = bond && friendStory(t);
+    if (story) openNote(t.name + ' · 단짝이 됐어요', line, story);
     if (!left) cleared(line);
-    else if (line) { startReading(TARGET_MS); say(t.ent, line, TARGET_MS, t.name + ' 발견! · 앞으로 ' + left + '가지'); }
+    else if (line) { startReading(TARGET_MS); say(t.ent, line, TARGET_MS, friendTitle(t) + ' · 앞으로 ' + left + '가지'); }
     else toast(t.name + ' 발견! 앞으로 ' + left + '가지 남았어요');
     dirty = true; saveProgress();
   }
@@ -635,18 +819,74 @@
     toast(t.name + ' — 노란 원 안 어딘가에 숨어 있어요');
     dirty = true; saveProgress();
   }
-  /* 모두 찾아도 끝내지 않는다. 남은 이야기를 구경하다가 '마치기'로 결과를 본다 */
+  /* 부탁을 끝내면 처음 한 번 선물을 받고, 찾아 준 손님은 내 피크닉에 초대된다.
+     내 자리에 빈 곳이 있으면 새 선물과 손님을 바로 놓아 둔다(꾸미기에서 바꿀 수 있다) */
+  // 마무리 연출이 있는 스테이지(산장 온천 오로라)에서 세 부탁을 모두 한 번 이상 끝냈는지
+  const finaleDone = th => !!stagePacks[th.id]?.finale && stages[th.id].requests.every(r => growth(th).done[r.id]);
+  function giveReward(req) {
+    const g = growth(), spot = stages[st.theme.id].spot;
+    const firstPostcard = !g.done[req.id] && stages[st.theme.id].requests.every(r => r.id === req.id || g.done[r.id]);
+    g.done[req.id] = (g.done[req.id] || 0) + 1;
+    if (st.theme.id === 'greenhouse' && req.id === 'leaky-roof' && g.done[req.id] === 1) {
+      scene.rainbow = true;
+      fit();
+    }
+    // 처음 끝내면 gift, 다시 끝낼 때마다 moreGifts 를 하나씩(R11 봄 꽃 선물). 이미 받은 것은 건너뛴다
+    const gift = [req.gift, ...(req.moreGifts || [])].slice(0, g.done[req.id]).find(a => a && !g.gifts.includes(a)) || null;
+    if (gift) { g.gifts.push(gift); if (spot && g.place.props.length < spot.propSlots.length) g.place.props.push(gift); }
+    const guests = scene.targets.filter(t => !t.bystander && !g.guests.includes(t.id)).map(t => t.id);
+    for (const id of guests) { g.guests.push(id); if (spot && g.place.guests.length < spot.guestSlots.length) g.place.guests.push(id); }
+    saveGrowth(g);
+    return { gift, guests, firstPostcard };
+  }
+  /* 반짝 숨은 선물(R12): 부탁 판마다 목록에 없는 반짝이 소품 하나가 숨는다. 찾으면 그 스테이지 꾸미기 소품이 된다.
+     8가지를 스테이지마다 따로 모으고, 다 모으면 더 숨지 않는다. 눌러도 도토리가 들지 않는다 */
+  function placeSparkle(sc, th, saved) {
+    if (saved?.taken) return saved;
+    let pick = saved;
+    if (!pick) {
+      const left = SPARKLE_ART.filter(a => !growth(th).gifts.includes(a));
+      const kx = 600 / sc.W, ky = 400 / sc.H, busy = sc.ents.filter(e => e.isTarget || e.isStory || e.isDecor);
+      const spots = (sceneSpots[th.id] || []).filter(([x, y]) => !busy.some(e => Math.hypot((e.bx0 + e.bx1) / 2 * kx - x, e.by1 * ky - y) < 22));
+      if (!left.length || !spots.length) return null;
+      const [x, y] = spots[Math.floor(sc.rng() * spots.length)];
+      pick = { art: left[Math.floor(sc.rng() * left.length)], x: x + 6, y };
+    }
+    const ent = addImageLayer(sc, pick.art, pick.x * sc.W / 600, pick.y * sc.H / 400, 7 * sc.H / 400);
+    if (!ent) return null;
+    ent.isSparkle = true; ent.depth = ent.y; sc.sparkle = ent;
+    if (sc.paintOrder) { const i = sc.paintOrder.findIndex(e => e.depth > ent.depth); sc.paintOrder.splice(i < 0 ? sc.paintOrder.length : i, 0, ent); }
+    return pick;
+  }
+  const objectMark = w => w + ((w.charCodeAt(w.length - 1) - 0xAC00) % 28 ? '을' : '를');
+  function takeSparkle(sx, sy) {
+    const sp = scene.sparkle, g = growth(), spot = stages[st.theme.id].spot, art = st.sparkle.art;
+    st.sparkle.taken = true; scene.sparkle = null;
+    scene.ents.splice(scene.ents.indexOf(sp), 1);
+    if (scene.paintOrder) scene.paintOrder.splice(scene.paintOrder.indexOf(sp), 1);
+    if (!g.gifts.includes(art)) { g.gifts.push(art); if (spot && g.place.props.length < spot.propSlots.length) g.place.props.push(art); saveGrowth(g); }
+    sfx.found(); burst(sx, sy, 40, 6);
+    toast(objectMark(stages[st.theme.id].label(art)) + ' 주웠어요! 목록에 없는 반짝 선물이에요. 내 자리 꾸미기에 놓을 수 있어요.', 4600, '반짝 숨은 선물 · ' + g.gifts.filter(a => SPARKLE_ART.includes(a)).length + '/' + SPARKLE_ART.length);
+    dirty = true; saveProgress();
+  }
+  const castName = id => CAST_LIST.find(d => d.id === id)?.name || id;
+  /* 모두 찾으면 마지막 친구의 한 줄을 보여 준 뒤 결과를 띄운다. 결과에서 '더 구경하기'로 그림에 돌아올 수 있다 */
   let newStar = false;
   function cleared(line) {
-    st.final = elapsed(); st.done = true; st.browse = true; st.readFrom = st.readTo = 0;
+    st.final = elapsed(); st.done = true; st.readFrom = st.readTo = 0;
     syncMusic();
     newStar = saveBest();
     sfx.win(); updateHud();
     for (let i = 0; i < 6; i++) setTimeout(() => burst(vw * (0.12 + i * 0.152), vh * 0.3, 26, 7), i * 130);
-    const left = (scene.stories || []).filter(s => !s.seen).length;
-    if (!left) { clearTimeout(toastTimer); $('#toast').classList.remove('show'); setTimeout(showResult, 1300); return; }
-    $('#btnDone').classList.remove('hidden');
-    toast((line ? line + ' ' : '') + '남은 이야기 ' + left + '개도 천천히 구경해 보세요. 다 봤으면 ‘마치기’를 눌러요.', 6500, scene.targets.length + '가지를 모두 찾았어요!');
+    const req = st.request, text = req ? req.thanks : line || '모두 찾았어요!', ms = text.length > 12 ? TARGET_MS : 1800;
+    st.reward = req ? giveReward(req) : null;
+    // 스테이지마다 다른 축하 프레임이 화면 가득 쏟아진다(pack.celebrate). 마무리 연출(pack.finale)은 세 부탁을 처음 다 끝냈을 때 켜진다.
+    scene.celebrateAt = performance.now();
+    const firstFinale = req && !scene.aurora && finaleDone(st.theme);
+    if (firstFinale) scene.aurora = true;
+    const message = scene.rainbow ? text + ' 비가 그치고 유리 너머로 무지개가 떴어요!' : firstFinale ? text + ' 그때 밤하늘에 오로라가 일렁였어요. 한 해 소풍, 정말 고마웠어요!' : text;
+    toast(message, ms, req ? req.from + ' · 부탁 완료!' : scene.targets.length + '가지를 모두 찾았어요!');
+    setTimeout(showResult, ms);
   }
   function showResult() {
     {
@@ -660,18 +900,32 @@
       $('#resHint').textContent = st.hintsUsed + '번';
       $('#resBest').textContent = newStar ? '새 별을 얻었어요!' : '';
       $('#resBest').classList.toggle('new', newStar); newStar = false;
-      $('#resPar').textContent = '별 1개 모두 찾기 · 2개 이야기 절반 보기 · 3개 이야기 전부 보기';
-      const i = playableThemes.indexOf(th), next = playableThemes[i + 1];
+      $('#resPar').textContent = '별 3개 힌트 없이 · 2개 힌트 1~2번 · 1개 그보다 많이';
+      /* 부탁 판이면 다음 부탁을, 아니면 다음 스테이지를 권한다 */
+      const req = st.request && nextRequest(), next = req || playableThemes[playableThemes.indexOf(th) + 1];
       $('#btnNext').classList.toggle('hidden', !next);
-      if (next) $('#btnNext span').textContent = '다음: ' + next.name;
-      const stories = scene.stories || [], seen = stories.filter(s => s.seen).length, sd = seriesDone();
-      $('#resStory').classList.toggle('hidden', !stories.length);
-      const quests = scene.quests || [], questLine = quests.length ? ' · 찾아보기 ' + questsDone() + ' / ' + quests.length : '';
-      $('#resStory').textContent = (seen === stories.length ? '그림 속 이야기 ' + seen + '개를 모두 모았어요!'
-        : '그림 속 이야기 ' + seen + ' / ' + stories.length + (sd.total ? ' · 연작 ' + sd.done + ' / ' + sd.total + ' 완성' : '')) + questLine;
-      $('#btnBrowse').classList.toggle('hidden', seen === stories.length);
-      /* 더 볼 것이 없으면 저장을 지우고, 이야기가 남았으면 나중에 마저 볼 수 있게 남겨 둔다 */
-      if (seen === stories.length) { clearSave(th); st.sig = ''; } else saveProgress();
+      if (next) $('#btnNext span').textContent = req ? '다음 부탁: ' + req.title : '다음: ' + next.name;
+      $('#btnBrowse').classList.remove('hidden');
+      /* 받은 선물과 새로 초대한 손님 */
+      const r = st.reward, giftLine = r && [r.gift && '선물: ' + stages[th.id].label(r.gift), r.guests.length && '새로 초대한 친구: ' + r.guests.map(castName).join(', ')].filter(Boolean).join(' · ');
+      const postcard = $('#resPostcard');
+      postcard.classList.toggle('hidden', !r?.firstPostcard);
+      if (r?.firstPostcard) {
+        const image = postcard.querySelector('img');
+        image.alt = th.name + '의 친구들이 함께 찍은 기념 엽서';
+        image.src = localArt(th, 'ui/postcard');
+      }
+      $('#resGift').textContent = r ? (giftLine ? giftLine + ' · 다음 판부터 내 피크닉 자리에 나와요' : '손님들이 또 놀러 와 줬어요!') : '';
+      $('#resGift').classList.toggle('hidden', !r);
+      const g = growth();
+      $('#btnDecor').textContent = r?.gift || r?.guests.length ? '선물과 손님 보기' : '내 자리 꾸미기';
+      $('#btnDecor').classList.toggle('hidden', !stages[th.id].spot || !st.request || !(g.gifts.length || g.guests.length));
+      // 처음 비가 갠 판은 다음 부탁을 시작할 때까지 무지개를 다시 구경할 수 있다.
+      if (scene.rainbow) saveProgress();
+      else {
+        clearSave(th);
+        st.sig = '';
+      }
       $('#result').classList.remove('hidden');
       (next ? $('#btnNext') : $('#btnAgain')).focus();
     }
@@ -682,7 +936,6 @@
   const pinchState = () => { const a = [...ptrs.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2 }; };
   canvas.addEventListener('pointerdown', e => {
     if (mode !== 'play') return;
-    $('#notebook').classList.add('hidden');
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
@@ -737,7 +990,7 @@
     $('#btnSnd img').src = 'assets/ui/icons/sound-' + (on ? 'on' : 'off') + '.svg'; $('#btnSnd').setAttribute('aria-pressed', on);
   }
   window.addEventListener('keydown', e => {
-    if (mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('#fieldNote').open || mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
     const step = 110 / cam.z; let used = true;
     /* 한글 입력 상태에서도 되도록 물리 키(code)를 우선하고, 없으면 글자(key)로 판단 */
     const KEYS = { '+': 'Equal', '=': 'Equal', '-': 'Minus', '_': 'Minus', '0': 'Digit0', h: 'KeyH', H: 'KeyH', 'ㅗ': 'KeyH', m: 'KeyM', M: 'KeyM', 'ㅡ': 'KeyM' };
@@ -762,24 +1015,63 @@
   $('#zIn').addEventListener('click', () => zoomAt(vw / 2, vh / 2, 1.4));
   $('#zOut').addEventListener('click', () => zoomAt(vw / 2, vh / 2, 1 / 1.4));
   $('#zFit').addEventListener('click', fit);
-  $('#btnNext').addEventListener('click', () => { const n = playableThemes[playableThemes.indexOf(st.theme) + 1]; if (n) startLevel(n); });
-  $('#btnAgain').addEventListener('click', () => startLevel(st.theme, true));
+  $('#btnNext').addEventListener('click', () => {
+    if (st.request) { startLevel(st.theme, true, nextRequest()?.id); return; }
+    const n = playableThemes[playableThemes.indexOf(st.theme) + 1]; if (n) startLevel(n);
+  });
+  $('#btnAgain').addEventListener('click', () => startLevel(st.theme, true, st.request?.id));
   $('#btnResume').addEventListener('click', () => { const th = lastSaved(); if (th) startLevel(th); });
   $('#btnRestart').addEventListener('click', () => { const th = lastSaved(); if (th) startLevel(th, true); });
   $('#btnHome').addEventListener('click', toTitle);
-  /* 다 찾은 뒤에도 남은 이야기를 시간 걱정 없이 둘러본다 */
+  /* 다 찾은 뒤에도 그림을 시간 걱정 없이 둘러본다 */
   $('#btnBrowse').addEventListener('click', () => {
-    st.browse = true; $('#result').classList.add('hidden'); syncMusic();
-    const left = scene.stories.filter(s => !s.seen).length;
-    toast('남은 이야기 ' + left + '개를 찾아보세요. 다 봤으면 ‘마치기’를 눌러요.', 3600);
+    st.browse = true; $('#result').classList.add('hidden'); $('#btnDone').classList.remove('hidden'); syncMusic();
+    toast('천천히 구경해요. 다 봤으면 ‘마치기’를 눌러요.', 3000);
   });
   $('#btnDone').addEventListener('click', showResult);
-  $('#storyChip').addEventListener('click', () => { $('#notebook').classList.toggle('hidden'); refreshNotebook(); });
+  /* 내 피크닉 자리 꾸미기: 받은 선물과 초대한 친구를 골라 돗자리 둘레의 자리에 놓는다 */
+  function renderDecor(note) {
+    const g = growth(), stage = stages[st.theme.id], spot = stage.spot;
+    const item = (src, name, on, order, toggle) => {
+      const b = el('button', 'decor-item' + (on ? ' on' : '')); b.type = 'button'; b.dataset.order = order;
+      const img = el('img'); img.src = src; img.alt = ''; b.append(img, el('span', null, name));
+      b.addEventListener('click', toggle); return b;
+    };
+    const toggleIn = (list, value, max) => {
+      const i = list.indexOf(value);
+      if (i >= 0) { list.splice(i, 1); return ''; }
+      if (list.length >= max) return '자리가 꽉 찼어요. 놓인 것을 하나 빼고 골라 주세요.';
+      list.push(value); return '';
+    };
+    const preview = $('#spotPreview');
+    const placed = spotDecor(g.place, spot);
+    preview.replaceChildren(...placed.sort((a,b) => a.y - b.y).map(d => {
+      const img = el('img');
+      img.src = localArt(st.theme, d.art);
+      img.alt = '';
+      img.style.left = (d.x - spot.blanket.x + 50) + '%';
+      img.style.bottom = (spot.blanket.y + 12 - d.y) / 65 * 100 + '%';
+      img.style.height = (d.guest ? 24 * d.size : d.size) / 65 * 100 + '%';
+      return img;
+    }));
+    preview.setAttribute('aria-label', ['내 돗자리', ...g.place.props.map(art => stage.label(art)), ...g.place.guests.map(castName)].join(', '));
+    const P = spot.propSlots.length, G = spot.guestSlots.length;
+    $('#decorPropN').textContent = g.place.props.length + ' / ' + P;
+    $('#decorGuestN').textContent = g.place.guests.length + ' / ' + G;
+    $('#decorProps').replaceChildren(...g.gifts.map(art => item(localArt(st.theme, art), stage.label(art),
+      g.place.props.includes(art), g.place.props.indexOf(art) + 1, () => { const msg = toggleIn(g.place.props, art, P); saveGrowth(g); renderDecor(msg); })));
+    $('#decorGuests').replaceChildren(...g.guests.map(id => item(localArt(st.theme, 'ui/tray/' + id), castName(id),
+      g.place.guests.includes(id), g.place.guests.indexOf(id) + 1, () => { const msg = toggleIn(g.place.guests, id, G); saveGrowth(g); renderDecor(msg); })));
+    $('#decorHint').textContent = note || '고른 순서대로 돗자리 둘레에 놓여요. 다음 판부터 그림에 나오고, 숨는 손님이 그 사이에 숨기도 해요. 자리에 앉은 친구는 그 판에 숨지 않아요.';
+  }
+  $('#btnDecor').addEventListener('click', () => { $('#result').classList.add('hidden'); $('#decor').classList.remove('hidden'); renderDecor(); });
+  $('#decorBack').addEventListener('click', () => { $('#decor').classList.add('hidden'); $('#result').classList.remove('hidden'); });
+  $('#decorGo').addEventListener('click', () => { $('#decor').classList.add('hidden'); startLevel(st.theme, true, nextRequest()?.id); });
   document.addEventListener('visibilitychange', () => {
     syncMusic();
     if (document.hidden) { stopReading(); saveProgress(); }
     if (document.hidden) st.hiddenAt = performance.now();
-    else if (st.hiddenAt) { st.pausedMs += performance.now() - st.hiddenAt; st.hiddenAt = 0; }
+    else if (st.hiddenAt) { st.pausedMs += performance.now() - st.hiddenAt; st.hiddenAt = 0; if ($('#fieldNote').open) startReading(Infinity); }
   });
   window.addEventListener('resize', resize);
   setInterval(updateHud, 250);
@@ -787,28 +1079,126 @@
   setInterval(saveProgress, 5000);
   window.addEventListener('pagehide', saveProgress);
 
+  /* ---------- 수수께끼 쪽지 퀘스트 (js/quests.js) ----------
+     메인 화면에 쪽지가 한 장 무작위로 날아온다. 쪽지 글로 어느 스테이지의 어느 이야기 장면인지 짐작해서 그 장면을 누르면 풀린다.
+     모든 쪽지가 한 번씩 나온 뒤에야 같은 쪽지가 다시 온다. 푼 개수는 세지 않는다 */
+  const questList = () => (typeof QUESTS === 'undefined' ? [] : QUESTS).filter(q => playableThemes.some(th => th.id === q.stage));
+  const currentQuest = () => questList().find(q => q.id === store.get('quest.now', ''));
+  function newQuest(skip) {
+    const all = questList(); if (!all.length) return null;
+    let seen = store.get('quest.seen', []).filter(id => all.some(q => q.id === id));
+    let pool = all.filter(q => !seen.includes(q.id) && q.id !== skip);
+    if (!pool.length) { seen = []; pool = all.filter(q => q.id !== skip); }
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    seen.push(q.id);
+    store.set('quest.seen', seen); store.set('quest.now', q.id); store.set('quest.hint', false);
+    return q;
+  }
+  function showQuest(arrive) {
+    let q = currentQuest(), fresh = false;
+    if (!q) { q = newQuest(); fresh = true; }
+    const box = $('#quest');
+    box.classList.toggle('hidden', !q);
+    if (!q) return;
+    const hinted = store.get('quest.hint', false);
+    $('#questTitle').textContent = fresh || arrive ? '수수께끼 쪽지가 날아왔어요!' : '수수께끼 쪽지';
+    $('#questFrom').textContent = '· ' + q.from;
+    $('#questText').textContent = q.text;
+    $('#questMore').textContent = '힌트: ' + q.more;
+    $('#questMore').classList.toggle('hidden', !hinted);
+    $('#questHint').disabled = hinted;
+    if (fresh || arrive) { box.classList.remove('arrive'); void box.offsetWidth; box.classList.add('arrive'); }
+  }
+  $('#questHint').addEventListener('click', () => { store.set('quest.hint', true); showQuest(); });
+  $('#questSwap').addEventListener('click', () => { newQuest(currentQuest()?.id); showQuest(true); });
+  /* 판 안에서는 위쪽 쪽지 단추로 다시 읽는다. 어느 스테이지인지는 알려 주지 않는다 */
+  const syncQuestButton = () => $('#btnQuest').classList.toggle('hidden', !currentQuest());
+  $('#btnQuest').addEventListener('click', () => {
+    const q = currentQuest(); if (!q) return;
+    openNote(q.from + '의 수수께끼 쪽지', q.text + (store.get('quest.hint', false) ? ' (힌트: ' + q.more + ')' : ''));
+  });
+  /* 쪽지의 정답 장면을 눌렀는지. 장면 그림의 보이는 부분(조금 여유를 두고)을 눌러야 한다 */
+  function questStoryAt(p) {
+    const q = currentQuest();
+    if (!q || q.stage !== st.theme.id) return null;
+    const s = (scene.stories || []).find(s => s.ent.art?.src?.includes('/stories/' + q.story + '.png'));
+    const e = s?.ent;
+    if (!e || p.x < e.bx0 || p.x > e.bx1 || p.y < e.by0 || p.y > e.by1 || behindScenery(scene, e.depth, p.x, p.y)) return null;
+    const r = 4 / Math.max(cam.z, .5);
+    return [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dy]) => opaqueAt(e, p.x + dx, p.y + dy)) ? { q, s } : null;
+  }
+  /* 이야기 장면은 구경거리라, 앞에 선 구경꾼(이번 판에 찾을 대상이 아닌 동물)에게 많이 가려지면 장면을 그 위로 올려 그린다.
+     울타리·찾을 대상·다른 이야기 장면과의 앞뒤는 지킨다. 개수와 자리는 그대로라 이어하기 저장이 깨지지 않는다.
+     쪽지 정답 장면은 조금만 가려도 올린다 */
+  function liftStories(sc, th) {
+    const q = currentQuest(), questArt = q && q.stage === th.id ? '/stories/' + q.story + '.png' : null;
+    const crowdLike = o => !o.isTarget && !o.isStory && (o.tid || (o.editObject?.art || '').startsWith('animals/'));
+    let moved = false;
+    for (const s of sc.stories || []) {
+      const e = s.ent, quest = questArt && e.art?.src?.includes(questArt);
+      const front = sc.ents.filter(o => o !== e && o.art && !o.paintedInBackdrop && o.depth > e.depth && o.bx1 > e.bx0 && o.bx0 < e.bx1 && o.by1 > e.by0 && o.by0 < e.by1);
+      const cover = front.filter(crowdLike);
+      if (!cover.length) continue;
+      let tot = 0, hid = 0;
+      for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) {
+        const x = e.bx0 + (i + .5) * (e.bx1 - e.bx0) / 12, y = e.by0 + (j + .5) * (e.by1 - e.by0) / 12;
+        if (!opaqueAt(e, x, y)) continue;
+        tot++;
+        if (cover.some(o => opaqueAt(o, x, y))) hid++;
+      }
+      if (!tot || hid / tot < (quest ? .05 : .2)) continue;
+      const top = Math.max(...cover.map(o => o.depth));
+      const keep = front.filter(o => !crowdLike(o) && o.depth <= top + .01);
+      const depth = keep.length ? Math.min(...keep.map(o => o.depth)) - .001 : top + .01;
+      if (depth > e.depth) { e.depth = depth; moved = true; }
+    }
+    if (moved && sc.paintOrder) sc.paintOrder.sort((a, b) => a.depth - b.depth);
+  }
+  function solveQuest({ q, s }, sx, sy) {
+    store.del('quest.now'); store.del('quest.hint');
+    sfx.found(); burst(sx, sy, 40, 6);
+    poke(s.ent, 1.5);
+    syncQuestButton();
+    openNote('쪽지 수수께끼를 풀었어요!', q.answer + ' 메인 화면으로 돌아가면 새 쪽지가 날아와요.', s.ent.art.src);
+    dirty = true;
+  }
+
   /* ---------- 타이틀 ---------- */
   const lastSaved = () => { const th = playableThemes.find(t => t.id === store.get('save.last', '')); return th && loadSave(th) ? th : playableThemes.find(t => loadSave(t)) || null; };
-  const saveText = s => (s.done ? '' : '찾은 것 ' + s.found.length + '/' + s.total) + (s.stories ? (s.done ? '' : ' · ') + '이야기 ' + s.seen.length + '/' + s.stories : '');
+  const saveText = (s, th) => (stages[th.id].requests.find(r => r.id === s.request)?.title.concat(' · ') || '') + (s.done ? '모두 찾음' : '찾은 것 ' + s.found.length + '/' + s.total);
+  function refreshPostcards() {
+    const album = $('#postcardAlbum');
+    const cards = playableThemes.filter(th => {
+      const requests = stages[th.id]?.requests, done = growth(th).done;
+      return requests?.length && requests.every(r => done[r.id]);
+    });
+    album.classList.toggle('hidden', !cards.length);
+    album.querySelector('summary').textContent = '기념 엽서 · ' + cards.length + '장';
+    album.querySelector('.postcards').replaceChildren(...cards.map(th => {
+      const card = el('figure'), img = el('img'), caption = el('figcaption');
+      img.loading = 'lazy'; img.width = 640; img.height = 420;
+      img.src = localArt(th, 'ui/postcard'); img.alt = th.name + ' 단체 기념사진';
+      caption.textContent = th.name; card.append(img, caption); return card;
+    }));
+  }
   function refreshBest() {
+    refreshPostcards();
     for (const th of playableThemes) {
       const b = store.get('best.' + th.id, null), e = document.querySelector('.level[data-id="' + th.id + '"] .best');
       if (!e) continue;
       if (b) {
         showStars(e, b.look || 0);
-        if (b.total) e.append('  이야기 ' + b.seen + '/' + b.total);
       } else e.textContent = '아직 기록 없음';
       const s = loadSave(th);
-      if (s) { const tag = el('span', 'resume-tag'); tag.textContent = '이어하기 · ' + saveText(s); e.append(tag); }
+      if (s) { const tag = el('span', 'resume-tag'); tag.textContent = '이어하기 · ' + saveText(s, th); e.append(tag); }
     }
     const last = lastSaved(), s = last && loadSave(last);
     $('#resumeRow').classList.toggle('hidden', !s);
-    $('#playPicnic').classList.toggle('hidden', !!s && last.id === 'picnic');
-    if (s) $('#btnResume').textContent = (s.done ? '이야기 마저 보기: ' : '이어하기: ') + last.name + ' (' + saveText(s) + ')';
+    if (s) $('#btnResume').textContent = (s.done ? '구경 이어 하기: ' : '이어하기: ') + last.name + ' (' + saveText(s, last) + ')';
   }
   function buildTitle() {
     const cast = $('#cast');
-    for (const def of CAST_LIST) {
+    for (const def of picnicTheme.cast) { // 지금 스테이지들이 함께 쓰는 숨는 손님 10종만 보여 준다
       const c = el('div', 'who');
       const picnicCast = picnicTheme.cast.some(member => member.id === def.id);
       c.appendChild(portrait(def, 'cast', 92, picnicCast ? 'assets/scenes/picnic/ui/tray/' + def.id + '.png?v=picnic2' : undefined)); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
@@ -819,10 +1209,10 @@
       const b = el('button', 'level'); b.type = 'button'; b.dataset.id = th.id;
       b.style.setProperty('--sw', th.swatch);
       const preview = el('img', 'pv');
-      preview.src = 'assets/scenes/' + th.id + '/ui/preview.png';
+      preview.loading = 'lazy';
+      preview.src = 'assets/scenes/' + th.id + (stagePacks[th.id] ? '/ui/preview.jpg' : '/ui/preview.png') + (th.id === 'greenhouse' ? sceneImageVersions.greenhouse : '');
       preview.alt = '';
       b.appendChild(preview);
-      if (playableThemes.length > 1) b.appendChild(el('span', 'no', '스테이지 ' + (i + 1)));
       b.appendChild(el('b', null, th.name));
       b.appendChild(el('span', 'sub', th.sub));
       b.appendChild(el('span', 'best', ''));
@@ -831,6 +1221,7 @@
       if (i === 0 && mode === 'title' && !scene && sceneImages[th.id]) setScene(buildScene(th, 1000));
     });
     refreshBest();
+    showQuest();
   }
 
   /* 주소 끝에 #debug 를 붙이면 점검용 핸들이 열린다 */
@@ -843,14 +1234,12 @@
   requestAnimationFrame(frame);
   $('#loading').classList.remove('hidden');
   const picnicTheme = playableThemes.find(th => th.id === 'picnic');
-  const playPicnic = $('#playPicnic');
-  playPicnic.addEventListener('click', () => startLevel(picnicTheme));
   loadSprites(() => {
     $('#loading').classList.add('hidden');
     buildTitle();
-    $('#editPicnic').disabled = playPicnic.disabled = !sceneImages.picnic;
-    if (!playPicnic.disabled && new URLSearchParams(location.search).get('stage') === 'picnic') {
-      startLevel(picnicTheme);
-    }
+    $('#editPicnic').disabled = !sceneImages.picnic;
+    const stageId = new URLSearchParams(location.search).get('stage');
+    const direct = playableThemes.find(th => th.id === stageId);
+    if (direct) startLevel(direct);
   });
 })();
