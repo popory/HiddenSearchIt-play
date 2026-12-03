@@ -72,7 +72,7 @@ registerStage({
     { zone: 'lantern-path', image: 'lantern-lace', x: 138, y: 222, size: 20, caption: '토끼가 등불 줄을 묶는데, 강아지는 자기 긴 귀를 묶어 주는 줄 알고 얌전히 기다려요. 귀에도 등불이 달릴 뻔했어요.' },
     { zone: 'lantern-path', image: 'slice-fan', x: 74, y: 170, size: 20, caption: '비버가 부채질을 하는 앞에서, 아기 양은 수박 한 조각을 부채로 썼다가 코에 수박즙이 튀었어요. 그래도 시원하대요.' },
     { zone: 'lantern-path', image: 'change-beetle', x: 128, y: 335, size: 20, caption: '거북이 수박값 거스름돈을 세는데, 동전 줄에서 줄무늬 딱정벌레 하나가 쏙 빠져나가요. 거스름돈이 달아났어요.' },
-    { zone: 'lantern-path', image: 'melon-sieve', x: 149, y: 377, size: 20, caption: '오리와 생쥐가 수박 주스를 거르다가, 체에 남은 씨가 웃는 얼굴 모양인 걸 발견했어요. 오늘 주스는 웃음 맛이에요.' },
+    { zone: 'lantern-path', image: 'melon-sieve', x: 149, y: 377, size: 29.7, caption: '오리와 생쥐가 수박 주스를 거르다가, 체에 남은 씨가 웃는 얼굴 모양인 걸 발견했어요. 오늘 주스는 웃음 맛이에요.' },
     { zone: 'lantern-path', image: 'lantern-cap', x: 59, y: 181, size: 20, caption: '사슴이 등갓을 새것으로 바꾸는 사이, 병아리가 낡은 갓을 치마처럼 입고 빙글빙글 돌아요. 등불 발레리나예요.' },
     { zone: 'pond', image: 'pad-elevator', x: 342, y: 302, size: 20, caption: '비버가 연잎 끝에 털썩 앉자, 반대편 개구리가 시소처럼 휙 올라갔어요. 개구리는 내려올 생각이 없대요. 경치가 좋대요.' },
     { zone: 'pond', image: 'ripple-race', x: 411, y: 274, size: 20, caption: '거북과 오리가 장난감 배를 동시에 띄웠는데, 작은 올챙이가 두 배를 모두 앞질러 가요. 진짜 선수가 나타났어요.' },

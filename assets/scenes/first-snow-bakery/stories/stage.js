@@ -58,7 +58,7 @@ registerStage({
   },
   moreStories: [
     { zone: 'sled-hill', image: 'snow-angel', x: 575, y: 55, size: 20, caption: '눈 위에 나란히 누워 눈 천사를 만들어요. 다 일어나 보니 하나만 뾰족뾰족 고슴도치 모양이에요.' },
-    { zone: 'bakery', image: 'bread-steam', x: 100, y: 280, size: 19, caption: '빵집 창문에 김이 서리자 손가락으로 하트를 그려요. 안에서 제빵사가 밀가루 묻은 손으로 하트를 하나 더 그려 줬어요.' },
+    { zone: 'bakery', image: 'bread-steam', x: 100, y: 280, size: 31.6, caption: '빵집 창문에 김이 서리자 손가락으로 하트를 그려요. 안에서 제빵사가 밀가루 묻은 손으로 하트를 하나 더 그려 줬어요.' },
     { zone: 'snow-lane', image: 'icicle-music', x: 169, y: 239, size: 17, caption: '처마 끝 고드름을 숟가락으로 딩동댕. 고드름 실로폰 연주에 지나가던 친구들이 박자를 맞춰요.' },
     { zone: 'bakery', image: 'mitten-drying', x: 197, y: 247, size: 20, caption: '연통에 장갑을 널어 말리는데, 장갑 하나가 불룩해요. 따뜻한 곳을 찾은 고양이가 쏙 들어가 있었어요.' },
     { zone: 'snow-lane', image: 'snowball-roll', x: 368, y: 198, size: 20, caption: '눈덩이를 굴리고 굴리다 보니 옆 친구까지 같이 말려 들어갔어요. 눈덩이에서 귀 두 개가 쫑긋 나와 있어요.' },

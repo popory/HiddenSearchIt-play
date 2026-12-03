@@ -67,7 +67,7 @@ registerStage({
     { zone: 'aisle', image: 'petal-rain', x: 317, y: 188, size: 20, caption: '꽃가루 바구니를 머리에 뒤집어쓴 친구가 꽃 무더기처럼 걸어 다녀요. 지나간 자리마다 꽃길이 생겨요.' },
     { zone: 'tent', image: 'cufflink-pea', x: 93, y: 323, size: 20, caption: '두더지가 신랑 예복에 완두콩을 단추처럼 대 보는데, 오리 신랑이 슬쩍 입을 벌려요. 단추가 하나 사라질 위기예요.' },
     { zone: 'tent', image: 'shoe-polish', x: 88, y: 240, size: 20, caption: '비버가 구두를 반짝반짝 닦자, 병아리가 구두에 비친 자기에게 꾸벅 인사해요. 구두 속 병아리도 꾸벅 답해요.' },
-    { zone: 'tent', image: 'mirror-pose', x: 90, y: 260, size: 20, caption: '사슴 신부가 손거울을 보는데, 거울 뒤의 생쥐가 똑같은 표정을 따라 해요. 신부는 거울이 고장 난 줄 알아요.' },
+    { zone: 'tent', image: 'mirror-pose', x: 90, y: 260, size: 26.3, caption: '사슴 신부가 손거울을 보는데, 거울 뒤의 생쥐가 똑같은 표정을 따라 해요. 신부는 거울이 고장 난 줄 알아요.' },
     { zone: 'tent', image: 'hatpin-perch', x: 57, y: 227, size: 20, caption: '양이 모자에 꽃핀을 꽂자, 벌새가 진짜 꽃인 줄 알고 조심조심 부리를 대요. 꿀은 없지만 벌새는 예의 바르게 고맙다고 해요.' },
     { zone: 'tent', image: 'collar-fluff', x: 20, y: 240, size: 20, caption: '예복 깃을 세우던 고양이가 알파카에게 비결을 배워요. 알파카는 깃 대신 목털을 부풀리면 된다고 해요.' },
     { zone: 'tent', image: 'glove-pair', x: 135, y: 337, size: 20, caption: '재봉 토끼가 긴 장갑을 펼치자, 아기 햄스터 둘이 손가락 칸에 하나씩 들어가 얼굴을 내밀어요. 살아 있는 장갑이 됐어요.' },

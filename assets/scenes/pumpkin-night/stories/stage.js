@@ -68,7 +68,7 @@ registerStage({
     { zone: 'lantern-lane', image: 'bat-swing', x: 258, y: 256, size: 20, caption: '종이 박쥐 날개를 단 다람쥐가 날지 않고 그네를 타요. 날개가 바람을 받아 그네가 두 배로 높이 올라가요.' },
     { zone: 'lantern-lane', image: 'door-knock', x: 187, y: 177, size: 18, caption: '똑똑, 사탕 주세요! 문을 연 집주인도 가장을 하고 있어서 서로 깜짝 놀라 사탕을 바꿔 줬어요.' },
     { zone: 'costume-shop', image: 'candy-sleep', x: 158, y: 352, size: 20, caption: '사탕 바구니를 베개 삼아 아기가 쌔근쌔근. 꿈속에서도 사탕을 세는지 입이 오물오물해요.' },
-    { zone: 'costume-shop', image: 'mask-eyes', x: 197, y: 276, size: 18, caption: '너구리가 가면에 눈구멍을 뚫어 기린 손님 얼굴에 대 봤더니, 구멍으로 콧구멍만 보여요. 가면을 조금 더 높이 달아야겠어요.' },
+    { zone: 'costume-shop', image: 'mask-eyes', x: 197, y: 276, size: 25.2, caption: '너구리가 가면에 눈구멍을 뚫어 기린 손님 얼굴에 대 봤더니, 구멍으로 콧구멍만 보여요. 가면을 조금 더 높이 달아야겠어요.' },
     { zone: 'costume-shop', image: 'tail-rack', x: 143, y: 334, size: 18, caption: '생쥐가 옷걸이에서 분장용 꼬리를 골라 당겼는데, 그건 오리의 진짜 꼬리 깃이었어요. 오리가 꽥 하고 펄쩍 뛰어요.' },
     { zone: 'costume-shop', image: 'button-spider', x: 275, y: 322, size: 20, caption: '양이 의상에 거미 단추를 달아 주는데, 진짜 작은 거미가 실타래를 먼저 건네려고 앞발을 내밀어요. 친절한 거미예요.' },
     { zone: 'costume-shop', image: 'ear-fitting', x: 143, y: 369, size: 19, caption: '거북이 종이 왕관에 귀 구멍을 내다가 귀가 넷인 토끼인 줄 알았어요. 뒤에 동생이 붙어 서 있었거든요.' },

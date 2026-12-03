@@ -77,7 +77,7 @@ registerStage({
     { zone: 'river', image: 'umbrella-spin', x: 450, y: 224, size: 26, caption: '보트 위 고슴도치가 우산을 펴고 빙글 돌리자 꼭대기의 달팽이가 회전목마를 타는 중이에요. 달팽이 인생 가장 빠른 날이래요.' },
     { zone: 'river', image: 'sandwich-float', x: 500, y: 253, size: 20, caption: '배에서 떨어진 샌드위치를 햄스터가 뜰채로 건졌는데, 아래서 받쳐 주던 거북까지 같이 올라왔어요. 샌드위치가 두 배로 무거워졌어요.' },
     { zone: 'river', image: 'mail-drift', x: 358, y: 276, size: 20, caption: '스치는 배끼리 생쥐와 여우가 편지를 주고받으려다, 손이 엇갈려 서로의 장갑만 쥐었어요. 편지는 내일 다시 보내기로 했대요.' },
-    { zone: 'river', image: 'bubble-porthole', x: 578, y: 248, size: 20, caption: '물고기가 큰 비눗방울 너머로 너구리 코를 보더니 볼을 빵빵하게 부풀려요. 너구리도 지지 않고 볼을 부풀려서 둘 다 복어가 됐어요.' },
+    { zone: 'river', image: 'bubble-porthole', x: 578, y: 248, size: 24.4, caption: '물고기가 큰 비눗방울 너머로 너구리 코를 보더니 볼을 빵빵하게 부풀려요. 너구리도 지지 않고 볼을 부풀려서 둘 다 복어가 됐어요.' },
     { zone: 'river', image: 'paddle-spoons', x: 548, y: 261, size: 20, caption: '아기 비버가 국자로 노를 젓자, 옆의 요리사 오리가 진짜 노를 들고 국을 저으려 해요. 오늘 저녁 국은 강물 맛이 날지도 몰라요.' },
     { zone: 'hill', image: 'blanket-fold', x: 574, y: 102, size: 20, caption: '다람쥐 둘이 돗자리를 착착 접는데, 접힌 사이에서 막 깬 햄스터가 하품을 해요. 돗자리 이불이 너무 포근했나 봐요.' },
     { zone: 'hill', image: 'cherry-pips', x: 432, y: 75, size: 20, caption: '소풍 온 거북이 체리씨를 퉤 뱉자, 작은 오리가 바구니로 야구공처럼 척 받아요. 관중석 꽃잎들이 박수를 치듯 흩날려요.' },
