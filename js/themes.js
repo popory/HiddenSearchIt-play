@@ -1178,7 +1178,6 @@ Scene.prototype.paint = function (ctx, v, windFrame = -1) {
   if (stagePacks[this.theme.id]?.night) drawNightGlow(ctx, this, v, stagePacks[this.theme.id].lights || [], stagePacks[this.theme.id].nightTint);
   const fg = foregroundCutout(this);
   if (fg) ctx.drawImage(fg, 0, 0, this.W, this.H);
-  if (this.sparkle) drawSparkleGlint(ctx, this.sparkle);
   ctx.restore();
 };
 /* 등대 언덕의 "저녁": 배경과 동물 위에 노을빛을 얇게 얹는다. 왼쪽 위 해 쪽은 따뜻한 주황, 오른쪽 아래로 갈수록 연분홍.

@@ -76,7 +76,8 @@
 
   /* ---------- 카메라 ---------- */
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 휴대폰 화면은 1.5배까지만 선명하게 그린다(수채화라 차이는 거의 없고, 그릴 점 수가 절반 가까이 준다)
+    dpr = Math.min(window.devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 600 ? 1.5 : 2);
     const wasFit = Math.abs(cam.z - minZ) < .0001;
     vw = canvas.clientWidth; vh = canvas.clientHeight;
     if (mode === 'play') {
@@ -108,7 +109,7 @@
 
   /* ---------- 장면 캐시 ---------- */
   function setScene(sc) {
-    scene = sc; cache = null;
+    scene = sc; cache = null; sceneSeq++;
     cacheS = Math.min(1.5, Math.sqrt(11e6 / (sc.W * sc.H)));
     const c = document.createElement('canvas');
     c.width = Math.round(sc.W * cacheS); c.height = Math.round(sc.H * cacheS);
@@ -118,7 +119,7 @@
   }
 
   /* ---------- 그리기 ---------- */
-  let currentAirFrame = -1;
+  let currentAirFrame = -1, viewBuf = null, viewKey = '', sceneSeq = 0, titleAt = 0;
   function render(now) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -127,7 +128,10 @@
     ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
     ctx.fillStyle = 'rgba(10,12,30,.35)'; ctx.fillRect(-8, -4, scene.W + 32, scene.H + 32);
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
-    if (cache && z * dpr <= cacheS * 1.12) {
+    // 제목 화면 뒤 그림은 패널에 가려지므로 늘 캐시 한 장으로 그린다(모바일에서 매 프레임 전체를 다시 그리지 않게)
+    // 끌거나 집어서 움직이는 동안에도 캐시로 그리고(조금 흐려도 부드럽게), 손을 떼면 선명하게 다시 그린다
+    const moving = !!pinch || !!drag?.moved || !!camAnim;
+    if (cache && (mode !== 'play' || moving || z * dpr <= cacheS * 1.12)) {
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(cache, 0, 0, scene.W, scene.H);
       paintPicnicCorners(ctx, scene, currentAirFrame);
@@ -137,10 +141,33 @@
         ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip();
         scene.paint(ctx, { x0, y0, x1, y1 }, currentAirFrame); ctx.restore();
       }
-    } else scene.paint(ctx, { x0: -ox / z, y0: -oy / z, x1: (vw - ox) / z, y1: (vh - oy) / z }, currentAirFrame);
+    } else {
+      /* 확대해서 볼 때 장면 전체를 다시 그리는 일이 가장 무겁다(특히 모바일). 카메라가 그대로이고 배경 움직임만 바뀌었으면
+         먼저 그려 둔 화면(viewBuf)을 다시 쓰고, 그 위에 하늘·바람 효과만 새로 그린다.
+         장면 속 그림이 바뀌는 움직임(빨래, 흔들리는 그림)은 새 스테이지는 0.7초마다, 피크닉·등대·온실은 0.12초마다 새로 그린다 */
+      const view = { x0: -ox / z, y0: -oy / z, x1: (vw - ox) / z, y1: (vh - oy) / z };
+      if (pokes.length) scene.paint(ctx, view, currentAirFrame);
+      else {
+        if (!viewBuf || viewBuf.width !== canvas.width || viewBuf.height !== canvas.height) {
+          viewBuf = document.createElement('canvas'); viewBuf.width = canvas.width; viewBuf.height = canvas.height; viewKey = '';
+        }
+        const step = currentAirFrame < 0 ? -1 : Math.floor(currentAirFrame / (stagePacks[scene.theme.id] ? 18 : 3));
+        const key = [sceneSeq, cam.x, cam.y, z, dpr, step].join(',');
+        if (key !== viewKey) {
+          const b = viewBuf.getContext('2d');
+          b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, viewBuf.width, viewBuf.height);
+          b.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
+          scene.paint(b, view, currentAirFrame);
+          viewKey = key;
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(viewBuf, 0, 0);
+        ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
+      }
+    }
     ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, scene.W, scene.H);
     if (mode === 'play') {
       drawPicnicAir(ctx, scene, currentAirFrame);
+      if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
       drawOverlays(now, z);
       if (lens && mouse.inside) drawLens();
     }
@@ -260,6 +287,7 @@
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz }, currentAirFrame);
     drawPicnicAir(ctx, scene, currentAirFrame);
+    if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
     ctx.restore();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawEffect('lens-rim', mouse.x, mouse.y, R / .96);
@@ -285,7 +313,9 @@
     dirty = true;
   }
   function frame(now) {
-    if (mode === 'title' && scene) {
+    // 제목 화면 뒤 그림은 천천히 흐르기만 하므로 초당 20번만 다시 그린다
+    if (mode === 'title' && scene && now - titleAt > 50) {
+      titleAt = now;
       const t = reduceMotion ? 0 : now / 1000;
       cam.z = Math.max(vw / (scene.W * 0.54), vh / (scene.H * 0.56));
       cam.x = scene.W / 2 + Math.cos(t * 0.045) * scene.W * 0.2; cam.y = scene.H / 2 + Math.sin(t * 0.06) * scene.H * 0.18;
@@ -864,6 +894,7 @@
     st.sparkle.taken = true; scene.sparkle = null;
     scene.ents.splice(scene.ents.indexOf(sp), 1);
     if (scene.paintOrder) scene.paintOrder.splice(scene.paintOrder.indexOf(sp), 1);
+    viewKey = '';
     if (!g.gifts.includes(art)) { g.gifts.push(art); if (spot && g.place.props.length < spot.propSlots.length) g.place.props.push(art); saveGrowth(g); }
     sfx.found(); burst(sx, sy, 40, 6);
     toast(objectMark(stages[st.theme.id].label(art)) + ' 주웠어요! 목록에 없는 반짝 선물이에요. 내 자리 꾸미기에 놓을 수 있어요.', 4600, '반짝 숨은 선물 · ' + g.gifts.filter(a => SPARKLE_ART.includes(a)).length + '/' + SPARKLE_ART.length);
@@ -963,7 +994,7 @@
     if (ptrs.size === 0) {
       canvas.classList.remove('grabbing');
       if (drag && !drag.moved && e.type === 'pointerup' && performance.now() - drag.t < 700) clickAt(e.clientX, e.clientY);
-      drag = null; pinch = null;
+      drag = null; pinch = null; dirty = true;
     } else if (ptrs.size === 1) {
       const p = [...ptrs.values()][0];
       drag = { x: p.x, y: p.y, sx: p.x, sy: p.y, t: 0, moved: true }; pinch = null;
@@ -1139,14 +1170,16 @@
       const front = sc.ents.filter(o => o !== e && o.art && !o.paintedInBackdrop && o.depth > e.depth && o.bx1 > e.bx0 && o.bx0 < e.bx1 && o.by1 > e.by0 && o.by0 < e.by1);
       const cover = front.filter(crowdLike);
       if (!cover.length) continue;
+      // 그림 픽셀을 읽으면 휴대폰에서 판을 여는 데 오래 걸려서, 그림 가운데 몸통 상자끼리 겹친 넓이로 어림한다
+      const core = o => { const w = o.bx1 - o.bx0, h = o.by1 - o.by0; return [o.bx0 + w * .1, o.by0 + h * .08, o.bx1 - w * .1, o.by1]; };
+      const [sx0, sy0, sx1, sy1] = core(e);
       let tot = 0, hid = 0;
-      for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) {
-        const x = e.bx0 + (i + .5) * (e.bx1 - e.bx0) / 12, y = e.by0 + (j + .5) * (e.by1 - e.by0) / 12;
-        if (!opaqueAt(e, x, y)) continue;
+      for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) {
+        const x = sx0 + (i + .5) * (sx1 - sx0) / 10, y = sy0 + (j + .5) * (sy1 - sy0) / 10;
         tot++;
-        if (cover.some(o => opaqueAt(o, x, y))) hid++;
+        if (cover.some(o => { const [x0, y0, x1, y1] = core(o); return x > x0 && x < x1 && y > y0 && y < y1; })) hid++;
       }
-      if (!tot || hid / tot < (quest ? .05 : .2)) continue;
+      if (hid / tot < (quest ? .03 : .12)) continue;
       const top = Math.max(...cover.map(o => o.depth));
       const keep = front.filter(o => !crowdLike(o) && o.depth <= top + .01);
       const depth = keep.length ? Math.min(...keep.map(o => o.depth)) - .001 : top + .01;
@@ -1173,7 +1206,7 @@
       return requests?.length && requests.every(r => done[r.id]);
     });
     album.classList.toggle('hidden', !cards.length);
-    album.querySelector('summary').textContent = '기념 엽서 · ' + cards.length + '장';
+    album.querySelector('summary').textContent = '기념 엽서'; // 진행 개수는 세지 않는다(도감·수집 세기는 빼기로 한 사용자 결정)
     album.querySelector('.postcards').replaceChildren(...cards.map(th => {
       const card = el('figure'), img = el('img'), caption = el('figcaption');
       img.loading = 'lazy'; img.width = 640; img.height = 420;
