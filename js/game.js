@@ -47,15 +47,19 @@
   const music = $('#picnicMusic');
   music.volume = 0.32;
   function syncMusic() {
-    if (soundOn && mode === 'play' && st.theme?.id === 'picnic' && (!st.done || st.browse) && !document.hidden) {
+    const on = soundOn && mode === 'play' && (!st.done || st.browse) && !document.hidden;
+    if (on && st.theme?.id === 'picnic') {
       if (music.paused) music.play().catch(() => { /* Browser may require another user gesture. */ });
     } else music.pause();
+    /* 피크닉 말고는 게임 안에서 합성하는 배경 음악(js/bgm.js). 곡이 있는 스테이지만 연주한다 */
+    if (on && ac && window.KkokBgm?.has(st.theme?.id)) window.KkokBgm.play(ac, st.theme.id);
+    else window.KkokBgm?.stop();
   }
 
   /* ---------- 소리 ---------- */
   let ac = null;
   function initAudio() {
-    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } if (ac) setTimeout(syncMusic); }
     if (ac && ac.state === 'suspended') ac.resume();
   }
   function tone(freq, at, dur, type, vol) {
@@ -1178,6 +1182,7 @@
   const pinchState = () => { const a = [...ptrs.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2 }; };
   canvas.addEventListener('pointerdown', e => {
     if (mode !== 'play') return;
+    initAudio(); // 주소로 바로 들어와 소리가 잠겨 있으면 첫 손길에 배경 음악을 깨운다
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
