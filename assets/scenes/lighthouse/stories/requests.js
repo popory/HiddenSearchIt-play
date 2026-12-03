@@ -232,3 +232,23 @@ addLocalScenes(lighthouseStoryZones, lighthouseBystanderLines, lighthouseLabels,
     ["animals/cloak-button", 387, 180, 22.4, "풍선 망토 기니피그", "망토가 바람에 풍선처럼 부풀었어요. 단추 하나만 풀면 날아갈 것 같아요."]
   ]
 });
+
+/* R56 등대 소품(2026-12-03): 부두 판자·벽돌 광장·언덕 풀밭 바닥에 둔다. 한마디는 소품 설명(lighthousePropLines)으로 들어간다 */
+addLocalScenes(lighthouseStoryZones, lighthousePropLines, lighthouseLabels, {
+  dock: [
+    ['props/lobster-trap', 128, 352, 12, '통발', '통발 안에 조개 하나가 손님처럼 얌전히 앉아 있어요. 나갈 생각은 없대요.'],
+    ['props/buoy-pile', 70, 268, 13, '부표 더미', '부표 하나만 줄무늬 잠옷을 입었어요. 오늘은 바다에 안 나가고 쉬는 날이래요.'],
+    ['props/oar-pair', 20, 215, 18, '기대 놓은 노 두 개', '노 두 개가 끝을 맞대고 하이파이브 중이에요. 오늘 노 젓기는 대성공이었나 봐요.'],
+    ['props/net-rack', 150, 226, 17, '그물 말리는 틀', '그물에 걸린 건 물고기가 아니라 불가사리 양말 한 짝이에요. 나머지 한 짝은 어디 갔을까요?'],
+    ['props/seagull-post', 92, 350, 20, '빈 말뚝', '갈매기는 날아가고 깃털 하나만 자리를 지켜요. 맡아 둔 자리래요.'],
+    ['props/shell-bucket', 240, 345, 12, '조개 양동이', '소라 하나가 양동이 테두리를 기어오르는 중이에요. 바다로 돌아가는 길이래요.'],
+  ],
+  postyard: [
+    ['props/anchor-planter', 150, 185, 15, '닻 화분', '무거운 닻에 꽃 한 송이를 꽂았어요. 이제 꽃도 어디 안 떠내려가요.'],
+    ['props/sea-glass-jar', 265, 125, 10, '바다 유리 병', '파도에 닳은 유리 조각을 모았어요. 해가 비치면 병 속에 별이 떠요.'],
+    ['props/rain-barrel', 380, 72, 14, '빗물 통', '빗물 위에 작은 종이배가 떠 있어요. 통 하나가 바다만큼 넓은 줄 알아요.'],
+  ],
+  hill: [
+    ['props/deck-chair', 420, 235, 18, '접이 의자', '의자 줄무늬가 파도 모양이에요. 오래 앉아 있으면 살짝 뱃멀미가 난대요.'],
+  ],
+});

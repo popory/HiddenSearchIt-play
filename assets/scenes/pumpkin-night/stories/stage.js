@@ -29,10 +29,10 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1], ['mask-stand', 364, 369, 22.4, 1], ['costume-rack', 291, 315, 22.8],
-    ['pumpkin-string', 313, 211, 15.8], ['costume-rack', 495, 154, 17.4, 1], ['pumpkin-pile', 421, 370, 19.1, 1], ['pumpkin-string', 162, 390, 20.7, 1],
-    ['mask-stand', 314, 146, 15.6], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candy-jar', 126, 392, 15, 1],
-    ['costume-rack', 483, 330, 23.3, 1], ['pumpkin-string', 398, 337, 19.3, 1], ['mask-stand', 518, 365, 22.3], ['treat-hamper', 199, 189, 11.8],
+    ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1], ['mask-stand', 364, 369, 22.4, 1], ['cauldron', 291, 315, 18],
+    ['pumpkin-string', 313, 211, 15.8], ['owl-perch', 495, 154, 19, 1], ['pumpkin-barrow', 421, 370, 20, 1], ['pumpkin-string', 162, 390, 20.7, 1],
+    ['cobweb-chair', 314, 146, 16], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candle-crate', 126, 392, 16, 1],
+    ['costume-rack', 483, 330, 23.3, 1], ['lantern-fence', 398, 337, 15, 1], ['hay-ghost', 518, 365, 16], ['treat-hamper', 199, 189, 11.8],
     ['mask-chest', 196, 292, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
     ['sweet-jar-stack', 113, 337, 19.3, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
     ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 153, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 444, 296, 15.1],
@@ -144,6 +144,8 @@ registerStage({
     propSize: { 'costume-rack': 18, 'candy-jar': 12, 'pumpkin-string': 18 },
   },
   labels: {
+    'props/cauldron': '작은 솥', 'props/candle-crate': '초 상자', 'props/cobweb-chair': '거미줄 의자', 'props/owl-perch': '부엉이 횃대',
+    'props/pumpkin-barrow': '호박 실은 외바퀴 수레', 'props/hay-ghost': '이불 쓴 건초 인형', 'props/lantern-fence': '등불 울타리',
     'animals/costume-fox': '의상 가게 여우', 'animals/ghost-sheet-rabbit': '유령 천 토끼', 'animals/cape-backwards-mole': '망토 거꾸로 두더지',
     'animals/candy-granny-sheep': '사탕 할머니 양', 'animals/pumpkin-mask-cub': '호박 가면 아기 곰', 'animals/bat-wing-squirrel': '박쥐 날개 다람쥐',
     'animals/drum-hamster': '행진 북 햄스터', 'animals/wizard-hat-hedgehog': '마법사 모자 고슴도치', 'animals/lantern-pole-otter': '등불 장대 수달',
@@ -194,6 +196,13 @@ registerStage({
     'lantern-pole-otter': '행진 맨 앞은 제 등불이에요. 나방 손님들이 저보다 행진을 더 열심히 해요.',
   },
   propLines: {
+    'cauldron': '솥 김이 유령 모양으로 피어올라 방긋 웃어요. 무서운 척은 영 못 해요.',
+    'candle-crate': '초 하나에 촛농이 흘러 콧수염이 생겼어요. 제법 멋진 신사 초예요.',
+    'cobweb-chair': '거미줄 한가운데 작은 리본이 매여 있어요. 거미가 꾸미기를 좋아하나 봐요.',
+    'owl-perch': '부엉이는 마실 가고 깃털 모자만 남았어요. 자리 맡아 둔 거래요.',
+    'pumpkin-barrow': '호박 하나가 손잡이 쪽에 앉아 운전하는 척해요. 바퀴는 꿈쩍도 안 해요.',
+    'hay-ghost': '이불 아래로 건초 발이 삐죽 나왔어요. 유령 분장이 발까지는 못 가렸어요.',
+    'lantern-fence': '등불 하나가 거꾸로 매달려서도 웃어요. 세상이 거꾸로 보여서 재밌대요.',
     'mask-stand': '귀여운 종이 가면이 나란히. 그중 하나가 윙크를 해요. 가면 뒤에 누가 숨었나 봐요.',
     'candy-door': '대문에 사탕 바구니가 걸려 있어요. 문을 두드리면 바구니가 먼저 대답하듯 달그락거려요.',
     'pumpkin-pile': '호박 무더기 중 하나에 귀가 두 개. 이 호박은 사탕을 받으면 고맙다고 해요.',

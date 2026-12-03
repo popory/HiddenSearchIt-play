@@ -24,13 +24,13 @@ registerStage({
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
     ['flower-buckets', 461, 151, 15.7], ['ribbon-basket', 488, 295, 14.1, 1], ['wrap-table', 132, 295, 22.2, 1], ['delivery-bike', 315, 242, 20.4, 1],
-    ['pot-cart', 575, 42, 13.7], ['ribbon-rack', 522, 340, 23.7, 1], ['wrap-table', 284, 295, 22.2, 1], ['ribbon-basket', 312, 393, 16.2, 1],
-    ['delivery-bike', 496, 392, 25.4], ['flower-buckets', 475, 326, 21.1, 1], ['pot-cart', 454, 392, 25.4, 1], ['ribbon-rack', 207, 322, 23.1, 1],
-    ['pot-cart', 341, 279, 21.6], ['wrap-table', 544, 364, 24.5, 1], ['delivery-bike', 36, 328, 23.3], ['posy-trolley', 120, 373, 16.9, 1],
+    ['pot-cart', 575, 42, 13.7], ['ribbon-rack', 522, 340, 23.7, 1], ['succulent-crate', 284, 295, 13, 1], ['ribbon-basket', 312, 393, 16.2, 1],
+    ['bouquet-stand', 496, 392, 22], ['flower-buckets', 475, 326, 21.1, 1], ['pot-cart', 454, 392, 25.4, 1], ['ribbon-rack', 207, 322, 23.1, 1],
+    ['wreath-easel', 341, 279, 22], ['wrap-table', 544, 364, 24.5, 1], ['delivery-bike', 36, 328, 23.3], ['posy-trolley', 120, 373, 16.9, 1],
     ['paired-pails', 588, 301, 14.2, 1], ['wrapping-hamper', 385, 346, 15.2, 1], ['ribbon-timber', 216, 393, 15], ['petal-chalkboard', 586, 339, 19.3],
-    ['watering-parade', 204, 264, 10.6, 1], ['plant-ladder', 498, 110, 17.4], ['seed-gallery', 329, 325, 18.9], ['plant-ladder', 433, 345, 26],
+    ['apron-hook', 204, 264, 19, 1], ['stair-planter', 498, 110, 13], ['seed-gallery', 329, 325, 18.9], ['cafe-table', 433, 345, 23],
     ['wrapping-hamper', 486, 207, 12.2], ['petal-chalkboard', 403, 292, 18, 1], ['paired-pails', 269, 349, 15.3], ['watering-parade', 385, 394, 12.7, 1],
-    ['seed-gallery', 586, 391, 20.8], ['posy-trolley', 438, 234, 13.7, 1], ['ribbon-timber', 85, 319, 13.6], ['plant-ladder', 180, 294, 24.2],
+    ['flower-scale', 586, 391, 13], ['posy-trolley', 438, 234, 13.7, 1], ['garden-hose-coil', 85, 319, 10], ['plant-ladder', 180, 294, 24.2],
     ['seed-gallery', 533, 68, 11.9, 1],
   ],
   crowd: [
@@ -143,6 +143,8 @@ registerStage({
     propSize: { 'ribbon-basket': 15, 'pot-cart': 18, 'wrap-table': 18 },
   },
   labels: {
+    'props/garden-hose-coil': '감은 정원 호스', 'props/succulent-crate': '다육 화분 상자', 'props/bouquet-stand': '꽃다발 꽂이', 'props/cafe-table': '작은 카페 탁자',
+    'props/stair-planter': '계단 화분 줄', 'props/wreath-easel': '화환 받침대', 'props/flower-scale': '꽃 저울', 'props/apron-hook': '앞치마 걸이',
     'animals/bucket-hedgehog': '꽃집 주인 고슴도치', 'animals/watering-duck': '물뿌리개 오리', 'animals/tall-flower-bear': '키 재는 아기 곰',
     'animals/wrapped-mouse': '리본 가게 생쥐', 'animals/scissors-cat': '가위 든 고양이', 'animals/paper-roll-fox': '포장지 여우',
     'animals/bike-rabbit': '자전거 배달 토끼', 'animals/hidden-ears-bunny': '꽃다발 뒤 아기 토끼', 'animals/pot-shelf-squirrel': '화분 선반 다람쥐',
@@ -193,6 +195,14 @@ registerStage({
     'pot-shelf-squirrel': '맨 위 화분이 목마르대서 올라왔는데 제 꼬리가 먼저 다 마셨어요.',
   },
   propLines: {
+    'garden-hose-coil': '호스 끝에서 꽃 한 송이가 물을 받아 마셔요. 혼자 다 마시는 중이에요.',
+    'succulent-crate': '다육 하나가 뾰로통한 얼굴 모양이에요. 물을 하루 늦게 줬대요.',
+    'bouquet-stand': '꽃다발 하나가 거꾸로 꽂혀 춤추는 것 같아요. 꽃은 오히려 신났대요.',
+    'cafe-table': '찻잔에 차 대신 꽃 한 송이가 꽂혔어요. 꽃시장 카페의 오늘의 메뉴예요.',
+    'stair-planter': '화분 크기가 계단처럼 점점 작아져요. 맨 끝 화분은 콩알만 해요.',
+    'wreath-easel': '화환 가운데 리본이 나비넥타이처럼 매였어요. 화환도 한껏 차려입었어요.',
+    'flower-scale': '꽃잎 한 장을 올렸는데 바늘이 크게 기울었어요. 마음이 아주 무거운 꽃잎인가 봐요.',
+    'apron-hook': '앞치마 주머니에서 가위가 고개를 내밀어요. 일하러 갈 시간인지 살피는 중이에요.',
     'flower-buckets': '양동이마다 꽃이 한가득. 그중 한 송이는 눈을 깜빡여요. 개구리가 꽃인 척하는 중이래요.',
     'ribbon-rack': '리본 두루마리가 나란히 걸려 있어요. 바람 부는 날이면 한 줄씩 골목 끝까지 산책을 다녀와요.',
     'delivery-bike': '배달 바구니에 꽃이 넘쳐요. 나비 한 마리가 무임승차해서 같이 배달을 다녀요.',

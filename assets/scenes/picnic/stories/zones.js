@@ -14,6 +14,8 @@ const picnicStoryZones = [
     concept: '찻집의 마지막 주문은 음악회 간식이에요. 과수원 사과로 구운 타르트를 파란 리본 바구니에 담아 참나무로 보내요.',
     x: 225, y: 185,
     scenery: [
+      // R56 돌 광장·찻집 소품(2026-12-03): 광장 바닥 빈자리에 둔다
+      ['props/stone-birdbath', 30, -10, 13], ['props/herb-crate', 5, -120, 11], ['props/cushion-basket', 105, -40, 12], ['props/milk-churn', 65, -133, 12],
       ['props/pie-box', 279, -84, 20, 'props/pie-box@227,-98'],
       ['props/honey-jars', 188, -91, 17],
       ['props/tea-table', 94, -20, 40],
@@ -98,6 +100,9 @@ const picnicStoryZones = [
     concept: '오늘은 참나무 음악회 날! 여우가 갓 딴 사과를 파란 리본 수레에 싣고 장미 찻집으로 가요.',
     x: 370, y: 285,
     scenery: [
+      // R56 과수원 소품(2026-12-03): 과수원 길가 풀밭에 둔다
+      ['props/apple-crate-seat', 100, 15, 17], ['props/lantern-stake', 70, 45, 20], ['props/garden-tools', 150, -110, 15], ['props/orchard-barrow', 185, 60, 17],
+      ['props/bird-feeder', -40, 25, 22],
       ['props/market-barrow', 141, -85, 24, 'props/market-barrow@37,-216'],
       ['props/apple-pear-basket', 97, -66, 18, 'props/apple-pear-basket@129,-65'],
       ['props/plum-barrow', 178, -51, 26],

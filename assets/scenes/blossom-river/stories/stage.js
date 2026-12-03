@@ -25,13 +25,13 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['fare-box', 383, 28, 8.4], ['blossom-umbrella', 264, 392, 25.4, 1], ['petal-lunchbox', 288, 123, 8.9, 1], ['oar-rack', 160, 328, 23.3, 1],
+    ['fare-box', 383, 28, 8.4], ['blossom-umbrella', 264, 392, 25.4, 1], ['petal-lunchbox', 288, 123, 8.9, 1], ['fishing-stool', 160, 328, 18, 1],
     ['blossom-umbrella', 491, 25, 13.1, 1], ['petal-lunchbox', 544, 179, 10, 1], ['oar-rack', 497, 132, 16.7], ['fare-box', 495, 319, 14.6, 1],
     ['creel-float', 182, 32, 7.3, 1], ['wreath-tree', 367, 295, 18.1, 1], ['petal-bento', 587, 73, 7.4], ['cushion-stack', 203, 93, 9.1],
     ['petal-timber-box', 395, 111, 9.5], ['river-arrows', 263, 321, 23], ['blossom-sprinkler', 516, 394, 11.6, 1], ['folded-stream-mat', 283, 34, 5.5],
-    ['folded-stream-mat', 11, 201, 7.8], ['petal-bento', 361, 393, 12.7, 1], ['wreath-tree', 155, 195, 15.4, 1], ['creel-float', 421, 321, 12.6],
-    ['petal-timber-box', 173, 268, 12.6, 1], ['blossom-sprinkler', 559, 24, 5.9], ['cushion-stack', 492, 267, 12.5], ['river-arrows', 468, 81, 15],
-    ['creel-float', 337, 74, 8], ['wreath-tree', 211, 361, 19.9, 1], ['petal-bento', 445, 170, 9, 1], ['folded-stream-mat', 419, 394, 10.4],
+    ['folded-stream-mat', 11, 201, 7.8], ['hanami-tray', 361, 393, 12, 1], ['wreath-tree', 155, 195, 15.4, 1], ['paper-lantern-stack', 421, 321, 14],
+    ['mooring-post', 173, 268, 15, 1], ['blossom-sprinkler', 559, 24, 5.9], ['dango-cart', 492, 267, 21], ['river-arrows', 468, 81, 15],
+    ['bridge-lantern', 337, 74, 12], ['blossom-sapling', 211, 361, 22, 1], ['petal-bento', 445, 170, 9, 1], ['petal-broom', 419, 394, 15],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -140,6 +140,8 @@ registerStage({
     propSize: { 'paper-boat': 15, 'blossom-umbrella': 17, 'petal-lunchbox': 13 },
   },
   labels: {
+    'props/dango-cart': '경단 꼬치 수레', 'props/bridge-lantern': '다리 옆 등', 'props/blossom-sapling': '어린 벚나무 화분', 'props/fishing-stool': '낚시 의자',
+    'props/hanami-tray': '꽃놀이 다과 쟁반', 'props/petal-broom': '꽃잎 빗자루와 쓰레받기', 'props/mooring-post': '배 매는 말뚝', 'props/paper-lantern-stack': '종이 등 더미',
     'animals/oar-duck': '사공 오리', 'animals/petal-fare-mole': '뱃삯 두더지', 'animals/big-float-piglet': '튜브 아기 돼지',
     'animals/captain-otter': '해달 선장', 'animals/spin-boat-frog': '빙글 배 개구리', 'animals/petal-sail-mouse': '꽃잎 돛 생쥐',
     'animals/lunchbox-squirrel': '도시락 다람쥐', 'animals/sneeze-rabbit': '재채기 토끼', 'animals/mat-hedgehog': '돗자리 고슴도치',
@@ -190,6 +192,14 @@ registerStage({
     'mat-hedgehog': '돗자리를 펴려고 했는데 돗자리가 저를 입었어요. 그래도 따뜻해요.',
   },
   propLines: {
+    'dango-cart': '경단 하나에 꽃잎이 내려앉아 볼터치가 됐어요. 그 꼬치가 제일 먼저 팔렸대요.',
+    'bridge-lantern': '등 지붕에 꽃잎이 소복이 쌓였어요. 불을 켜면 다리까지 분홍빛이 돌아요.',
+    'blossom-sapling': '꽃이 딱 한 송이 피었어요. 그 한 송이가 온 힘을 다해 활짝이에요.',
+    'fishing-stool': '낚싯줄이 의자 다리에 리본처럼 감겼어요. 오늘 낚은 건 의자뿐이에요.',
+    'hanami-tray': '찻잔 속에 꽃잎 한 장이 배처럼 떠 있어요. 항해가 끝나면 마실 거예요.',
+    'petal-broom': '꽃잎을 쓸어 담으면 쓰레받기에서 도로 날아가요. 오늘 청소는 끝이 없어요.',
+    'mooring-post': '배 매는 밧줄을 리본 매듭으로 묶었어요. 매어 둔 배가 선물처럼 보여요.',
+    'paper-lantern-stack': '등 하나에 꽃잎 두 장이 붙어 눈썹이 됐어요. 깜짝 놀란 얼굴이에요.',
     'oar-rack': '노 넷이 나란히 걸려 있어요. 한 개만 거꾸로네요. 누가 썼는지 다들 짐작하는 눈치예요.',
     'moored-boat': '빈 배 안에 도시락 바구니와 오리 인형이 쌔근쌔근. 배도 같이 조는지 살짝살짝 흔들려요.',
     'fare-box': '뱃삯 상자가 꽃잎으로 넘쳐요. 동전은 한 닢도 없지만 냄새는 제일 좋은 금고예요.',

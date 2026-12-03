@@ -198,3 +198,23 @@ addLocalScenes(greenhouseStoryZones, greenhouseBystanderLines, greenhouseLabels,
     ["animals/leaky-cup", 430, 166, 21.8, "구멍 난 컵 아기곰", "구멍 난 컵 밑을 다른 컵으로 받치고 있어요. 이러면 안 새는 컵이에요."]
   ]
 });
+
+/* R56 온실 소품(2026-12-03): 화분 선반 앞·둥근 탁자 옆·물길 가의 젖은 타일 바닥에 둔다. 한마디는 소품 설명(greenhousePropLines)으로 들어간다 */
+addLocalScenes(greenhouseStoryZones, greenhousePropLines, greenhouseLabels, {
+  porch: [
+    ['props/seedling-tray', 180, 190, 9, '모종 판', '싹 하나만 키가 훌쩍 컸어요. 옆 칸 싹들이 까치발을 들고 있어요.'],
+    ['props/terracotta-stack', 150, 215, 18, '토분 탑', '맨 위 토분이 모자처럼 삐딱하게 얹혔어요. 멋을 좀 냈대요.'],
+    ['props/soil-sack', 130, 245, 15, '흙 자루', '자루를 묶은 끈이 꿈틀꿈틀. 알고 보니 지렁이 리본이었어요.'],
+  ],
+  teatable: [
+    ['props/potting-bench', 225, 165, 22, '분갈이 작업대', '흙에 꽂은 모종삽이 깃대처럼 서 있어요. 이 작업대는 제 땅이라는 뜻이래요.'],
+    ['props/fern-stand', 355, 175, 16, '고사리 받침대', '고사리 잎이 돌돌 풀리면서 손을 흔들어요. 안녕, 하고요.'],
+    ['props/cloche-trio', 400, 165, 11, '유리 종 덮개 셋', '가운데 덮개 안에는 빗방울 하나만 모셔 놨어요. 제일 귀한 손님이래요.'],
+    ['props/orchid-trolley', 260, 300, 19, '난초 수레', '난초 하나가 거울 쪽으로 고개를 돌렸어요. 꽃잎 매무새를 고치는 중이에요.'],
+  ],
+  drips: [
+    ['props/snail-pot', 470, 170, 12, '달팽이 화분', '달팽이 더듬이 자리에 새싹 두 개가 났어요. 화분이 아주 천천히 자라요.'],
+    ['props/hose-reel', 520, 230, 16, '호스 릴', '호스 끝이 뱀처럼 고개를 들었어요. 물 줄 화분을 찾는 중이에요.'],
+    ['props/lemon-tub', 520, 330, 24, '레몬 나무 통', '레몬 하나가 잎 우산을 썼어요. 온실 안인데도 비가 샐까 봐요.'],
+  ],
+});

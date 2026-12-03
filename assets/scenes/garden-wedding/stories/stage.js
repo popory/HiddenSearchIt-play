@@ -24,14 +24,14 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['petal-basket', 132, 314, 14.5, 1], ['veil-stand', 315, 148, 15.7], ['guest-chair', 21, 119, 13.3], ['wedding-cake', 222, 390, 20.7],
+    ['petal-basket', 132, 314, 14.5, 1], ['veil-stand', 315, 148, 15.7], ['photo-frame', 21, 119, 14], ['wedding-cake', 222, 390, 20.7],
     ['gift-table', 588, 155, 15.9, 1], ['flower-arch', 410, 155, 27], ['petal-basket', 109, 126, 10.5], ['flower-arch', 95, 168, 27.7],
-    ['gift-table', 190, 328, 21.2, 1], ['wedding-cake', 470, 176, 14.9], ['guest-chair', 250, 390, 20.7], ['veil-stand', 540, 144, 15.6],
+    ['gift-table', 190, 328, 21.2, 1], ['punch-table', 470, 176, 14], ['hay-bale-seat', 250, 390, 20], ['string-light-post', 540, 144, 22],
     ['guest-chair', 518, 180, 15, 1], ['confetti-hamper', 29, 252, 12.2, 1], ['miniature-cake-plinth', 354, 394, 13.9], ['guest-chair-pair', 458, 301, 18.3],
-    ['wishes-box', 234, 172, 10.7], ['streamer-post', 248, 342, 25.9], ['lemonade-service', 583, 205, 8.7], ['present-tower', 14, 201, 13.8],
+    ['wishes-box', 234, 172, 10.7], ['streamer-post', 248, 342, 25.9], ['cello-case', 583, 205, 8], ['present-tower', 14, 201, 13.8],
     ['rose-parasol', 354, 300, 20.3, 1], ['streamer-post', 349, 182, 20], ['guest-chair-pair', 66, 120, 13.3], ['lemonade-service', 401, 342, 10.8, 1],
-    ['rose-parasol', 72, 274, 19.5], ['miniature-cake-plinth', 264, 138, 9.2], ['wishes-box', 355, 363, 14.4, 1], ['confetti-hamper', 184, 150, 10.2],
-    ['present-tower', 240, 314, 16.6], ['wishes-box', 60, 192, 11.1], ['miniature-cake-plinth', 70, 235, 11, 1],
+    ['rose-parasol', 72, 274, 19.5], ['guestbook-stand', 264, 138, 13], ['petal-urn', 355, 363, 16, 1], ['confetti-hamper', 184, 150, 10.2],
+    ['present-tower', 240, 314, 16.6], ['wishes-box', 60, 192, 11.1], ['macaron-tower', 70, 235, 14, 1],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -140,6 +140,8 @@ registerStage({
     propSize: { 'flower-arch': 22, 'guest-chair': 14, 'wedding-cake': 17 },
   },
   labels: {
+    'props/string-light-post': '꼬마전구 기둥', 'props/petal-urn': '통로 꽃 항아리', 'props/punch-table': '펀치 그릇 탁자', 'props/guestbook-stand': '방명록 받침',
+    'props/photo-frame': '사진 액자 틀', 'props/hay-bale-seat': '레이스 건초 의자', 'props/cello-case': '악기 케이스', 'props/macaron-tower': '마카롱 탑',
     'animals/groom-rabbit': '신랑 토끼', 'animals/ring-mouse': '반지 쿠션 생쥐', 'animals/veil-ducklings': '베일 끝 아기 오리들',
     'animals/popcorn-squirrel': '꽃가루 담당 다람쥐', 'animals/sleepy-guest-owl': '조는 하객 부엉이', 'animals/bubble-hedgehog': '비눗방울 고슴도치',
     'animals/cake-bear': '케이크 장인 곰', 'animals/topper-mouse': '인형인 척 생쥐', 'animals/ribbon-dance-lamb': '리본 춤 양',
@@ -190,6 +192,14 @@ registerStage({
     'ribbon-dance-lamb': '빙글빙글 돌았더니 리본이 저를 따라 돌았어요. 이제 제가 리본 막대예요.',
   },
   propLines: {
+    'string-light-post': '전구 하나만 꽃 모양이에요. 불이 켜지면 그 전구에만 벌이 찾아와요.',
+    'petal-urn': '꽃 하나가 신부 베일 같은 잎을 썼어요. 오늘의 주인공을 따라 했대요.',
+    'punch-table': '국자 손잡이에 레몬 반지를 끼웠어요. 국자도 오늘 결혼하나 봐요.',
+    'guestbook-stand': '빈 쪽에 발자국 도장 하나가 꾹. 글씨 대신 발로 축하한 손님이 다녀갔어요.',
+    'photo-frame': '액자 모서리에서 꽃이 고개를 내밀어요. 사진마다 꼭 나오고 싶대요.',
+    'hay-bale-seat': '레이스 밖으로 건초 한 가닥이 삐죽 나왔어요. 앉으면 꼬리가 간질간질해요.',
+    'cello-case': '케이스 틈으로 활 끝이 꼬리처럼 나왔어요. 악기도 하객 구경이 하고 싶었나 봐요.',
+    'macaron-tower': '맨 위 마카롱이 왕관을 썼어요. 제일 마지막에 먹히는 게 왕의 특권이래요.',
     'veil-stand': '하얀 베일이 걸려 있어요. 베일 끝에 무당벌레가 매달려 그네를 타요.',
     'petal-basket': '꽃가루 바구니예요. 섞여 있는 하얀 건 꽃잎이 아니라 팝콘이에요. 향기가 고소해요.',
     'gift-table': '선물 상자가 탑처럼 쌓였어요. 맨 아래 상자에서 꼬리가 살랑. 누군가 자기를 선물했나 봐요.',

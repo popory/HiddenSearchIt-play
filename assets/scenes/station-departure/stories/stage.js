@@ -25,12 +25,12 @@ registerStage({
   props: [
     ['ticket-booth', 454, 329, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 40, 347, 21.7], ['luggage-cart', 347, 291, 20],
     ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 279, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 18, 391, 13.9],
-    ['luggage-cart', 215, 390, 23, 1], ['bento-cart', 370, 250, 18.8, 1], ['suitcase-stack', 327, 334, 19.2], ['ticket-booth', 330, 169, 19.6],
-    ['bento-cart', 214, 273, 19.5, 1], ['suitcase-stack', 78, 383, 20.6, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
+    ['bike-rack', 215, 390, 16, 1], ['tea-urn-cart', 370, 250, 17, 1], ['parcel-stack', 327, 334, 17], ['ticket-booth', 330, 169, 19.6],
+    ['bento-cart', 214, 273, 19.5, 1], ['water-pump', 78, 383, 22, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
     ['porter-trolley', 209, 198, 12, 1], ['planter-seat', 588, 164, 13.7], ['platform-clock', 349, 375, 33.9, 1], ['letter-sack', 408, 356, 16.5],
-    ['paper-rack', 511, 220, 13.4], ['ticket-bin', 277, 222, 11.7, 1], ['bento-pile', 198, 340, 16.1, 1], ['paper-rack', 113, 340, 16.1],
-    ['valise-pile', 270, 168, 13], ['letter-sack', 527, 172, 12.3, 1], ['platform-clock', 458, 291, 30, 1], ['planter-seat', 326, 392, 19.6],
-    ['ticket-bin', 355, 394, 15, 1], ['porter-trolley', 325, 361, 15.5], ['valise-pile', 416, 188, 13.5], ['ticket-bin', 460, 214, 11.5],
+    ['paper-rack', 511, 220, 13.4], ['ticket-bin', 277, 222, 11.7, 1], ['umbrella-bin', 198, 340, 17, 1], ['paper-rack', 113, 340, 16.1],
+    ['hatbox-tower', 270, 168, 15], ['letter-sack', 527, 172, 12.3, 1], ['platform-clock', 458, 291, 30, 1], ['planter-seat', 326, 392, 19.6],
+    ['ticket-bin', 355, 394, 15, 1], ['porter-trolley', 325, 361, 15.5], ['luggage-scale', 416, 188, 16], ['signal-lamp', 460, 214, 24],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -140,6 +140,8 @@ registerStage({
     propSize: { 'station-bench': 18, 'suitcase-stack': 16, 'toy-train': 14 },
   },
   labels: {
+    'props/hatbox-tower': '모자 상자 탑', 'props/water-pump': '급수 펌프', 'props/signal-lamp': '신호 등불 기둥', 'props/luggage-scale': '짐 저울',
+    'props/tea-urn-cart': '차 주전자 수레', 'props/parcel-stack': '소포 더미', 'props/umbrella-bin': '분실물 우산꽂이', 'props/bike-rack': '자전거 거치대',
     'animals/stationmaster-owl': '역장 부엉이', 'animals/ticket-nap-puppy': '표 물고 조는 강아지', 'animals/clock-squirrel': '시계 미는 다람쥐',
     'animals/bento-raccoon': '도시락 수레 너구리', 'animals/luggage-pile-mole': '짐에 파묻힌 두더지', 'animals/suitcase-cat': '가방 속 고양이',
     'animals/engineer-bear': '기관사 곰', 'animals/window-bunnies': '창문 아기 토끼들', 'animals/steam-sheep': '증기 양',
@@ -190,6 +192,14 @@ registerStage({
     'steam-sheep': '증기가 걷히면 저도 걷힐 줄 알았대요. 저는 계속 여기 있어요.',
   },
   propLines: {
+    'hatbox-tower': '맨 위 상자 리본이 기차 연기처럼 나풀거려요. 상자도 같이 떠나고 싶대요.',
+    'water-pump': '물방울 하나가 펌프 끝에 매달려 고민 중이에요. 떨어질까, 말까.',
+    'signal-lamp': '신호 등불이 꽃잎 모양이에요. 분홍이면 출발, 노랑이면 잠깐 꽃구경이래요.',
+    'luggage-scale': '깃털 하나를 올렸는데 바늘이 끝까지 돌아갔어요. 엄살이 아주 심한 저울이에요.',
+    'tea-urn-cart': '주전자 김이 칙칙폭폭 기차 연기를 흉내 내요. 차도 기차를 타고 싶나 봐요.',
+    'parcel-stack': '소포 끈 매듭이 토끼 귀처럼 쫑긋 섰어요. 어디로 가는지 듣는 중이에요.',
+    'umbrella-bin': '잃어버린 우산들 사이에 지팡이 사탕 하나가 섞였어요. 주인이 찾으러 올까요?',
+    'bike-rack': '자전거 바구니에 빵 한 덩이가 실려 있어요. 빵이 먼저 나와 기차를 기다려요.',
     'ticket-booth': '매표 창구 안에 부엉이 인형이 졸고 있어요. 표를 사려면 인형부터 깨워야 할 것 같아요.',
     'luggage-cart': '짐 수레 맨 위 가방이 기우뚱. 넘어질 듯 말 듯 벌써 한 시간째래요.',
     'bento-cart': '도시락이 차곡차곡. 하나만 뚜껑이 열려 있어요. 너구리가 맛을 본 그 도시락이에요.',

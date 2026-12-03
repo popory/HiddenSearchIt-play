@@ -21,12 +21,12 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['big-scale', 294, 162, 17.7, 1], ['pumpkin-lantern', 60, 225, 12.6, 1],
-    ['leaf-pile', 391, 392, 18.5, 1], ['maple-wreath', 412, 133, 12.2, 1], ['chestnut-basket', 587, 123, 10.4], ['leaf-pile', 298, 222, 14.3],
-    ['pumpkin-lantern', 340, 355, 15.4], ['cider-barrel', 449, 391, 20.8, 1], ['maple-wreath', 96, 183, 13.4], ['big-scale', 503, 389, 25.3],
-    ['scale-chest', 308, 70, 10.6, 1], ['squash-wagon', 193, 342, 17.3], ['apple-crate-stack', 588, 343, 21.6], ['maple-hamper', 114, 288, 14, 1],
-    ['small-scarecrow', 331, 288, 19.9, 1], ['corn-sheaf', 138, 230, 16.4, 1], ['cider-service', 415, 308, 9.2], ['chestnut-brazier', 379, 82, 9.5, 1],
-    ['chestnut-brazier', 61, 129, 10.6], ['apple-crate-stack', 271, 343, 21.6, 1], ['squash-wagon', 227, 181, 13.3], ['scale-chest', 162, 102, 11.4],
+    ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['big-scale', 294, 162, 17.7, 1], ['gourd-basket', 60, 225, 13, 1],
+    ['leaf-pile', 391, 392, 18.5, 1], ['bunting-post', 412, 133, 21, 1], ['chestnut-basket', 587, 123, 10.4], ['pie-table', 298, 222, 14],
+    ['pumpkin-lantern', 340, 355, 15.4], ['apple-bob-tub', 449, 391, 15, 1], ['maple-wreath', 96, 183, 13.4], ['big-scale', 503, 389, 25.3],
+    ['scale-chest', 308, 70, 10.6, 1], ['squash-wagon', 193, 342, 17.3], ['apple-crate-stack', 588, 343, 21.6], ['ribbon-pumpkin', 114, 288, 14, 1],
+    ['small-scarecrow', 331, 288, 19.9, 1], ['corn-sheaf', 138, 230, 16.4, 1], ['cider-service', 415, 308, 9.2], ['hay-bale-stack', 379, 82, 12, 1],
+    ['chestnut-brazier', 61, 129, 10.6], ['jam-shelf', 271, 343, 21, 1], ['grain-sacks', 227, 181, 12], ['scale-chest', 162, 102, 11.4],
     ['maple-hamper', 282, 108, 10.1], ['small-scarecrow', 265, 74, 13.4], ['cider-service', 577, 393, 10.4, 1], ['corn-sheaf', 388, 261, 17.2, 1],
     ['apple-crate-stack', 342, 82, 13.6], ['small-scarecrow', 163, 266, 19.3, 1],
   ],
@@ -139,6 +139,8 @@ registerStage({
     propSize: { 'chestnut-basket': 13, 'maple-wreath': 15, 'pumpkin-lantern': 13 },
   },
   labels: {
+    'props/hay-bale-stack': '건초 더미 탑', 'props/jam-shelf': '잼 선반', 'props/pie-table': '파이 대회 탁자', 'props/gourd-basket': '조롱박 바구니',
+    'props/bunting-post': '깃발 기둥', 'props/apple-bob-tub': '사과 건지기 통', 'props/grain-sacks': '곡식 자루 셋', 'props/ribbon-pumpkin': '상 받은 큰 호박',
     'animals/chestnut-hat-hedgehog': '밤송이 모자 고슴도치', 'animals/leaf-pile-fox': '낙엽 속 여우', 'animals/pumpkin-roll-boar': '호박 미는 아기 멧돼지',
     'animals/cider-squirrel': '사과즙 가게 다람쥐', 'animals/straw-share-mice': '빨대 나눠 문 생쥐들', 'animals/jam-taste-bear': '잼 맛보는 아기 곰',
     'animals/farmer-bear': '호박 농부 곰', 'animals/float-scale-mouse': '저울에 뜬 생쥐', 'animals/judge-owl': '심판 부엉이',
@@ -189,6 +191,14 @@ registerStage({
     'judge-owl': '음, 아주 훌륭한 눈이군요. 호박 말고, 돋보기 속의 제 눈이요.',
   },
   propLines: {
+    'hay-bale-stack': '맨 위에 호박 하나가 왕처럼 앉았어요. 내려올 생각이 전혀 없대요.',
+    'jam-shelf': '잼 병 하나의 뚜껑 천이 삐딱한 베레모 같아요. 그 병만 예술가 잼이에요.',
+    'pie-table': '파이 하나에 한 입 자국이 났어요. 심사 위원이 먼저 맛을 봤대요.',
+    'gourd-basket': '조롱박 하나가 오리 모양이에요. 꽥 소리는 아직 연습 중이에요.',
+    'bunting-post': '깃발 중 하나는 진짜 단풍잎이에요. 바람 타고 와서 슬쩍 끼었대요.',
+    'apple-bob-tub': '사과 하나가 잎 고리를 튜브처럼 끼고 둥둥 떠요. 건지기 제일 어려운 사과예요.',
+    'grain-sacks': '자루 하나가 꾸벅 졸듯 기울었어요. 장터 구경에 지쳤나 봐요.',
+    'ribbon-pumpkin': '호박보다 리본이 더 커요. 리본에 가려서 수상 소감도 못 했대요.',
     'leaf-pile': '바스락 낙엽 무더기예요. 꼬리 끝이 살랑 삐져나왔어요. 누구 꼬리인지는 바스락만 알아요.',
     'cider-barrel': '사과즙 통 꼭지에서 한 방울씩 똑똑. 그 아래 개미 셋이 차례로 컵을 들고 서 있어요.',
     'big-scale': '큰 저울 한쪽 접시에 도토리 하나. 그런데 저울은 그쪽으로 기울어 있어요. 아주 무거운 도토리래요.',

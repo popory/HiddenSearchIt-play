@@ -22,15 +22,15 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['mini-balloon', 487, 193, 15.3], ['seed-sacks', 400, 306, 18.4], ['sunflower-pot', 11, 223, 16.2, 1], ['maze-sign', 223, 393, 20.8, 1],
+    ['mini-balloon', 487, 193, 15.3], ['sunflower-cart', 400, 306, 17], ['sunflower-pot', 11, 223, 16.2, 1], ['maze-sign', 223, 393, 20.8, 1],
     ['straw-basket', 13, 370, 15.7], ['balloon-fabric', 327, 390, 23], ['maze-sign', 160, 168, 14.7, 1], ['straw-basket', 482, 245, 13],
-    ['seed-sacks', 188, 349, 19.6], ['mini-balloon', 55, 144, 14], ['balloon-fabric', 75, 249, 18.7, 1], ['sunflower-pot', 71, 362, 20, 1],
-    ['seed-sacks', 35, 333, 19.2, 1], ['sunflower-pot', 421, 347, 19.6, 1], ['balloon-fabric', 396, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
+    ['seed-sacks', 188, 349, 19.6], ['mini-balloon', 55, 144, 14], ['wind-sock', 75, 249, 26, 1], ['sunflower-pot', 71, 362, 20, 1],
+    ['sandbag-pile', 35, 333, 13, 1], ['bee-box', 421, 347, 19, 1], ['balloon-fabric', 396, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
     ['sunseed-sack', 143, 292, 15], ['straw-hat-tree', 222, 288, 21.9, 1], ['field-sign', 13, 140, 13.9, 1], ['field-hay', 133, 391, 17.3],
-    ['field-sprinkler', 331, 338, 10.7, 1], ['fruit-hamper', 398, 392, 16.2], ['balloon-tether', 109, 136, 18.4], ['sunseed-sack', 284, 369, 16.8],
+    ['field-sprinkler', 331, 338, 10.7, 1], ['fruit-hamper', 398, 392, 16.2], ['balloon-tether', 109, 136, 18.4], ['rope-spool', 284, 369, 14],
     ['straw-hat-tree', 59, 217, 19.5], ['field-sprinkler', 133, 225, 9], ['field-sign', 384, 271, 17.5, 1], ['balloon-tether', 13, 262, 23, 1],
-    ['wicker-swing', 527, 319, 20.9], ['field-hay', 88, 163, 12.1, 1], ['fruit-hamper', 83, 134, 10.7], ['sunseed-sack', 34, 141, 11.6, 1],
-    ['wicker-swing', 61, 393, 23.1],
+    ['pinwheel-pot', 527, 319, 20], ['field-hay', 88, 163, 12.1, 1], ['fruit-hamper', 83, 134, 10.7], ['lemonade-crate', 34, 141, 10, 1],
+    ['map-table', 61, 393, 15],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -139,6 +139,8 @@ registerStage({
     propSize: { 'mini-balloon': 16, 'sunflower-pot': 14, 'straw-basket': 12 },
   },
   labels: {
+    'props/sandbag-pile': '모래주머니 더미', 'props/sunflower-cart': '해바라기 꽃 수레', 'props/wind-sock': '바람 자루 기둥', 'props/map-table': '지도 펼친 탁자',
+    'props/bee-box': '벌통', 'props/lemonade-crate': '레모네이드 병 상자', 'props/rope-spool': '밧줄 실패', 'props/pinwheel-pot': '바람개비 화분',
     'animals/balloon-badger': '열기구 단장 오소리', 'animals/rope-squirrel': '밧줄 다람쥐', 'animals/fabric-buried-duck': '풍선 천 오리',
     'animals/farmer-mole': '밭 주인 두더지', 'animals/sunflower-hamster': '해바라기인 척 햄스터', 'animals/height-bear': '키 재는 아기 곰',
     'animals/basket-duck': '바구니 담당 오리', 'animals/telescope-fox-cub': '망원경 아기 여우', 'animals/hat-drop-rabbit': '모자 잡는 토끼',
@@ -189,6 +191,14 @@ registerStage({
     'hat-drop-rabbit': '모자야, 돌아와! 땅에서 누가 받아 주면 내려가서 꼭 고맙다고 할게요.',
   },
   propLines: {
+    'sandbag-pile': '모래주머니 하나가 베개처럼 쑥 꺼졌어요. 열기구를 기다리다 누가 잠들었나 봐요.',
+    'sunflower-cart': '해바라기 하나만 뒤를 돌아봐요. 해가 어느 쪽인지 깜빡했대요.',
+    'wind-sock': '바람 자루가 해바라기 줄무늬예요. 바람이 불면 해바라기가 하늘로 헤엄쳐요.',
+    'map-table': '지도가 날아가지 않게 도토리로 눌러 놨어요. 그런데 가야 할 길이 도토리 밑이에요.',
+    'bee-box': '벌통 지붕에 해바라기 씨 굴뚝이 있어요. 꿀 냄새가 고소하게 나요.',
+    'lemonade-crate': '빨대 하나만 꼬불꼬불해요. 그 병이 제일 먼저 팔린대요.',
+    'rope-spool': '열기구 밧줄 끝을 리본으로 묶어 놨어요. 풀 때마다 조금 아까워요.',
+    'pinwheel-pot': '바람개비 날개가 해바라기 잎이에요. 바람이 불면 꽃이 빙글빙글 돌아요.',
     'balloon-fabric': '펼친 풍선 천 한가운데가 볼록. 가끔 볼록이 꽥 하고 움직여요.',
     'seed-sacks': '해바라기 씨 자루예요. 한 자루에 구멍이 나서 씨가 졸졸. 따라가 보면 햄스터가 있대요.',
     'maze-sign': '이정표 화살표가 양쪽을 동시에 가리켜요. 어느 쪽으로 가도 해바라기라 틀린 말은 아니에요.',

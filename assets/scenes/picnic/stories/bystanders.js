@@ -259,3 +259,21 @@ addLocalScenes(picnicStoryZones, picnicBystanderLines, picnicNeighborLabels, {
     ["animals/fruit-paper", 511, 226, 24.7, "배 포장 종이 여우", "배 포장 종이로 제 꼬리 끝을 감쌌어요. 오늘의 선물은 저예요."]
   ]
 });
+
+/* R56 피크닉 소품(2026-12-03): 이름과 눌렀을 때의 한마디. 자리는 zones.js 의 scenery 에 있다 */
+Object.assign(picnicNeighborLabels, {
+  'props/stone-birdbath': '돌 새 물그릇', 'props/herb-crate': '허브 화분 상자', 'props/cushion-basket': '방석 바구니', 'props/milk-churn': '우유 통',
+  'props/apple-crate-seat': '사과 상자 의자', 'props/lantern-stake': '정원 등불 말뚝', 'props/garden-tools': '정원 도구 꽂이',
+  'props/orchard-barrow': '사과 실은 외바퀴 수레', 'props/bird-feeder': '새 모이대',
+});
+Object.assign(picnicPropLines, {
+  'stone-birdbath': '새들 물그릇에 사과 하나가 먼저 들어가 목욕 중이에요. 새들은 줄 서서 기다려요.',
+  'herb-crate': '허브 중에 하나만 머리를 질끈 묶었어요. 오늘 제일 바쁜 허브인가 봐요.',
+  'cushion-basket': '방석 하나가 혀처럼 축 늘어졌어요. 바구니도 낮잠이 오나 봐요.',
+  'milk-churn': '뚜껑 위에 우유 거품이 콧수염처럼 붙었어요. 우유 통도 한 모금 했나 봐요.',
+  'apple-crate-seat': '방석 대신 큰 잎을 깔았어요. 앉으면 사각사각 소리가 나요.',
+  'lantern-stake': '등불 안에서 무당벌레가 집을 지켜요. 불을 켜면 집주인이 제일 먼저 반짝여요.',
+  'garden-tools': '갈퀴가 리본을 빗질하는 중이에요. 정원 일보다 머리 손질이 먼저래요.',
+  'orchard-barrow': '사과 하나가 바퀴 앞을 막고 버텨요. 수레에서 내리기 싫은가 봐요.',
+  'bird-feeder': '모이 대신 작은 쿠키가 놓였어요. 참새들 사이에 소문이 쫙 났대요.',
+});
