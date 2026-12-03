@@ -272,6 +272,12 @@ function sceneArtOwner(id, art) {
   if (stagePacks[id]) return stagePacks[id].sharedArt.get(art) || id;
   return id;
 }
+// 같은 경로로 교체한 소품은 이전 그림을 캐시한 브라우저에서도 새 원화를 읽는다.
+const updatedPropVersions = {
+  'picnic/props/teacup-planter': '?v=r59',
+  'pumpkin-night/props/potion-shelf': '?v=r59',
+  'snow-lodge-spa/props/bath-pail-stack': '?v=r59',
+};
 function sceneArtUrl(id, art) {
   const owner = sceneArtOwner(id, art);
   if ((id === 'greenhouse' && art.startsWith('touch/umbrella-')) ||
@@ -279,7 +285,7 @@ function sceneArtUrl(id, art) {
     return 'assets/scenes/' + owner + '/' + art + '.png?v=r54';
   }
   const version = owner === 'picnic' && art.startsWith('ui/tray/') ? '?v=picnic2' : sceneImageVersions[owner] || '';
-  return 'assets/scenes/' + owner + '/' + art + '.png' + version;
+  return 'assets/scenes/' + owner + '/' + art + '.png' + (updatedPropVersions[owner + '/' + art] || version);
 }
 /* 여러 스테이지가 같이 쓰는 원화(피크닉 구경꾼, 숨는 손님)는 주소마다 한 번만 내려받는다. */
 const pictureCache = new Map();

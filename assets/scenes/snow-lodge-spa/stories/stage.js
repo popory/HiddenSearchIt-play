@@ -28,7 +28,7 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. R57 겨울 구경꾼으로 일부를 바꿨고, 남은 피크닉 구경꾼도 겨울 그림이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['rocking-chair', 552, 253, 18.9], ['bath-pail-stack', 369, 286, 15], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
+    ['rocking-chair', 552, 253, 18.9], ['bath-pail-stack', 393, 250, 15], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
     ['firewood-pile', 445, 364, 20, 1], ['bamboo-screen', 362, 140, 15, 1], ['kettle-brazier', 314, 285, 17, 1], ['firewood-pile', 218, 309, 18.5, 1],
     ['orange-basket', 494, 340, 15.1, 1], ['cocoa-pot', 396, 307, 12.3], ['snowy-pine-pot', 418, 376, 19, 1], ['slipper-rack', 120, 328, 17],
     ['lodge-lantern', 451, 249, 15, 1], ['towel-hamper', 300, 369, 15.7, 1], ['knitting-hamper', 288, 82, 9.6], ['snowy-logs', 366, 350, 14.2, 1],

@@ -34,7 +34,7 @@ registerStage({
     ['cobweb-chair', 314, 146, 16], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candle-crate', 126, 392, 16, 1],
     ['costume-rack', 483, 330, 23.3, 1], ['lantern-fence', 398, 337, 15, 1], ['hay-ghost', 518, 365, 16], ['treat-hamper', 199, 189, 11.8],
     ['mask-chest', 196, 292, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
-    ['potion-shelf', 135, 355, 19, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
+    ['potion-shelf', 122, 360, 19, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
     ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 153, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 444, 296, 15.1],
     ['broom-stand', 433, 146, 12.5, 1], ['lantern-pole', 467, 78, 17.6], ['sweet-jar-stack', 270, 187, 15.2, 1], ['sweet-jar-stack', 379, 300, 18.3, 1],
     ['mask-chest', 437, 200, 12.9, 1],

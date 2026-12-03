@@ -12,7 +12,7 @@ const lighthouseStoryZones = [
       { art: 'animals/shell-collector', x: 59, y: 278, size: 29 },
       { art: 'animals/bucket-crab-rabbit', x: 126, y: 314, size: 30 },
       { art: 'animals/sail-boat-hedgehog', x: 181, y: 277, size: 35 },
-      { art: 'animals/sandcastle-puppy', x: 200, y: 323, size: 30 },
+      { art: 'animals/sandcastle-puppy', x: 264, y: 316, size: 30 },
       { art: 'props/fish-crate', x: 174, y: 329, size: 16 },
       { art: 'props/driftwood-bench', x: 223, y: 306, size: 16 },
       { art: 'props/rope-coil', x: 100, y: 319, size: 13 },
