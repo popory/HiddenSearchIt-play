@@ -567,6 +567,7 @@
       for (let dy = -8; dy <= 8; dy += 4) for (let dx = -10; dx <= 10; dx += 5) {
         const x = (px + dx) * sc.W / 600, y = (py + dy) * unit;
         const spot = { x, y, bx0: x - w / 2, bx1: x + w / 2, by0: y - height, by1: y };
+        if ((spot.bx0 < 0 || spot.bx1 > sc.W) && (dx || dy)) continue; // 흔든 자리가 화면 밖이면 건너뛴다
         let overlap = .03 * (dx * dx + dy * dy);
         for (const e of occupied) {
           const area = Math.max(0, Math.min(spot.bx1, e.bx1) - Math.max(spot.bx0, e.bx0)) *

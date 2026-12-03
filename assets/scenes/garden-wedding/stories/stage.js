@@ -22,15 +22,16 @@ registerStage({
     ['crate-pusher', 95, 297], ['bow-robin', 65, 312], ['apple-dance', 410, 327], ['sideways-book', 420, 342], ['pear-wobble', 575, 175],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
     ['petal-basket', 132, 314, 14.5, 1], ['veil-stand', 315, 148, 15.7], ['guest-chair', 21, 119, 13.3], ['wedding-cake', 222, 390, 20.7],
-    ['gift-table', 588, 155, 15.9, 1], ['tea-set', 15, 232, 11.8, 1, 'picnic'], ['flower-arch', 410, 155, 27], ['gift-strawberry-cake', 354, 391, 16.2, 1, 'picnic'],
-    ['flower-buckets', 473, 298, 18.2, 1, 'flower-market'], ['ribbon-basket', 249, 337, 13.9, 1, 'flower-market'], ['flower-basket', 222, 148, 11.7, 1, 'picnic'], ['tea-tray-tower', 545, 211, 15.8, 1, 'picnic'],
-    ['petal-basket', 109, 126, 10.5], ['tea-set', 497, 140, 10, 0, 'picnic'], ['ribbon-basket', 71, 273, 12.7, 0, 'flower-market'], ['flower-buckets', 60, 195, 15.4, 1, 'flower-market'],
-    ['flower-arch', 95, 168, 27.7], ['gift-strawberry-cake', 365, 179, 11.6, 0, 'picnic'], ['tea-tray-tower', 404, 343, 19.5, 0, 'picnic'], ['flower-basket', 378, 299, 15.2, 0, 'picnic'],
+    ['gift-table', 588, 155, 15.9, 1], ['flower-arch', 410, 155, 27], ['petal-basket', 109, 126, 10.5], ['flower-arch', 95, 168, 27.7],
     ['gift-table', 190, 328, 21.2, 1], ['wedding-cake', 470, 176, 14.9], ['guest-chair', 250, 390, 20.7], ['veil-stand', 540, 144, 15.6],
-    ['tea-set', 357, 358, 14.3, 1, 'picnic'], ['flower-buckets', 582, 189, 15.2, 1, 'flower-market'], ['guest-chair', 518, 180, 15, 1],
+    ['guest-chair', 518, 180, 15, 1], ['confetti-hamper', 29, 252, 12.2, 1], ['miniature-cake-plinth', 354, 394, 13.9], ['guest-chair-pair', 458, 301, 18.3],
+    ['wishes-box', 234, 172, 10.7], ['streamer-post', 248, 342, 25.9], ['lemonade-service', 583, 205, 8.7], ['present-tower', 14, 201, 13.8],
+    ['rose-parasol', 354, 300, 20.3, 1], ['streamer-post', 349, 182, 20], ['guest-chair-pair', 66, 120, 13.3], ['lemonade-service', 401, 342, 10.8, 1],
+    ['rose-parasol', 72, 274, 19.5], ['miniature-cake-plinth', 264, 138, 9.2], ['wishes-box', 355, 363, 14.4, 1], ['confetti-hamper', 184, 150, 10.2],
+    ['present-tower', 240, 314, 16.6], ['wishes-box', 60, 192, 11.1], ['miniature-cake-plinth', 70, 235, 11, 1],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */

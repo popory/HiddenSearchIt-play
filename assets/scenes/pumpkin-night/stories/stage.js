@@ -27,15 +27,17 @@ registerStage({
     ['tart-mouse', 325, 273], ['strap-knot', 290, 355], ['encore-bouquet', 410, 200], ['mushroom-reader', 420, 215],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['pumpkin-lantern', 235, 393, 16.2, 0, 'harvest-fair'], ['chestnut-basket', 229, 251, 13.2, 0, 'harvest-fair'], ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1],
-    ['mask-stand', 364, 369, 22.4, 1], ['leaf-pile', 237, 152, 12.6, 1, 'harvest-fair'], ['picnic-lantern', 516, 302, 16.3, 1, 'lighthouse'], ['tea-tin-stack', 407, 294, 13.1, 0, 'picnic'],
-    ['pie-box', 187, 323, 15.7, 1, 'picnic'], ['costume-rack', 291, 315, 22.8], ['pumpkin-string', 313, 211, 15.8], ['costume-rack', 495, 154, 17.4, 1],
-    ['pumpkin-pile', 421, 370, 19.1, 1], ['pumpkin-string', 162, 390, 20.7, 1], ['pumpkin-lantern', 522, 343, 15.1, 1, 'harvest-fair'], ['chestnut-basket', 113, 341, 15.1, 1, 'harvest-fair'],
-    ['mask-stand', 314, 146, 15.6], ['leaf-pile', 242, 340, 17.2, 0, 'harvest-fair'], ['tea-tin-stack', 91, 363, 14.4, 1, 'picnic'], ['pie-box', 582, 81, 10.2, 1, 'picnic'],
-    ['candy-jar', 298, 265, 12.5], ['picnic-lantern', 203, 190, 13.6, 0, 'lighthouse'], ['pumpkin-pile', 371, 141, 13.1, 1], ['candy-jar', 126, 392, 15, 1],
-    ['costume-rack', 483, 330, 23.3, 1], ['picnic-lantern', 350, 244, 14.9, 0, 'lighthouse'], ['pumpkin-string', 398, 337, 19.3, 1], ['mask-stand', 518, 365, 22.3],
+    ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1], ['mask-stand', 364, 369, 22.4, 1], ['costume-rack', 291, 315, 22.8],
+    ['pumpkin-string', 313, 211, 15.8], ['costume-rack', 495, 154, 17.4, 1], ['pumpkin-pile', 421, 370, 19.1, 1], ['pumpkin-string', 162, 390, 20.7, 1],
+    ['mask-stand', 314, 146, 15.6], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candy-jar', 126, 392, 15, 1],
+    ['costume-rack', 483, 330, 23.3, 1], ['pumpkin-string', 398, 337, 19.3, 1], ['mask-stand', 518, 365, 22.3], ['treat-hamper', 199, 189, 11.8],
+    ['mask-chest', 196, 292, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
+    ['sweet-jar-stack', 113, 337, 19.3, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
+    ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 153, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 444, 296, 15.1],
+    ['broom-stand', 433, 146, 12.5, 1], ['lantern-pole', 467, 78, 17.6], ['sweet-jar-stack', 270, 187, 15.2, 1], ['sweet-jar-stack', 379, 300, 18.3, 1],
+    ['mask-chest', 437, 200, 12.9, 1],
   ],
   crowd: [
     ['scarf-dream', 219, 230], ['ribbon-tug', 193, 385], ['tablecloth-ghost', 195, 166], ['lemon-squeeze', 276, 225], ['tea-fan', 368, 339], ['rose-postmouse', 442, 295],

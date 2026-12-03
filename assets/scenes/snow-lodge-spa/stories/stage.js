@@ -26,15 +26,16 @@ registerStage({
     ['cherry-earrings', 390, 155],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['snowman', 273, 330, 23.3, 1, 'first-snow-bakery'], ['reading-cushions', 285, 83, 9.6, 0, 'picnic'], ['mini-sled', 386, 383, 16, 1, 'first-snow-bakery'], ['rocking-chair', 552, 253, 18.9],
-    ['orange-basket', 369, 286, 13.9], ['yarn-basket', 452, 245, 13, 1, 'picnic'], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
-    ['boot-row', 377, 334, 14.9, 0, 'greenhouse'], ['tea-set', 174, 344, 14.1, 1, 'picnic'], ['lamp-post-snow', 263, 264, 26.9, 0, 'first-snow-bakery'], ['firewood-pile', 445, 364, 20, 1],
-    ['snowman', 428, 286, 21.8, 1, 'first-snow-bakery'], ['reading-cushions', 503, 274, 13.7, 1, 'picnic'], ['boot-row', 509, 187, 11.8, 1, 'greenhouse'], ['towel-rack', 362, 140, 13.9, 1],
-    ['rocking-chair', 314, 285, 19.8, 1], ['mini-sled', 97, 284, 13.9, 1, 'first-snow-bakery'], ['firewood-pile', 218, 309, 18.5, 1], ['lamp-post-snow', 463, 272, 27.2, 0, 'first-snow-bakery'],
-    ['orange-basket', 494, 340, 15.1, 1], ['yarn-basket', 314, 375, 15.8, 0, 'picnic'], ['tea-set', 397, 357, 14.3, 0, 'picnic'], ['cocoa-pot', 396, 307, 12.3],
-    ['towel-rack', 418, 376, 20.4, 1], ['rocking-chair', 120, 328, 21.1], ['boot-row', 217, 266, 13.5, 1, 'greenhouse'], ['tea-set', 518, 257, 12.3, 1, 'picnic'],
+    ['rocking-chair', 552, 253, 18.9], ['orange-basket', 369, 286, 13.9], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
+    ['firewood-pile', 445, 364, 20, 1], ['towel-rack', 362, 140, 13.9, 1], ['rocking-chair', 314, 285, 19.8, 1], ['firewood-pile', 218, 309, 18.5, 1],
+    ['orange-basket', 494, 340, 15.1, 1], ['cocoa-pot', 396, 307, 12.3], ['towel-rack', 418, 376, 20.4, 1], ['rocking-chair', 120, 328, 21.1],
+    ['lodge-lantern', 451, 249, 15, 1], ['towel-hamper', 300, 369, 15.7, 1], ['knitting-hamper', 288, 82, 9.6], ['snowy-logs', 366, 350, 14.2, 1],
+    ['timber-sled', 505, 277, 11.8, 1], ['tub-stool', 437, 285, 13.9, 1], ['boot-tree', 511, 187, 15.2, 1], ['orange-crate', 371, 385, 14.9],
+    ['snowy-logs', 247, 259, 12.4, 1], ['orange-crate', 469, 273, 12.7, 1], ['lodge-lantern', 94, 283, 15.8, 1], ['tub-stool', 252, 344, 15.2],
+    ['boot-tree', 360, 322, 18.9, 1], ['timber-sled', 385, 366, 13.4, 1], ['knitting-hamper', 402, 283, 13.8, 1], ['towel-hamper', 492, 249, 13.1],
+    ['tub-stool', 401, 120, 10.4], ['boot-tree', 182, 344, 19.5, 1],
   ],
   crowd: [
     ['needle-thread', 483, 215], ['balloon-hedgehog', 308, 341], ['cupcake-mole', 359, 246], ['flag-wave', 228, 238], ['leaf-lens', 469, 191], ['apple-bonk', 351, 130],

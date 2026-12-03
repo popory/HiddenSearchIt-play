@@ -19,15 +19,16 @@ registerStage({
     ['ribbon-tug', 565, 198], ['apple-bonk', 540, 265], ['fruit-tally', 50, 240], ['hammock-nap', 55, 215],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['straw-basket', 316, 71, 9.3, 0, 'sunflower-balloons'], ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['plum-barrow', 333, 294, 22.1, 0, 'picnic'],
-    ['big-scale', 294, 162, 17.7, 1], ['pumpkin-lantern', 60, 225, 12.6, 1], ['fruit-crates', 589, 344, 17.3, 1, 'picnic'], ['leaf-pile', 391, 392, 18.5, 1],
-    ['honey-jars', 144, 313, 14.5, 0, 'picnic'], ['jam-hamper', 46, 132, 11.4, 1, 'picnic'], ['maple-wreath', 412, 133, 12.2, 1], ['apple-pear-basket', 140, 231, 13.7, 0, 'picnic'],
-    ['seed-sacks', 547, 392, 19.6, 0, 'sunflower-balloons'], ['chestnut-basket', 587, 123, 10.4], ['fruit-crates', 414, 315, 16.6, 1, 'picnic'], ['apple-pear-basket', 263, 341, 16.2, 0, 'picnic'],
-    ['leaf-pile', 298, 222, 14.3], ['pumpkin-lantern', 340, 355, 15.4], ['honey-jars', 284, 102, 10, 0, 'picnic'], ['seed-sacks', 396, 78, 11.5, 0, 'sunflower-balloons'],
-    ['cider-barrel', 449, 391, 20.8, 1], ['maple-wreath', 96, 183, 13.4], ['plum-barrow', 229, 183, 18.4, 1, 'picnic'], ['straw-basket', 393, 263, 13.4, 1, 'sunflower-balloons'],
-    ['big-scale', 503, 389, 25.3], ['jam-hamper', 343, 390, 17.3, 0, 'picnic'], ['fruit-crates', 160, 104, 11.5, 1, 'picnic'], ['straw-basket', 526, 341, 15.1, 1, 'sunflower-balloons'],
+    ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['big-scale', 294, 162, 17.7, 1], ['pumpkin-lantern', 60, 225, 12.6, 1],
+    ['leaf-pile', 391, 392, 18.5, 1], ['maple-wreath', 412, 133, 12.2, 1], ['chestnut-basket', 587, 123, 10.4], ['leaf-pile', 298, 222, 14.3],
+    ['pumpkin-lantern', 340, 355, 15.4], ['cider-barrel', 449, 391, 20.8, 1], ['maple-wreath', 96, 183, 13.4], ['big-scale', 503, 389, 25.3],
+    ['scale-chest', 308, 70, 10.6, 1], ['squash-wagon', 193, 342, 17.3], ['apple-crate-stack', 588, 343, 21.6], ['maple-hamper', 114, 288, 14, 1],
+    ['small-scarecrow', 331, 288, 19.9, 1], ['corn-sheaf', 138, 230, 16.4, 1], ['cider-service', 415, 308, 9.2], ['chestnut-brazier', 379, 82, 9.5, 1],
+    ['chestnut-brazier', 61, 129, 10.6], ['apple-crate-stack', 271, 343, 21.6, 1], ['squash-wagon', 227, 181, 13.3], ['scale-chest', 162, 102, 11.4],
+    ['maple-hamper', 282, 108, 10.1], ['small-scarecrow', 265, 74, 13.4], ['cider-service', 577, 393, 10.4, 1], ['corn-sheaf', 388, 261, 17.2, 1],
+    ['apple-crate-stack', 342, 82, 13.6], ['small-scarecrow', 163, 266, 19.3, 1],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */

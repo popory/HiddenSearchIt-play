@@ -25,15 +25,16 @@ registerStage({
     ['jam-salute', 95, 208], ['florist-otter', 150, 338], ['melon-measure', 545, 273], ['napkin-rabbit', 88, 230], ['milk-pour', 75, 190], ['tea-sniffer', 333, 108],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['honey-jars', 553, 18, 8.2, 1, 'picnic'], ['lantern-string', 99, 137, 15.3, 1], ['melon-lantern', 585, 258, 13.3], ['reading-cushions', 329, 98, 9.9, 1, 'picnic'],
-    ['tea-set', 288, 392, 15, 0, 'picnic'], ['picnic-lantern', 103, 242, 14.8, 1, 'lighthouse'], ['stargaze-mat', 580, 334, 14.9], ['lily-cushion', 467, 277, 11.8],
-    ['melon-stall', 440, 41, 13.6], ['firefly-jar', 593, 105, 8.6, 1], ['picture-books', 208, 260, 12.4, 0, 'picnic'], ['stump-seats', 105, 315, 15.6, 1, 'picnic'],
-    ['firefly-jar', 155, 203, 10.4], ['lily-cushion', 281, 344, 13], ['tea-set', 103, 365, 14.5, 0, 'picnic'], ['lantern-string', 413, 105, 14.4, 1],
-    ['melon-stall', 585, 54, 14.1, 1], ['picnic-lantern', 497, 22, 9.4, 1, 'lighthouse'], ['honey-jars', 515, 314, 14.5, 0, 'picnic'], ['reading-cushions', 434, 320, 14.6, 0, 'picnic'],
-    ['stargaze-mat', 508, 85, 9.6, 1], ['melon-lantern', 230, 376, 15.8, 1], ['picture-books', 538, 357, 14.3, 0, 'picnic'], ['stump-seats', 383, 69, 9.9, 0, 'picnic'],
-    ['tea-set', 592, 28, 7.8, 0, 'picnic'], ['firefly-jar', 587, 300, 12.2, 1], ['stargaze-mat', 239, 299, 14.2, 1], ['stump-seats', 539, 130, 11.3, 1, 'picnic'],
+    ['lantern-string', 99, 137, 15.3, 1], ['melon-lantern', 585, 258, 13.3], ['stargaze-mat', 580, 334, 14.9], ['lily-cushion', 467, 277, 11.8],
+    ['melon-stall', 440, 41, 13.6], ['firefly-jar', 593, 105, 8.6, 1], ['firefly-jar', 155, 203, 10.4], ['lily-cushion', 281, 344, 13],
+    ['lantern-string', 413, 105, 14.4, 1], ['melon-stall', 585, 54, 14.1, 1], ['stargaze-mat', 508, 85, 9.6, 1], ['melon-lantern', 230, 376, 15.8, 1],
+    ['firefly-jar', 587, 300, 12.2, 1], ['stargaze-mat', 239, 299, 14.2, 1], ['melon-platter', 517, 19, 5.9, 1], ['lily-cushions', 113, 291, 11],
+    ['constellation-stand', 287, 393, 20.8], ['pond-lamp', 197, 252, 15.1], ['glow-jar-duo', 101, 369, 12.3, 1], ['frog-seat', 575, 19, 10],
+    ['rod-creel', 431, 319, 13.6, 1], ['pond-quilt', 330, 97, 6.4, 1], ['melon-platter', 541, 356, 11, 1], ['frog-seat', 385, 67, 11.2],
+    ['lily-cushions', 527, 303, 11.2, 1], ['pond-quilt', 109, 241, 8.3], ['rod-creel', 86, 186, 10.9, 1], ['glow-jar-duo', 548, 30, 6.6],
+    ['pond-lamp', 539, 139, 12.3], ['constellation-stand', 172, 295, 18.1], ['pond-quilt', 284, 367, 10.1, 1], ['pond-lamp', 254, 390, 18.4, 1],
   ],
   crowd: [
     /* 바닥 위치 점검(2026-12-03)으로 벽에서 내려온 친구 자리를 채운다 */

@@ -21,15 +21,17 @@ registerStage({
     ['clap-squirrels', 550, 86], ['carrot-magician', 355, 376], ['balloon-hedgehog', 305, 373],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['petal-basket', 222, 391, 16.2, 1, 'garden-wedding'], ['umbrella-stand', 225, 265, 17.3, 0, 'greenhouse'], ['gift-mini-pots', 585, 335, 15, 1, 'picnic'], ['wildflower-pot', 335, 327, 15.8, 0, 'picnic'],
-    ['flower-buckets', 461, 151, 15.7], ['flower-basket', 92, 358, 16.5, 1, 'picnic'], ['ribbon-basket', 488, 295, 14.1, 1], ['gift-teapot-vase', 545, 391, 16.2, 1, 'picnic'],
-    ['wrap-table', 132, 295, 22.2, 1], ['delivery-bike', 315, 242, 20.4, 1], ['pot-cart', 575, 42, 13.7], ['ribbon-rack', 522, 340, 23.7, 1],
-    ['wrap-table', 284, 295, 22.2, 1], ['ribbon-basket', 312, 393, 16.2, 1], ['delivery-bike', 496, 392, 25.4], ['gift-mini-pots', 400, 349, 15.2, 0, 'picnic'],
-    ['umbrella-stand', 480, 208, 15.8, 0, 'greenhouse'], ['flower-buckets', 475, 326, 21.1, 1], ['petal-basket', 587, 369, 15.7, 0, 'garden-wedding'], ['wildflower-pot', 498, 104, 10.7, 0, 'picnic'],
-    ['flower-basket', 406, 291, 15, 0, 'picnic'], ['pot-cart', 454, 392, 25.4, 1], ['ribbon-rack', 207, 322, 23.1, 1], ['gift-teapot-vase', 160, 361, 15.5, 0, 'picnic'],
-    ['pot-cart', 341, 279, 21.6], ['wrap-table', 544, 364, 24.5, 1], ['delivery-bike', 36, 328, 23.3], ['flower-basket', 267, 351, 16.4, 1, 'picnic'],
+    ['flower-buckets', 461, 151, 15.7], ['ribbon-basket', 488, 295, 14.1, 1], ['wrap-table', 132, 295, 22.2, 1], ['delivery-bike', 315, 242, 20.4, 1],
+    ['pot-cart', 575, 42, 13.7], ['ribbon-rack', 522, 340, 23.7, 1], ['wrap-table', 284, 295, 22.2, 1], ['ribbon-basket', 312, 393, 16.2, 1],
+    ['delivery-bike', 496, 392, 25.4], ['flower-buckets', 475, 326, 21.1, 1], ['pot-cart', 454, 392, 25.4, 1], ['ribbon-rack', 207, 322, 23.1, 1],
+    ['pot-cart', 341, 279, 21.6], ['wrap-table', 544, 364, 24.5, 1], ['delivery-bike', 36, 328, 23.3], ['posy-trolley', 120, 373, 16.9, 1],
+    ['paired-pails', 588, 301, 14.2, 1], ['wrapping-hamper', 385, 346, 15.2, 1], ['ribbon-timber', 216, 393, 15], ['petal-chalkboard', 586, 339, 19.3],
+    ['watering-parade', 204, 264, 10.6, 1], ['plant-ladder', 498, 110, 17.4], ['seed-gallery', 329, 325, 18.9], ['plant-ladder', 433, 345, 26],
+    ['wrapping-hamper', 486, 207, 12.2], ['petal-chalkboard', 403, 292, 18, 1], ['paired-pails', 269, 349, 15.3], ['watering-parade', 385, 394, 12.7, 1],
+    ['seed-gallery', 586, 391, 20.8], ['posy-trolley', 438, 234, 13.7, 1], ['ribbon-timber', 85, 319, 13.6], ['plant-ladder', 180, 294, 24.2],
+    ['seed-gallery', 533, 68, 11.9, 1],
   ],
   crowd: [
     /* 바닥 위치 점검(2026-12-03)으로 벽에서 내려온 친구 자리를 채운다 */

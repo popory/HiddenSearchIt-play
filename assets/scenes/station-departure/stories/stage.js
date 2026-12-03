@@ -21,15 +21,16 @@ registerStage({
     ['leaf-lens', 285, 208], ['tart-pride', 45, 155], ['tray-balance', 460, 226], ['map-reader', 510, 210], ['juice-giggle', 280, 234],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['pie-box', 560, 218, 13.3, 0, 'picnic'], ['ticket-booth', 454, 329, 25.4, 1], ['tea-chest', 207, 238, 12, 1, 'picnic'], ['station-bench', 466, 167, 16.2, 1],
-    ['bento-cart', 40, 347, 21.7], ['picture-books', 253, 167, 10.6, 0, 'picnic'], ['luggage-cart', 347, 291, 20], ['trail-sign', 383, 363, 24.4, 0, 'picnic'],
-    ['suitcase-stack', 447, 252, 16.9, 1], ['bread-basket', 117, 336, 13.9, 0, 'lighthouse'], ['toy-train', 263, 279, 11.8, 1], ['delivery-bike', 347, 391, 23.1, 0, 'flower-market'],
-    ['letter-rack', 196, 333, 19.2, 1, 'lighthouse'], ['trail-sign', 287, 222, 19.7, 0, 'picnic'], ['letter-rack', 539, 165, 14.6, 0, 'lighthouse'], ['station-bench', 389, 320, 20.9],
-    ['toy-train', 18, 391, 13.9], ['luggage-cart', 215, 390, 23, 1], ['bento-cart', 370, 250, 18.8, 1], ['suitcase-stack', 327, 334, 19.2],
-    ['ticket-booth', 330, 169, 19.6], ['pie-box', 336, 369, 16.8, 0, 'picnic'], ['delivery-bike', 497, 223, 17.9, 0, 'flower-market'], ['picture-books', 461, 286, 12.9, 0, 'picnic'],
-    ['tea-chest', 313, 393, 15, 0, 'picnic'], ['bread-basket', 431, 364, 14.5, 1, 'lighthouse'], ['bento-cart', 214, 273, 19.5, 1], ['suitcase-stack', 78, 383, 20.6, 1],
+    ['ticket-booth', 454, 329, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 40, 347, 21.7], ['luggage-cart', 347, 291, 20],
+    ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 279, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 18, 391, 13.9],
+    ['luggage-cart', 215, 390, 23, 1], ['bento-cart', 370, 250, 18.8, 1], ['suitcase-stack', 327, 334, 19.2], ['ticket-booth', 330, 169, 19.6],
+    ['bento-cart', 214, 273, 19.5, 1], ['suitcase-stack', 78, 383, 20.6, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
+    ['porter-trolley', 209, 198, 12, 1], ['planter-seat', 588, 164, 13.7], ['platform-clock', 349, 375, 33.9, 1], ['letter-sack', 408, 356, 16.5],
+    ['paper-rack', 511, 220, 13.4], ['ticket-bin', 277, 222, 11.7, 1], ['bento-pile', 198, 340, 16.1, 1], ['paper-rack', 113, 340, 16.1],
+    ['valise-pile', 270, 168, 13], ['letter-sack', 527, 172, 12.3, 1], ['platform-clock', 458, 291, 30, 1], ['planter-seat', 326, 392, 19.6],
+    ['ticket-bin', 355, 394, 15, 1], ['porter-trolley', 325, 361, 15.5], ['valise-pile', 416, 188, 13.5], ['ticket-bin', 460, 214, 11.5],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */

@@ -23,14 +23,15 @@ registerStage({
     ['race-fawn', 320, 322], ['sugar-swim', 149, 342], ['clap-squirrels', 295, 91], ['bow-robin', 371, 379],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['gift-pinwheel', 181, 32, 10.9, 0, 'picnic'], ['fare-box', 383, 28, 8.4], ['pie-box', 586, 26, 8.9, 1, 'picnic'], ['blossom-umbrella', 264, 392, 25.4, 1],
-    ['flower-basket', 519, 271, 14.6, 1, 'picnic'], ['petal-lunchbox', 288, 123, 8.9, 1], ['oar-rack', 160, 328, 23.3, 1], ['picture-books', 378, 286, 12.9, 0, 'picnic'],
-    ['tea-set', 473, 81, 8.9, 1, 'picnic'], ['wildflower-pot', 207, 92, 10.5, 1, 'picnic'], ['lemonade', 258, 323, 15.7, 1, 'picnic'], ['tea-set', 511, 393, 15, 1, 'picnic'],
-    ['pie-box', 11, 203, 13, 0, 'picnic'], ['blossom-umbrella', 491, 25, 13.1, 1], ['wildflower-pot', 357, 393, 17.4, 1, 'picnic'], ['picture-books', 158, 195, 11.1, 1, 'picnic'],
-    ['flower-basket', 375, 104, 10.7, 0, 'picnic'], ['gift-pinwheel', 173, 267, 17.4, 1, 'picnic'], ['petal-lunchbox', 544, 179, 10, 1], ['oar-rack', 497, 132, 16.7],
-    ['fare-box', 495, 319, 14.6, 1], ['lemonade', 434, 393, 17.3, 0, 'picnic'], ['gift-pinwheel', 323, 70, 12, 1, 'picnic'], ['flower-basket', 208, 365, 16.7, 0, 'picnic'],
+    ['fare-box', 383, 28, 8.4], ['blossom-umbrella', 264, 392, 25.4, 1], ['petal-lunchbox', 288, 123, 8.9, 1], ['oar-rack', 160, 328, 23.3, 1],
+    ['blossom-umbrella', 491, 25, 13.1, 1], ['petal-lunchbox', 544, 179, 10, 1], ['oar-rack', 497, 132, 16.7], ['fare-box', 495, 319, 14.6, 1],
+    ['creel-float', 182, 32, 7.3, 1], ['wreath-tree', 367, 295, 18.1, 1], ['petal-bento', 587, 73, 7.4], ['cushion-stack', 203, 93, 9.1],
+    ['petal-timber-box', 395, 111, 9.5], ['river-arrows', 263, 321, 23], ['blossom-sprinkler', 516, 394, 11.6, 1], ['folded-stream-mat', 283, 34, 5.5],
+    ['folded-stream-mat', 11, 201, 7.8], ['petal-bento', 361, 393, 12.7, 1], ['wreath-tree', 155, 195, 15.4, 1], ['creel-float', 421, 321, 12.6],
+    ['petal-timber-box', 173, 268, 12.6, 1], ['blossom-sprinkler', 559, 24, 5.9], ['cushion-stack', 492, 267, 12.5], ['river-arrows', 468, 81, 15],
+    ['creel-float', 337, 74, 8], ['wreath-tree', 211, 361, 19.9, 1], ['petal-bento', 445, 170, 9, 1], ['folded-stream-mat', 419, 394, 10.4],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */

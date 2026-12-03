@@ -20,15 +20,16 @@ registerStage({
     ['mushroom-reader', 560, 317], ['bubble-blower', 370, 277], ['rose-postmouse', 400, 282], ['sugar-swim', 145, 377],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
-  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['mini-sled', 362, 96, 9.9], ['bread-cart', 589, 34, 13.4, 1], ['tart-stand', 512, 162, 13.7, 0, 'picnic'], ['orange-basket', 252, 189, 11.8, 0, 'snow-lodge-spa'],
-    ['pastry-cart', 152, 250, 22.5, 1, 'picnic'], ['lamp-post-snow', 477, 69, 19.9, 1], ['cocoa-pot', 403, 176, 9.9, 1, 'snow-lodge-spa'], ['snow-fort', 295, 279, 17.7],
-    ['snowman', 531, 385, 25.2, 1], ['bread-case', 459, 300, 20.3, 1], ['firewood-pile', 399, 385, 19.5, 1, 'snow-lodge-spa'], ['tea-tray-tower', 375, 321, 18.8, 1, 'picnic'],
-    ['pie-box', 328, 214, 13.3, 1, 'picnic'], ['mini-sled', 588, 102, 10], ['bread-case', 319, 153, 15.8, 1], ['pie-box', 97, 354, 16.5, 1, 'picnic'],
-    ['bread-cart', 466, 221, 19.7, 1], ['snow-fort', 440, 124, 13.4], ['cocoa-pot', 448, 383, 13.7, 0, 'snow-lodge-spa'], ['tea-tray-tower', 103, 305, 18.4, 0, 'picnic'],
-    ['orange-basket', 510, 357, 15.4, 1, 'snow-lodge-spa'], ['snowman', 237, 242, 20.4, 1], ['lamp-post-snow', 480, 323, 31.5, 1], ['firewood-pile', 412, 68, 11.3, 0, 'snow-lodge-spa'],
-    ['pastry-cart', 495, 110, 17.4, 1, 'picnic'], ['tart-stand', 181, 287, 16.9, 0, 'picnic'], ['bread-case', 538, 78, 13.5], ['mini-sled', 489, 375, 15.8],
+    ['mini-sled', 362, 96, 9.9], ['bread-cart', 589, 34, 13.4, 1], ['lamp-post-snow', 477, 69, 19.9, 1], ['snow-fort', 295, 279, 17.7],
+    ['snowman', 531, 385, 25.2, 1], ['bread-case', 459, 300, 20.3, 1], ['mini-sled', 588, 102, 10], ['bread-case', 319, 153, 15.8, 1],
+    ['bread-cart', 466, 221, 19.7, 1], ['snow-fort', 440, 124, 13.4], ['snowman', 237, 242, 20.4, 1], ['lamp-post-snow', 480, 323, 31.5, 1],
+    ['bread-case', 538, 78, 13.5], ['mini-sled', 489, 375, 15.8], ['bread-shelf', 510, 164, 16.1, 1], ['biscuit-box-stack', 323, 218, 15.1, 1],
+    ['runner-sled', 144, 265, 12.5, 1], ['frosted-crate', 378, 343, 15.1], ['loaf-hamper', 396, 175, 11.6, 1], ['snowy-planter', 419, 381, 15.9, 1],
+    ['hearth-logs', 101, 355, 13.2], ['cocoa-trolley', 344, 304, 20.4], ['cocoa-trolley', 522, 356, 22], ['loaf-hamper', 100, 303, 14.3, 1],
+    ['runner-sled', 457, 384, 14.9], ['snowy-planter', 247, 181, 11.7, 1], ['frosted-crate', 216, 297, 14.1], ['bread-shelf', 283, 349, 21.8, 1],
+    ['hearth-logs', 370, 139, 9.2], ['biscuit-box-stack', 500, 111, 12.4, 1], ['hearth-logs', 444, 361, 13.3], ['biscuit-box-stack', 172, 381, 19.4, 1],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
