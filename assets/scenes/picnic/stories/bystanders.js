@@ -233,13 +233,13 @@ const picnicSpots = [
 const picnicNeighborLabels = {};
 addLocalScenes(picnicStoryZones, picnicBystanderLines, picnicNeighborLabels, {
   "grove": [
-    ["animals/acorn-maraca", 20, 357, 29.1, "도토리 마라카스 아기 사슴", "도토리 마라카스를 흔들면서 한쪽 귀로 박자를 세요. 하나, 둘, 쫑긋!"],
-    ["animals/page-weight", 27, 176, 23.0, "큰 책 거북", "책장이 자꾸 넘어가서 턱으로 눌러 뒀어요. 그랬더니 졸음이... 쿨."],
-    ["animals/reed-baton", 22, 255, 25.7, "갈대 지휘봉 오리", "갈대 지휘봉을 휘두를 때마다 솜털이 코를 간질여요. 지휘하다 재채기하겠어요."],
-    ["animals/root-pillow", 21, 320, 27.9, "작은 나무뿌리 베개 들쥐", "뿌리 베개를 돌려 가며 귀가 쏙 들어가는 홈을 찾는 중이에요. 거의 찾았어요."],
-    ["animals/fiddle-cloth", 44, 376, 29.8, "악기 닦는 천 너구리", "악기 닦는 천을 털었는데 제 얼굴에 활 모양 먼지가 그려졌대요."],
+    ["animals/acorn-maraca", 156, 309, 27.4, "도토리 마라카스 아기 사슴", "도토리 마라카스를 흔들면서 한쪽 귀로 박자를 세요. 하나, 둘, 쫑긋!", "animals/acorn-maraca@-130,257"],
+    ["animals/page-weight", 159, 179, 23.1, "큰 책 거북", "책장이 자꾸 넘어가서 턱으로 눌러 뒀어요. 그랬더니 졸음이... 쿨.", "animals/page-weight@-123,76"],
+    ["animals/reed-baton", 148, 227, 24.7, "갈대 지휘봉 오리", "갈대 지휘봉을 휘두를 때마다 솜털이 코를 간질여요. 지휘하다 재채기하겠어요.", "animals/reed-baton@-128,155"],
+    ["animals/root-pillow", 102, 168, 22.4, "작은 나무뿌리 베개 들쥐", "뿌리 베개를 돌려 가며 귀가 쏙 들어가는 홈을 찾는 중이에요. 거의 찾았어요.", "animals/root-pillow@-129,220"],
+    ["animals/fiddle-cloth", 129, 276, 26.2, "악기 닦는 천 너구리", "악기 닦는 천을 털었는데 제 얼굴에 활 모양 먼지가 그려졌대요.", "animals/fiddle-cloth@-106,276"],
     ["animals/cone-earplug", 133, 183, 23.2, "솔방울 귀마개 다람쥐", "솔방울 귀마개를 했더니 음악이 잘 안 들려서 꼬리로 박자를 맞추고 있어요."],
-    ["animals/leaf-program", 47, 143, 21.9, "잎사귀 공연 순서지 아기 곰", "공연 순서지를 부채처럼 폈어요. 다음 순서가 뭔지 눈만 내밀고 보는 중이에요."]
+    ["animals/leaf-program", 142, 145, 22, "잎사귀 공연 순서지 아기 곰", "공연 순서지를 부채처럼 폈어요. 다음 순서가 뭔지 눈만 내밀고 보는 중이에요.", "animals/leaf-program@-103,43"]
   ],
   "tea": [
     ["animals/rose-strainer", 280, 325, 28.1, "장미 찻잎 거름망 홍학", "장미 찻잎 거름망을 볼에 대면 향기가 솔솔 나요. 차는 이따 마실래요."],
@@ -251,11 +251,11 @@ addLocalScenes(picnicStoryZones, picnicBystanderLines, picnicNeighborLabels, {
     ["animals/straw-loop", 232, 148, 22.0, "둥글게 꼬인 레모네이드 빨대 기니피그", "꼬인 빨대에 눈을 대면 레모네이드가 빙글빙글 도는 게 보여요."]
   ],
   "orchard": [
-    ["animals/pear-picker", 581, 344, 28.7, "배 수확 집게 비버", "배 수확 집게를 끝까지 뻗었더니 잎 하나만 따 왔어요. 그래도 소중히 모실래요."],
-    ["animals/plum-apron", 530, 384, 30.1, "자두 앞치마 주머니가 무거워 펭귄", "자두를 주머니에 많이 넣었더니 배가 앞으로 쭉 나왔어요. 원래 배는 아니에요."],
+    ["animals/pear-picker", 552, 269, 26, "배 수확 집게 비버", "배 수확 집게를 끝까지 뻗었더니 잎 하나만 따 왔어요. 그래도 소중히 모실래요.", "animals/pear-picker@211,59"],
+    ["animals/plum-apron", 501, 350, 28.9, "자두 앞치마 주머니가 무거워 펭귄", "자두를 주머니에 많이 넣었더니 배가 앞으로 쭉 나왔어요. 원래 배는 아니에요.", "animals/plum-apron@160,99"],
     ["animals/apple-sizer", 521, 136, 21.6, "사 생쥐", "사과 선별 고리에 얼굴을 넣어 봤어요. 볼이 꽉 끼는 걸 보니 저도 특대 사이즈예요."],
     ["animals/crate-hammock", 472, 145, 21.9, "과일 상자 칸막이 천 강아지", "과일 상자 칸막이 천이 해먹이 됐어요. 발만 내밀고 쉬는 중이에요."],
-    ["animals/orchard-bell", 538, 368, 29.7, "과수원 풍경 종 사슴", "풍경 소리를 들으려고 귀를 댔는데 제 뿔이 먼저 울렸어요. 딸랑!"],
+    ["animals/orchard-bell", 559, 250, 25.4, "과수원 풍경 종 사슴", "풍경 소리를 들으려고 귀를 댔는데 제 뿔이 먼저 울렸어요. 딸랑!", "animals/orchard-bell@168,83"],
     ["animals/fruit-paper", 511, 226, 24.7, "배 포장 종이 여우", "배 포장 종이로 제 꼬리 끝을 감쌌어요. 오늘의 선물은 저예요."]
   ]
 });

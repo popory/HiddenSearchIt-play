@@ -16,8 +16,8 @@ registerStage({
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
     ['dish-hedgehog', 300, 131], ['needle-thread', 550, 57], ['sketching-owl', 220, 267], ['ribbon-tug', 235, 297], ['carrot-magician', 530, 42], ['napkin-rabbit', 375, 362],
-    ['audience-granny', 265, 277], ['shoulder-ride', 378, 384], ['berry-spines', 475, 52], ['wool-winder', 325, 187], ['dough-knead', 560, 87], ['knitting-mouse', 520, 57],
-    ['wool-loop', 530, 336], ['reading-badger', 370, 277], ['rose-postmouse', 400, 282], ['sideways-book', 122, 348],
+    ['audience-granny', 265, 277], ['shoulder-ride', 390, 366], ['berry-spines', 475, 52], ['wool-winder', 325, 187], ['dough-knead', 560, 87], ['knitting-mouse', 520, 57],
+    ['wool-loop', 530, 336], ['reading-badger', 370, 277], ['rose-postmouse', 339, 264], ['sideways-book', 122, 348],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
@@ -33,17 +33,17 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['pancake-chick', 440, 162], ['cake-face', 540, 302], ['book-peek', 198, 312], ['tea-fan', 380, 302], ['fork-juggle', 456, 237],
+    ['pancake-chick', 440, 162], ['cake-face', 425, 324], ['book-peek', 198, 312], ['tea-fan', 380, 302], ['fork-juggle', 349, 221],
     ['leaf-lens', 270, 241], ['cup-catch', 373, 293], ['triangle-player', 408, 118], ['cake-face', 431, 55], ['tea-fox', 527, 141], ['icing-taste', 279, 159],
     ['cupcake-mole', 310, 190], ['map-reader', 82, 332], ['pancake-chick', 110, 374], ['painter-watch', 47, 327], ['flag-wave', 359, 178], ['route-pointer', 146, 275],
-    ['reading-badger', 411, 104], ['sideways-book', 425, 272], ['apron-yawn', 163, 381], ['dough-knead', 336, 196], ['stage-bow', 215, 241], ['spoon-cheer', 535, 292],
+    ['reading-badger', 411, 104], ['sideways-book', 425, 272], ['apron-yawn', 163, 381], ['dough-knead', 336, 196], ['stage-bow', 215, 241], ['spoon-cheer', 442, 313],
     ['jam-salute', 353, 243], ['tray-balance', 310, 248], ['page-turn', 150, 298], ['milk-pour', 241, 310], ['cream-whisk', 278, 181], ['tart-mouse', 504, 142],
     ['knitting-mouse', 282, 265], ['race-fawn', 312, 113], ['tart-pride', 498, 130], ['back-stretch', 128, 277], ['tea-fan', 522, 117], ['book-peek', 64, 317],
     ['fiddler', 251, 288], ['ear-cup', 394, 342], ['tablecloth-ghost', 182, 344], ['kneeling-server', 413, 197], ['fiddler', 426, 150], ['horn-turtle', 338, 250],
-    ['applauding-beaver', 574, 83], ['triangle-player', 582, 318], ['cupcake-mole', 514, 320], ['twig-conductor', 441, 249], ['sketching-owl', 404, 331], ['fruit-tally', 200, 261],
-    ['tart-mouse', 182, 385], ['twig-conductor', 508, 63], ['orange-peel', 465, 228], ['saucer-bow', 223, 252], ['milk-pour', 460, 168], ['wool-loop', 572, 58],
-    ['icing-taste', 255, 317], ['balloon-hedgehog', 387, 288], ['bow-robin', 541, 95], ['wool-winder', 130, 368], ['painter-watch', 370, 238], ['cream-whisk', 463, 57],
-    ['clap-squirrels', 267, 311], ['route-pointer', 558, 101], ['horn-turtle', 539, 322], ['scarf-dream', 389, 358], ['tea-fox', 155, 360], ['page-turn', 380, 258],
+    ['applauding-beaver', 574, 83], ['triangle-player', 406, 371], ['cupcake-mole', 514, 320], ['twig-conductor', 335, 233], ['sketching-owl', 404, 331], ['fruit-tally', 200, 261],
+    ['tart-mouse', 182, 385], ['twig-conductor', 508, 63], ['orange-peel', 320, 206], ['saucer-bow', 223, 252], ['milk-pour', 461, 153], ['wool-loop', 572, 58],
+    ['icing-taste', 255, 317], ['balloon-hedgehog', 330, 306], ['bow-robin', 541, 95], ['wool-winder', 130, 368], ['painter-watch', 370, 238], ['cream-whisk', 463, 57],
+    ['clap-squirrels', 267, 311], ['route-pointer', 558, 101], ['horn-turtle', 539, 322], ['scarf-dream', 492, 60], ['tea-fox', 155, 360], ['page-turn', 380, 258],
     ['shy-napkin', 321, 135], ['tart-pride', 502, 348],
   ],
   locals: {
@@ -58,31 +58,31 @@ registerStage({
   },
   moreStories: [
     { zone: 'sled-hill', image: 'snow-angel', x: 575, y: 55, size: 20, caption: '눈 위에 나란히 누워 눈 천사를 만들어요. 다 일어나 보니 하나만 뾰족뾰족 고슴도치 모양이에요.' },
-    { zone: 'bakery', image: 'bread-steam', x: 29, y: 333, size: 20, caption: '빵집 창문에 김이 서리자 손가락으로 하트를 그려요. 안에서 제빵사가 밀가루 묻은 손으로 하트를 하나 더 그려 줬어요.' },
-    { zone: 'snow-lane', image: 'icicle-music', x: 246, y: 139, size: 20, caption: '처마 끝 고드름을 숟가락으로 딩동댕. 고드름 실로폰 연주에 지나가던 친구들이 박자를 맞춰요.' },
+    { zone: 'bakery', image: 'bread-steam', x: 100, y: 280, size: 19, caption: '빵집 창문에 김이 서리자 손가락으로 하트를 그려요. 안에서 제빵사가 밀가루 묻은 손으로 하트를 하나 더 그려 줬어요.' },
+    { zone: 'snow-lane', image: 'icicle-music', x: 169, y: 239, size: 17, caption: '처마 끝 고드름을 숟가락으로 딩동댕. 고드름 실로폰 연주에 지나가던 친구들이 박자를 맞춰요.' },
     { zone: 'bakery', image: 'mitten-drying', x: 197, y: 247, size: 20, caption: '연통에 장갑을 널어 말리는데, 장갑 하나가 불룩해요. 따뜻한 곳을 찾은 고양이가 쏙 들어가 있었어요.' },
     { zone: 'snow-lane', image: 'snowball-roll', x: 368, y: 198, size: 20, caption: '눈덩이를 굴리고 굴리다 보니 옆 친구까지 같이 말려 들어갔어요. 눈덩이에서 귀 두 개가 쫑긋 나와 있어요.' },
     { zone: 'bakery', image: 'cocoa-line', x: 108, y: 382, size: 20, caption: '코코아를 받으려고 줄을 섰어요. 맨 앞 친구는 컵을 잊어서 장화를 내밀었어요. 제빵사가 고민하는 중이에요.' },
-    { zone: 'snow-lane', image: 'lamp-snow', x: 464, y: 254, size: 20, caption: '가로등 꼭대기 눈이 툭 떨어져 아래 친구가 순식간에 눈사람이 됐어요. 당근 코만 달면 완벽하대요.' },
-    { zone: 'bakery', image: 'flour-paws', x: 110, y: 283, size: 20, caption: '곰이 반죽에 밀가루를 뿌리다 작은 발자국을 발견하고 따라가 보니, 햄스터가 밀가루 슬리퍼를 신고 걷고 있었어요.' },
+    { zone: 'snow-lane', image: 'lamp-snow', x: 493, y: 310, size: 20, caption: '가로등 꼭대기 눈이 툭 떨어져 아래 친구가 순식간에 눈사람이 됐어요. 당근 코만 달면 완벽하대요.' },
+    { zone: 'bakery', image: 'flour-paws', x: 208, y: 348, size: 21, caption: '곰이 반죽에 밀가루를 뿌리다 작은 발자국을 발견하고 따라가 보니, 햄스터가 밀가루 슬리퍼를 신고 걷고 있었어요.' },
     { zone: 'bakery', image: 'pretzel-knot', x: 268, y: 253, size: 20, caption: '비버와 오리가 매듭빵을 꼬다가, 서로의 앞치마 끈까지 빵처럼 예쁘게 꼬아 버렸어요. 둘이 나란히 묶였어요.' },
     { zone: 'bakery', image: 'loaf-echo', x: 243, y: 317, size: 20, caption: '토끼 제빵사가 바게트 껍질을 톡톡 두드리자, 맞은편 딱따구리가 똑같은 박자로 톡톡. 잘 구워졌다는 신호래요.' },
     { zone: 'bakery', image: 'raisin-eyes', x: 168, y: 304, size: 20, caption: '양이 건포도로 빵 얼굴을 꾸미는 사이, 고양이가 한쪽 눈을 몰래 먹었어요. 빵 얼굴이 윙크하게 됐어요.' },
     { zone: 'bakery', image: 'butter-sled', x: 152, y: 361, size: 20, caption: '들쥐가 버터를 옮기다 칼에서 버터가 슝 미끄러졌어요. 버터 썰매는 옆의 오리 토스트에 사뿐히 도착했어요.' },
     { zone: 'bakery', image: 'dough-mitten', x: 82, y: 332, size: 20, caption: '거북이 손에 붙은 반죽을 떼느라 애쓰는 사이, 아기 사슴이 그 반죽에 털장갑 무늬를 꾹 찍어요. 장갑 빵이 완성됐어요.' },
     { zone: 'bakery', image: 'baker-cap', x: 210, y: 284, size: 20, caption: '곰이 부푼 빵 위의 밀가루 체를 들어 올리자, 햄스터도 똑같이 머리에 쓴 체를 벗어요. 햄스터는 그게 모자였대요.' },
-    { zone: 'snow-lane', image: 'footprint-loop', x: 397, y: 311, size: 20, caption: '강아지와 오리가 눈 위 발자국을 따라가다 한 바퀴를 돌아 자기 발에 도착했어요. 범인은 바로 우리였어요.' },
-    { zone: 'snow-lane', image: 'snow-mail', x: 330, y: 119, size: 20, caption: '생쥐가 빨간 우체통에 편지를 넣으려는데, 그건 눈모자를 쓴 사슴의 빨간 목도리였어요. 사슴이 귀를 쫑긋해요.' },
-    { zone: 'snow-lane', image: 'scarf-bridge', x: 368, y: 378, size: 20, caption: '다람쥐가 물웅덩이를 건너도록 토끼 둘이 긴 목도리를 다리처럼 팽팽하게 펴 줘요. 폭신한 다리를 건너요.' },
-    { zone: 'snow-lane', image: 'snow-whisk', x: 298, y: 190, size: 20, caption: '고양이가 처마 밑 가루눈을 털어 주려 하자, 제빵사 오리가 빗자루 대신 거품기를 건네요. 눈이 크림처럼 부풀어요.' },
-    { zone: 'snow-lane', image: 'frost-leaf', x: 300, y: 392, size: 20, caption: '비버가 창문의 잎 모양 서리를 구경하는데, 작은 새가 진짜 잎을 물고 와 나란히 대 봐요. 거의 똑같아요.' },
-    { zone: 'snow-lane', image: 'snow-lantern', x: 438, y: 183, size: 20, caption: '곰이 속을 판 눈덩이에 작은 등불을 넣어요. 뒤에 선 토끼 귀 두 개가 눈 등불에 토끼 그림자를 만들어요.' },
+    { zone: 'snow-lane', image: 'footprint-loop', x: 353, y: 286, size: 19, caption: '강아지와 오리가 눈 위 발자국을 따라가다 한 바퀴를 돌아 자기 발에 도착했어요. 범인은 바로 우리였어요.' },
+    { zone: 'snow-lane', image: 'snow-mail', x: 300, y: 112, size: 16, caption: '생쥐가 빨간 우체통에 편지를 넣으려는데, 그건 눈모자를 쓴 사슴의 빨간 목도리였어요. 사슴이 귀를 쫑긋해요.' },
+    { zone: 'snow-lane', image: 'scarf-bridge', x: 342, y: 309, size: 19, caption: '다람쥐가 물웅덩이를 건너도록 토끼 둘이 긴 목도리를 다리처럼 팽팽하게 펴 줘요. 폭신한 다리를 건너요.' },
+    { zone: 'snow-lane', image: 'snow-whisk', x: 246, y: 227, size: 19, caption: '고양이가 처마 밑 가루눈을 털어 주려 하자, 제빵사 오리가 빗자루 대신 거품기를 건네요. 눈이 크림처럼 부풀어요.' },
+    { zone: 'snow-lane', image: 'frost-leaf', x: 259, y: 363, size: 21, caption: '비버가 창문의 잎 모양 서리를 구경하는데, 작은 새가 진짜 잎을 물고 와 나란히 대 봐요. 거의 똑같아요.' },
+    { zone: 'snow-lane', image: 'snow-lantern', x: 371, y: 180, size: 18, caption: '곰이 속을 판 눈덩이에 작은 등불을 넣어요. 뒤에 선 토끼 귀 두 개가 눈 등불에 토끼 그림자를 만들어요.' },
     { zone: 'snow-lane', image: 'hat-tracks', x: 342, y: 258, size: 20, caption: '눈 위를 뒤집힌 털모자가 혼자 기어가요. 여우가 살짝 들춰 보니 그 속의 거북과 눈이 딱 마주쳤어요.' },
-    { zone: 'sled-hill', image: 'sled-brake', x: 574, y: 314, size: 20, caption: '오소리가 썰매에 브레이크를 다는데, 아기 오리가 아주 큰 슬리퍼 두 짝을 내밀어요. 이걸로 발로 멈추면 된대요.' },
+    { zone: 'sled-hill', image: 'sled-brake', x: 535, y: 104, size: 17, caption: '오소리가 썰매에 브레이크를 다는데, 아기 오리가 아주 큰 슬리퍼 두 짝을 내밀어요. 이걸로 발로 멈추면 된대요.' },
     { zone: 'sled-hill', image: 'bun-parachute', x: 527, y: 141, size: 20, caption: '썰매에서 튀어 오른 작은 빵을, 다람쥐와 햄스터가 냅킨 낙하산을 펴서 사뿐히 받아 내요. 구조 성공!' },
     { zone: 'sled-hill', image: 'sled-mirror', x: 500, y: 50, size: 20, caption: '여우가 뒤를 보려고 썰매에 거울을 달았는데, 뒤에 탄 아기 사슴이 그 거울로 앞머리를 다듬고 있어요.' },
     { zone: 'sled-hill', image: 'ribbon-finish', x: 390, y: 124, size: 20, caption: '생쥐 둘이 썰매 결승선 끈을 들고 기다리는데, 썰매보다 따끈한 바게트 하나가 먼저 미끄러져 들어와요. 일등은 빵이에요.' },
-    { zone: 'sled-hill', image: 'sled-wax', x: 523, y: 292, size: 20, caption: '생쥐가 썰매 밑에 왁스 대신 버터를 바르려 하자, 오리 요리사가 얼른 빵을 받쳐 들어요. 버터는 빵에 먼저래요.' },
+    { zone: 'sled-hill', image: 'sled-wax', x: 449, y: 89, size: 17, caption: '생쥐가 썰매 밑에 왁스 대신 버터를 바르려 하자, 오리 요리사가 얼른 빵을 받쳐 들어요. 버터는 빵에 먼저래요.' },
     { zone: 'sled-hill', image: 'snow-cargo', x: 576, y: 107, size: 20, caption: '곰과 토끼가 밀가루 포대를 덮어 주는데 포대가 하품을 해요. 안에 양이 웅크리고 자고 있었어요.' },
   ],
   zones: [
@@ -91,7 +91,7 @@ registerStage({
       objects: [
         { art: 'animals/baker-bear', x: 182, y: 280, size: 31.4 },
         { art: 'animals/dough-rise-mouse', x: 240, y: 264, size: 30 },
-        { art: 'animals/window-nose-cat', x: 122, y: 316, size: 33.5 },
+        { art: 'animals/window-nose-cat', x: 139, y: 255, size: 26 },
         { art: 'props/bread-cart', x: 160, y: 332, size: 20 },
       ],
       events: [
@@ -118,7 +118,7 @@ registerStage({
       objects: [
         { art: 'animals/sled-puppy', x: 470, y: 132, size: 25 },
         { art: 'animals/bread-sled-penguin', x: 520, y: 92, size: 23 },
-        { art: 'animals/mitten-lost-badger', x: 560, y: 166, size: 26 },
+        { art: 'animals/mitten-lost-badger', x: 560, y: 111, size: 21 },
       ],
       events: [
         { image: 'sled-train', layout: { x: 430, y: 82, size: 22 },
@@ -127,10 +127,10 @@ registerStage({
     },
   ],
   hides: [
-    [140, 290], [260, 302], [170, 372], [120, 382], [230, 242], [320, 122],
-    [300, 182], [350, 192], [400, 192], [420, 262], [360, 252], [270, 252], [420, 112], [450, 62], [500, 42],
-    [540, 72], [580, 102], [560, 42], [520, 132], [400, 352], 
-    [580, 332], ],
+    [140, 290], [260, 302], [170, 372], [229, 391], [230, 242], [320, 122],
+    [300, 182], [350, 192], [371, 187], [337, 251], [360, 252], [270, 252], [420, 112], [446, 83], [496, 54],
+    [540, 72], [580, 102], [560, 50], [516, 116], [400, 352],
+    [527, 353], ],
   mySpot: {
     blanket: { art: 'props/picnic-blanket', x: 470, y: 352, size: 26 },
     propSlots: [[440, 340], [502, 340], [447, 368], [495, 368]],
@@ -214,38 +214,38 @@ registerStage({
 addLocalScenes(stagePacks['first-snow-bakery'].zones, stagePacks['first-snow-bakery'].voices, stagePacks['first-snow-bakery'].labels, {
   "bakery": [
     ["animals/flour-sieve", 162, 243, 25.6, "밀가루 체 햄스터", "밀가루 체를 털다가 이마에 동그란 체 자국이 찍혔어요. 빵 도장 같죠?"],
-    ["animals/baguette-ruler", 261, 168, 22.8, "바게트로 제 앞치마 길이 비버", "바게트로 앞치마 길이를 재다가 끝을 한입 먹었어요. 이제 길이가 안 맞아요."],
+    ["animals/baguette-ruler", 225, 259, 23, "바게트로 제 앞치마 길이 비버", "바게트로 앞치마 길이를 재다가 끝을 한입 먹었어요. 이제 길이가 안 맞아요."],
     ["animals/rolling-sleeve", 134, 328, 28.6, "밀대로 반죽 양", "반죽을 밀다가 소매 끝까지 같이 밀었어요. 소매도 납작해졌어요."],
     ["animals/bun-stamp", 204, 228, 25, "빵 도장 고양이", "빵 도장이랑 제 발바닥 무늬를 비교해 봤어요. 제 쪽이 더 귀엽네요."],
     ["animals/oven-mitt", 162, 252, 25.7, "오븐 장갑 오리", "오븐 장갑을 부리에 꼈어요. 뜨거운 빵 냄새도 이렇게 맡으면 안 뜨거워요."],
     ["animals/pastry-brush", 174, 240, 25.4, "달걀물 붓 아기 곰", "달걀물 붓을 들어 보니 제 턱에 노란 얼룩이 있었어요. 저도 구워질 뻔했네요."],
     ["animals/loaf-tin", 84, 312, 27.8, "식빵 틀 안 들쥐", "식빵 틀이 좀 좁아요. 양쪽을 밀어서 넓히는 중이에요. 제가 빵이 될 건 아니고요."],
-    ["animals/rising-timer", 249, 177, 23.1, "반죽 타이머 소리 거북", "반죽 타이머가 울려서 고개를 급히 내밀었더니 모자가 뒤로 밀렸어요."],
-    ["animals/sugar-shaker", 255, 195, 23.7, "설탕 뿌리개 펭귄", "설탕을 뿌리다 발등에 하얀 점이 생겼어요. 첫눈이 여기도 왔나 봐요."],
-    ["animals/dough-braid", 150, 255, 25.9, "세 갈래 꼬인 빵 다람쥐", "세 갈래로 꼰 빵을 보고 제 꼬리털도 똑같이 땋아 봤어요. 누가 더 예뻐요?"]
+    ["animals/rising-timer", 204, 279, 23, "반죽 타이머 소리 거북", "반죽 타이머가 울려서 고개를 급히 내밀었더니 모자가 뒤로 밀렸어요."],
+    ["animals/sugar-shaker", 193, 318, 24, "설탕 뿌리개 펭귄", "설탕을 뿌리다 발등에 하얀 점이 생겼어요. 첫눈이 여기도 왔나 봐요."],
+    ["animals/dough-braid", 223, 327, 26, "세 갈래 꼬인 빵 다람쥐", "세 갈래로 꼰 빵을 보고 제 꼬리털도 똑같이 땋아 봤어요. 누가 더 예뻐요?"]
   ],
   "snow-lane": [
     ["animals/snow-stencil", 298, 168, 22.6, "별 모양 눈 틀 여우", "별 모양 틀을 발자국에 대 봤어요. 이제 제가 걸으면 별이 찍혀요."],
-    ["animals/boot-scraper", 390, 161, 22.5, "눈 털이 당나귀", "눈 털이에 발굽을 긁었더니 한쪽만 반들반들해졌어요. 나머지도 해야겠어요."],
-    ["animals/snow-scoop", 421, 232, 24.9, "작은 눈삽 두더지", "눈삽을 거꾸로 들고 움푹한 데 턱을 괴었어요. 눈 치우기는 잠깐 쉬어요."],
+    ["animals/boot-scraper", 364, 157, 20, "눈 털이 당나귀", "눈 털이에 발굽을 긁었더니 한쪽만 반들반들해졌어요. 나머지도 해야겠어요."],
+    ["animals/snow-scoop", 405, 240, 22, "작은 눈삽 두더지", "눈삽을 거꾸로 들고 움푹한 데 턱을 괴었어요. 눈 치우기는 잠깐 쉬어요."],
     ["animals/muff-pocket", 254, 205, 24.0, "털 토시 토끼", "털 토시에 양손을 넣었더니 가운데서 제 손끼리 악수했어요. 반가워!"],
     ["animals/frost-whisker", 200, 330, 28.2, "수염 끝 얼음 방울 바다표범", "수염 끝에 얼음 방울이 달렸어요. 보려고 하니까 눈이 가운데로 모여요."],
     ["animals/street-scarf", 216, 225, 24.7, "기나긴 목도리 기린", "목도리를 감다가 마지막 한 바퀴에서 숨이 찼어요. 후욱, 다 감았어요."],
-    ["animals/flake-catcher", 346, 151, 22.1, "혀 대신 큰 잎 개구리", "혀로 받으면 차가우니까 큰 잎으로 눈송이를 받았어요. 딱 한 송이요."],
+    ["animals/flake-catcher", 327, 159, 21, "혀 대신 큰 잎 개구리", "혀로 받으면 차가우니까 큰 잎으로 눈송이를 받았어요. 딱 한 송이요."],
     ["animals/icicle-frame", 378, 330, 28.3, "얼음 조각 아기 사슴", "얼음 조각을 안경처럼 대 봤어요. 제 코가 커 보이나요?"],
     ["animals/snow-capstan", 232, 217, 24.4, "눈덩이 뭉치는 집게 비버", "눈오리 집게를 열었는데 오리 대신 제 꼬리무늬가 찍혀 나왔어요."],
-    ["animals/drift-map", 250, 170, 22.8, "눈길 그림 지도 생쥐", "눈길 지도를 폈더니 접힌 모서리에 눈이 산처럼 쌓였어요. 지도에 없던 산이에요."]
+    ["animals/drift-map", 266, 208, 24.4, "눈길 그림 지도 생쥐", "눈길 지도를 폈더니 접힌 모서리에 눈이 산처럼 쌓였어요. 지도에 없던 산이에요."]
   ],
   "sled-hill": [
-    ["animals/sled-pennant", 482, 188, 23.1, "썰매 깃발 강아지", "썰매 깃발이 펄럭이는 방향에 제 귀 방향을 맞추는 중이에요. 둘 다 펄럭!"],
-    ["animals/rope-harness", 510, 190, 23.5, "썰매 끄는 어깨띠 고슴도치", "어깨띠를 입다가 가시에 걸려서 두 팔을 쫙 폈어요. 좀 도와주실래요?"],
+    ["animals/sled-pennant", 475, 112, 19, "썰매 깃발 강아지", "썰매 깃발이 펄럭이는 방향에 제 귀 방향을 맞추는 중이에요. 둘 다 펄럭!"],
+    ["animals/rope-harness", 500, 100, 18, "썰매 끄는 어깨띠 고슴도치", "어깨띠를 입다가 가시에 걸려서 두 팔을 쫙 폈어요. 좀 도와주실래요?"],
     ["animals/runner-oil", 481, 86, 19.9, "썰매 날 오소리", "썰매 날을 닦았더니 반짝이는 끝에 제 앞니가 비쳐요. 이것도 반짝이네요."],
-    ["animals/hill-goggles", 482, 212, 24.1, "눈 고글 오리", "눈 고글이 부리 때문에 자꾸 삐딱해져요. 고쳐 써도 또 기울어요."],
-    ["animals/brake-heel", 420, 63, 19.2, "썰매 브레이크 거북", "썰매 브레이크 연습 중이에요. 한 발만 높이 들면 멈출 수 있대요."],
-    ["animals/hill-bun", 470, 207, 24.0, "썰매 휴식 시간 햄스터", "쉬는 시간엔 둥근 빵을 볼 사이에 끼고 손을 녹여요. 따끈따끈해요."],
+    ["animals/hill-goggles", 414, 136, 19, "눈 고글 오리", "눈 고글이 부리 때문에 자꾸 삐딱해져요. 고쳐 써도 또 기울어요."],
+    ["animals/brake-heel", 442, 72, 18, "썰매 브레이크 거북", "썰매 브레이크 연습 중이에요. 한 발만 높이 들면 멈출 수 있대요."],
+    ["animals/hill-bun", 441, 142, 19, "썰매 휴식 시간 햄스터", "쉬는 시간엔 둥근 빵을 볼 사이에 끼고 손을 녹여요. 따끈따끈해요."],
     ["animals/tow-flag", 447, 108, 20.7, "견인 줄 라쿤", "견인 줄을 감다 보니 어느새 팔찌가 됐어요. 썰매는 어떻게 끌죠?"],
-    ["animals/snow-wax", 490, 176, 22.9, "썰매 왁스 생쥐", "썰매 왁스를 미는데 제가 먼저 미끄러져 나가요. 왁스 효과는 확실해요."],
-    ["animals/hill-blanket", 494, 200, 23.8, "눈 언덕 담요 양", "담요를 접었는데 제 털이랑 구분이 안 돼요. 담요 끝이 어디죠?"],
+    ["animals/snow-wax", 480, 150, 19, "썰매 왁스 생쥐", "썰매 왁스를 미는데 제가 먼저 미끄러져 나가요. 왁스 효과는 확실해요."],
+    ["animals/hill-blanket", 561, 70, 18, "눈 언덕 담요 양", "담요를 접었는데 제 털이랑 구분이 안 돼요. 담요 끝이 어디죠?"],
     ["animals/runner-bell", 546, 120, 20.9, "썰매 방울 수달", "썰매 방울을 꼭 쥐었더니 소리가 안 나요. 귀를 대면 들릴까요?"]
   ]
 });

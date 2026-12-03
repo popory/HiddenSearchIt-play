@@ -19,7 +19,7 @@ registerStage({
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
     ['route-pointer', 96, 332], ['strap-knot', 356, 119], ['rose-postmouse', 30, 161], ['sideways-book', 320, 108], ['scarecrow-pretend', 136, 319], ['spoon-cheer', 585, 139],
-    ['fiddler', 516, 154], ['cake-face', 65, 305], ['sketching-owl', 350, 339], ['cream-whisk', 545, 342], ['hamper-cat', 270, 71], ['flag-wave', 45, 290],
+    ['fiddler', 516, 154], ['cake-face', 65, 305], ['sketching-owl', 350, 339], ['cream-whisk', 545, 342], ['hamper-cat', 245, 89], ['flag-wave', 45, 290],
     ['race-fawn', 320, 322], ['sugar-swim', 149, 342], ['clap-squirrels', 295, 91], ['bow-robin', 371, 379],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
@@ -36,16 +36,16 @@ registerStage({
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
     ['balloon-hedgehog', 400, 82], ['twig-conductor', 590, 166],
-    ['butterfly-paw', 54, 164], ['tray-balance', 164, 310], ['fork-juggle', 338, 147], ['cherry-scooter', 72, 271], ['needle-thread', 164, 345], ['painter-watch', 115, 323],
-    ['tea-sniffer', 89, 202], ['dish-hedgehog', 278, 119], ['reading-badger', 55, 199], ['kerchief-giggle', 172, 207], ['knitting-mouse', 539, 357], ['shy-napkin', 379, 151],
-    ['leaf-lens', 190, 241], ['dough-knead', 531, 339], ['fruit-tally', 328, 337], ['audience-granny', 385, 71], ['lemon-squeeze', 74, 319], ['triangle-player', 552, 325],
+    ['butterfly-paw', 54, 164], ['tray-balance', 164, 310], ['fork-juggle', 325, 126], ['cherry-scooter', 72, 271], ['needle-thread', 164, 345], ['painter-watch', 115, 323],
+    ['tea-sniffer', 114, 181], ['dish-hedgehog', 278, 119], ['reading-badger', 159, 262], ['kerchief-giggle', 172, 207], ['knitting-mouse', 539, 357], ['shy-napkin', 379, 151],
+    ['leaf-lens', 198, 235], ['dough-knead', 531, 339], ['fruit-tally', 328, 337], ['audience-granny', 385, 71], ['lemon-squeeze', 74, 319], ['triangle-player', 552, 325],
     ['tea-fox', 293, 129], ['twig-conductor', 346, 354], ['cupcake-mole', 566, 348], ['map-reader', 353, 375], ['florist-otter', 348, 321], ['berry-spines', 420, 182],
-    ['flower-nap', 361, 316], ['kneeling-server', 352, 149], ['balloon-hedgehog', 127, 273], ['hammock-nap', 62, 210], ['butterfly-kitten', 364, 351], ['encore-bouquet', 523, 308],
+    ['flower-nap', 316, 317], ['kneeling-server', 373, 139], ['balloon-hedgehog', 127, 273], ['bubble-blower', 408, 314], ['butterfly-kitten', 364, 351], ['encore-bouquet', 523, 308],
     ['apron-yawn', 322, 93], ['daisy-sniff', 128, 203], ['apple-bonk', 371, 120], ['berry-offer', 466, 145], ['crate-pusher', 172, 367], ['back-stretch', 20, 295],
-    ['pear-polish', 582, 180], ['wool-loop', 527, 166], ['page-turn', 525, 117], ['scarf-dream', 208, 157], ['apple-dance', 15, 180], ['saucer-bow', 282, 72],
-    ['orange-peel', 66, 288], ['carrot-magician', 586, 102], ['jam-salute', 140, 191], ['stage-bow', 518, 185], ['tea-fan', 410, 173], ['wool-winder', 282, 48],
+    ['pear-polish', 582, 180], ['wool-loop', 527, 166], ['page-turn', 525, 117], ['scarf-dream', 208, 157], ['apple-dance', 230, 117], ['saucer-bow', 254, 145],
+    ['orange-peel', 66, 288], ['carrot-magician', 586, 102], ['jam-salute', 140, 191], ['stage-bow', 522, 178], ['tea-fan', 410, 173], ['wool-winder', 451, 190],
     ['barrow-nap', 394, 92], ['kite-tangle', 365, 151], ['icing-taste', 281, 340], ['milk-pour', 539, 122], ['napkin-rabbit', 387, 369], ['applauding-beaver', 126, 295],
-    ['ear-cup', 488, 174], ['tablecloth-ghost', 145, 258], ['horn-turtle', 261, 93], ['cup-catch', 433, 151], ['cherry-earrings', 420, 75],
+    ['ear-cup', 488, 174], ['tablecloth-ghost', 145, 258], ['horn-turtle', 261, 93], ['cup-catch', 434, 139], ['cherry-earrings', 420, 75],
   ],
   locals: {
     'petal-pocket': ['꽃잎 줍는 오리', '예쁜 꽃잎만 골라 주웠어요. 제일 예쁜 건 코에 붙어 있다는데 아무리 찾아도 안 보여요.'],
@@ -58,10 +58,10 @@ registerStage({
     'petal-puffer': ['꽃잎 부는 참새', '후— 꽃잎을 날렸더니 한 장이 돌아와서 부리에 붙었어요. 꽃잎도 저랑 놀고 싶나 봐요.'],
   },
   moreStories: [
-    { zone: 'river', image: 'duck-convoy', x: 420, y: 282, size: 14, caption: '배 뒤로 아기 오리 일곱이 줄지어 헤엄쳐요. 하나, 둘… 일곱째는 꽃잎 위에 앉아서 발 하나 안 젓고 따라가요.' },
+    { zone: 'river', image: 'duck-convoy', x: 402, y: 264, size: 14, caption: '배 뒤로 아기 오리 일곱이 줄지어 헤엄쳐요. 하나, 둘… 일곱째는 꽃잎 위에 앉아서 발 하나 안 젓고 따라가요.' },
     { zone: 'dock', image: 'rope-tangle', x: 60, y: 252, size: 22, caption: '배를 단단히 묶었는데, 묶고 보니 두 친구 꼬리까지 같이 묶였어요. 배는 안 떠나고 둘만 못 떠나요.' },
     { zone: 'hill', image: 'petal-catch', x: 395, y: 172, size: 22, caption: '떨어지는 꽃잎을 도시락 뚜껑으로 받는 시합! 한 친구는 뚜껑을 잊고 입으로 받는 중이에요. 지금까지 그 친구가 일등이에요.' },
-    { zone: 'river', image: 'bridge-fishing', x: 338, y: 130, size: 22, caption: '다리 위 낚시꾼이 휙 하고 낚싯대를 들었어요. 걸린 건 물고기가 아니라 지나가던 배 손님의 모자예요.' },
+    { zone: 'river', image: 'bridge-fishing', x: 337, y: 147, size: 22, caption: '다리 위 낚시꾼이 휙 하고 낚싯대를 들었어요. 걸린 건 물고기가 아니라 지나가던 배 손님의 모자예요.' },
     { zone: 'river', image: 'nap-boat', x: 300, y: 282, size: 20, caption: '매어 둔 배에서 셋이 쌔근쌔근 낮잠. 밧줄이 슬금슬금 풀리는 중이에요. 깨어나면 다른 나루터일지도 몰라요.' },
     { zone: 'river', image: 'splash-photo', x: 385, y: 218, size: 20, caption: '하나, 둘, 셋 찰칵! 바로 그 순간 노가 물을 튀겨서 다들 눈을 질끈 감았어요. 그래도 제일 신나 보이는 사진이에요.' },
     { zone: 'hill', image: 'blossom-crown', x: 330, y: 366, size: 22, caption: '꽃잎 화관을 서로 씌워 주다 보니 점점 커져서 이제 목도리가 됐어요. 둘 다 따뜻하다며 그대로 쓰기로 했어요.' },
@@ -71,14 +71,14 @@ registerStage({
     { zone: 'dock', image: 'knot-lesson', x: 88, y: 338, size: 20, caption: '선원 곰이 단단한 뱃사람 매듭을 가르쳐 줬는데, 햄스터는 예쁜 리본을 묶고 뿌듯해해요. 배는 못 묶어도 선물은 묶을 수 있대요.' },
     { zone: 'dock', image: 'crate-lift', x: 127, y: 281, size: 20, caption: '들쥐 둘이 영차, 무거운 짐 상자를 들었더니 바닥에 매달린 거북이 손을 흔들어요. 상자가 무거웠던 이유가 밝혀졌어요.' },
     { zone: 'dock', image: 'tiny-anchor', x: 28, y: 308, size: 20, caption: '아기 사슴과 거위가 작은 닻을 끌어 올렸더니 닻보다 큰 수초가 콧수염처럼 딸려 왔어요. 강의 할아버지를 낚은 줄 알았대요.' },
-    { zone: 'dock', image: 'launch-slipper', x: 176, y: 310, size: 20, caption: '토끼가 종이배를 띄우자 동생이 자기 나막신에 깃발을 꽂아 옆에 띄웠어요. 나막신 배가 조금 더 빨라서 동생이 의기양양해요.' },
-    { zone: 'river', image: 'mirror-carp', x: 40, y: 52, size: 20, caption: '뱃전의 사슴이 물에 비친 뿔을 꽃으로 꾸미려 하자, 잉어가 꽃잎을 물고 와서 딱 맞는 자리에 대 줘요. 물속 미용사예요.' },
+    { zone: 'dock', image: 'launch-slipper', x: 157, y: 284, size: 20, caption: '토끼가 종이배를 띄우자 동생이 자기 나막신에 깃발을 꽂아 옆에 띄웠어요. 나막신 배가 조금 더 빨라서 동생이 의기양양해요.' },
+    { zone: 'river', image: 'mirror-carp', x: 56, y: 83, size: 20, caption: '뱃전의 사슴이 물에 비친 뿔을 꽃으로 꾸미려 하자, 잉어가 꽃잎을 물고 와서 딱 맞는 자리에 대 줘요. 물속 미용사예요.' },
     { zone: 'river', image: 'reed-flute', x: 112, y: 90, size: 20, caption: '배 위 개구리가 갈대피리를 불자 건너편 작은 풍차가 빙글빙글. 옆의 오리는 피리 소리가 바람이 된 걸 보고 눈이 동그래졌어요.' },
     { zone: 'river', image: 'umbrella-spin', x: 450, y: 224, size: 26, caption: '보트 위 고슴도치가 우산을 펴고 빙글 돌리자 꼭대기의 달팽이가 회전목마를 타는 중이에요. 달팽이 인생 가장 빠른 날이래요.' },
-    { zone: 'river', image: 'sandwich-float', x: 480, y: 300, size: 20, caption: '배에서 떨어진 샌드위치를 햄스터가 뜰채로 건졌는데, 아래서 받쳐 주던 거북까지 같이 올라왔어요. 샌드위치가 두 배로 무거워졌어요.' },
+    { zone: 'river', image: 'sandwich-float', x: 500, y: 253, size: 20, caption: '배에서 떨어진 샌드위치를 햄스터가 뜰채로 건졌는데, 아래서 받쳐 주던 거북까지 같이 올라왔어요. 샌드위치가 두 배로 무거워졌어요.' },
     { zone: 'river', image: 'mail-drift', x: 358, y: 276, size: 20, caption: '스치는 배끼리 생쥐와 여우가 편지를 주고받으려다, 손이 엇갈려 서로의 장갑만 쥐었어요. 편지는 내일 다시 보내기로 했대요.' },
     { zone: 'river', image: 'bubble-porthole', x: 578, y: 248, size: 20, caption: '물고기가 큰 비눗방울 너머로 너구리 코를 보더니 볼을 빵빵하게 부풀려요. 너구리도 지지 않고 볼을 부풀려서 둘 다 복어가 됐어요.' },
-    { zone: 'river', image: 'paddle-spoons', x: 538, y: 301, size: 20, caption: '아기 비버가 국자로 노를 젓자, 옆의 요리사 오리가 진짜 노를 들고 국을 저으려 해요. 오늘 저녁 국은 강물 맛이 날지도 몰라요.' },
+    { zone: 'river', image: 'paddle-spoons', x: 548, y: 261, size: 20, caption: '아기 비버가 국자로 노를 젓자, 옆의 요리사 오리가 진짜 노를 들고 국을 저으려 해요. 오늘 저녁 국은 강물 맛이 날지도 몰라요.' },
     { zone: 'hill', image: 'blanket-fold', x: 574, y: 102, size: 20, caption: '다람쥐 둘이 돗자리를 착착 접는데, 접힌 사이에서 막 깬 햄스터가 하품을 해요. 돗자리 이불이 너무 포근했나 봐요.' },
     { zone: 'hill', image: 'cherry-pips', x: 432, y: 75, size: 20, caption: '소풍 온 거북이 체리씨를 퉤 뱉자, 작은 오리가 바구니로 야구공처럼 척 받아요. 관중석 꽃잎들이 박수를 치듯 흩날려요.' },
     { zone: 'hill', image: 'thermos-cup', x: 504, y: 154, size: 26, caption: '사슴이 보온병 뚜껑에 차를 따르려는데, 생쥐가 이미 그 안에 앉아 목욕솔을 들고 있어요. 차 대신 온천을 주문한 손님이에요.' },
@@ -110,7 +110,7 @@ registerStage({
         { art: 'animals/petal-sail-mouse', x: 98, y: 122, size: 22 },
       ],
       events: [
-        { image: 'bridge-handoff', layout: { x: 276, y: 150, size: 26 },
+        { image: 'bridge-handoff', layout: { x: 285, y: 160, size: 26 },
           caption: '다리 위에서 도시락을 줄에 매달아 내려 줘요. 줄이 한 뼘 짧아서 도시락이 배 바로 위에서 대롱대롱, 배는 계속 지나가요.' },
         { image: 'wrong-shore', layout: { x: 520, y: 244, size: 26 },
           caption: '강 가운데서 배 둘이 콩. “먼저 가세요.” “아니에요, 먼저 가세요.” 인사가 길어지는 동안 둘 다 같은 쪽으로 떠내려가요.' },
@@ -127,10 +127,10 @@ registerStage({
     },
   ],
   hides: [
-    [75, 205], [150, 205], [205, 242], [140, 268], [60, 278], [30, 302], [70, 332], [122, 332], [150, 306],
-    [175, 352], [215, 142], [300, 120], [345, 132], [340, 96], [372, 142], [455, 152], [472, 92],
-    [522, 132], [580, 112], [432, 176], [510, 176], [250, 80], [290, 62], [20, 170], [40, 152],
-    [300, 332], [340, 312], [360, 366], [530, 322], [560, 362], [382, 392],
+    [75, 205], [150, 205], [204, 240], [140, 268], [60, 278], [30, 302], [70, 332], [122, 332], [150, 306],
+    [174, 359], [215, 142], [300, 120], [345, 132], [329, 104], [372, 142], [455, 152], [472, 92],
+    [522, 132], [580, 112], [431, 166], [510, 176], [250, 80], [291, 88], [20, 170], [40, 152],
+    [300, 332], [340, 312], [374, 354], [530, 322], [560, 362], [382, 392],
   ],
   mySpot: {
     blanket: { art: 'props/picnic-blanket', x: 455, y: 362, size: 26 },
@@ -214,39 +214,39 @@ registerStage({
 
 addLocalScenes(stagePacks['blossom-river'].zones, stagePacks['blossom-river'].voices, stagePacks['blossom-river'].labels, {
   "dock": [
-    ["animals/buoy-belt", 38, 386, 30.1, "둥근 부표 비버", "부표를 허리에 끼웠더니 발이 땅에 안 닿아요. 그래도 동동 구르면 앞으로 가요!"],
-    ["animals/shell-trumpet", 232, 387, 30.2, "조개나팔 오리", "조개나팔을 거꾸로 불었더니 소리 대신 콧등이 간지러워요. 에취!"],
-    ["animals/rope-wig", 238, 302, 27.3, "꼬인 뱃줄 양", "꼬인 뱃줄을 얹어 봤는데 제 곱슬머리랑 똑같죠? 가르마도 탔어요."],
-    ["animals/fare-purse", 113, 388, 30.2, "조개 지갑 도롱뇽", "뱃삯을 꺼내려고 조개 지갑을 열었는데요, 제 손가락이 먼저 물렸어요."],
-    ["animals/boarding-stool", 213, 339, 28.5, "승선 발판 햄스터", "발판이 왜 안 들리지? 아, 제가 밟고 있었네요."],
-    ["animals/bow-brush", 203, 283, 26.6, "배 닦는 솔로 자기 물총새", "배 닦는 솔이 너무 부드러워서요. 꼬리깃도 슬쩍 윤을 냈어요."],
-    ["animals/fog-horn", 25, 351, 28.9, "고동 조랑말", "고동을 힘껏 불었더니 제 귀가 먼저 납작해졌어요. 배는 들었겠죠?"],
-    ["animals/rubber-ring", 75, 380, 29.9, "오리 튜브 거북", "오리 튜브를 등껍질에 씌웠어요. 이제 저도 물에 뜨는 거북이에요!"],
-    ["animals/dock-peg", 233, 270, 26.2, "매듭 말뚝 족제비", "말뚝이 안 뽑혀서 힘을 줬더니 제 몸만 용수철처럼 휘었어요."],
-    ["animals/oar-cover", 247, 350, 28.9, "노 덮개 라쿤", "노 덮개를 장갑처럼 껴 봤어요. 선장님께 경례! 손이 좀 길어 보이죠?"]
+    ["animals/buoy-belt", 116, 353, 30.1, "둥근 부표 비버", "부표를 허리에 끼웠더니 발이 땅에 안 닿아요. 그래도 동동 구르면 앞으로 가요!"],
+    ["animals/shell-trumpet", 226, 385, 30.2, "조개나팔 오리", "조개나팔을 거꾸로 불었더니 소리 대신 콧등이 간지러워요. 에취!"],
+    ["animals/rope-wig", 133, 241, 27.3, "꼬인 뱃줄 양", "꼬인 뱃줄을 얹어 봤는데 제 곱슬머리랑 똑같죠? 가르마도 탔어요."],
+    ["animals/fare-purse", 188, 385, 30.2, "조개 지갑 도롱뇽", "뱃삯을 꺼내려고 조개 지갑을 열었는데요, 제 손가락이 먼저 물렸어요."],
+    ["animals/boarding-stool", 218, 266, 28.5, "승선 발판 햄스터", "발판이 왜 안 들리지? 아, 제가 밟고 있었네요."],
+    ["animals/bow-brush", 188, 231, 26.6, "배 닦는 솔로 자기 물총새", "배 닦는 솔이 너무 부드러워서요. 꼬리깃도 슬쩍 윤을 냈어요."],
+    ["animals/fog-horn", 209, 389, 28.9, "고동 조랑말", "고동을 힘껏 불었더니 제 귀가 먼저 납작해졌어요. 배는 들었겠죠?"],
+    ["animals/rubber-ring", 139, 365, 29.9, "오리 튜브 거북", "오리 튜브를 등껍질에 씌웠어요. 이제 저도 물에 뜨는 거북이에요!"],
+    ["animals/dock-peg", 179, 253, 26.2, "매듭 말뚝 족제비", "말뚝이 안 뽑혀서 힘을 줬더니 제 몸만 용수철처럼 휘었어요."],
+    ["animals/oar-cover", 282, 365, 28.9, "노 덮개 라쿤", "노 덮개를 장갑처럼 껴 봤어요. 선장님께 경례! 손이 좀 길어 보이죠?"]
   ],
   "river": [
-    ["animals/petal-scoop", 241, 194, 23.6, "뜰채 사슴", "꽃잎을 건졌더니 제 귀에도 한 장 붙었어요. 이건 그냥 둘래요."],
+    ["animals/petal-scoop", 213, 246, 23.6, "뜰채 사슴", "꽃잎을 건졌더니 제 귀에도 한 장 붙었어요. 이건 그냥 둘래요."],
     ["animals/reed-pennant", 206, 195, 23.6, "갈대 깃발 개구리", "갈대 깃발을 흔들 때마다 솜털이 날려서 코가 간질간질해요."],
     ["animals/boat-bailer", 452, 286, 26.7, "쪽배 물 두더지", "배에 들어온 물을 달걀컵으로 퍼내는 중이에요. 벌써 세 컵이나 퍼냈다고요!"],
     ["animals/leaf-anchor", 237, 167, 22.7, "잎 닻 들쥐", "잎 닻을 내렸는데 가라앉지는 않고 자꾸 위로 날아가요."],
-    ["animals/spray-visor", 313, 153, 22.2, "물보라 펭귄", "물보라가 튈 땐 수련잎 모자가 최고예요. 챙이 넓어서 발까지 가려져요."],
-    ["animals/paddle-reflection", 265, 176, 23.0, "반짝이는 노 너구리", "노에 비친 제 코에 뭐가 묻은 것 같아서요. 닦고 또 닦는 중이에요."],
-    ["animals/float-signal", 223, 212, 24.2, "흰 손수건 신호 오소리", "손수건으로 신호를 보내다가 매듭에 제 턱을 맞았어요. 신호는 잘 갔을까요?"],
+    ["animals/spray-visor", 253, 130, 22.2, "물보라 펭귄", "물보라가 튈 땐 수련잎 모자가 최고예요. 챙이 넓어서 발까지 가려져요."],
+    ["animals/paddle-reflection", 231, 151, 23.0, "반짝이는 노 너구리", "노에 비친 제 코에 뭐가 묻은 것 같아서요. 닦고 또 닦는 중이에요."],
+    ["animals/float-signal", 149, 219, 24.2, "흰 손수건 신호 오소리", "손수건으로 신호를 보내다가 매듭에 제 턱을 맞았어요. 신호는 잘 갔을까요?"],
     ["animals/boat-seat", 222, 181, 23.2, "긴 방석 족제비", "긴 방석을 반으로 접었더니 선장석이 됐어요. 이제 강 끝까지 다 보여요."],
-    ["animals/wake-whistle", 203, 220, 24.5, "갈대 물피리 물개", "갈대 피리를 불면 수염마다 물방울이 맺혀요. 소리보다 그게 더 예뻐요."],
-    ["animals/cork-captain", 411, 154, 22.2, "커다란 코르크 마개 위 병아리", "코르크 배의 선장이에요. 노가 없어서 날개로 젓고 있어요."]
+    ["animals/wake-whistle", 288, 222, 24.5, "갈대 물피리 물개", "갈대 피리를 불면 수염마다 물방울이 맺혀요. 소리보다 그게 더 예뻐요."],
+    ["animals/cork-captain", 378, 195, 22.2, "커다란 코르크 마개 위 병아리", "코르크 배의 선장이에요. 노가 없어서 날개로 젓고 있어요."]
   ],
   "hill": [
-    ["animals/napkin-parasol", 530, 50, 18.7, "도시락 냅킨 생쥐", "냅킨 양산을 폈어요. 꽃잎 소나기는 못 막아도 기분은 내야죠."],
-    ["animals/tea-petal", 478, 51, 18.7, "찻잔 위 다람쥐", "찻잔에 뜬 꽃잎을 후 불었더니 건너편으로 갔어요. 돌아오면 또 불 거예요."],
-    ["animals/riceball-cheek", 580, 52, 18.8, "주먹밥 햄스터", "주먹밥이 커요, 제 볼이 커요? 양손으로 재 봐도 모르겠어요."],
-    ["animals/hill-seat", 333, 53, 18.8, "접은 돗자리 오리", "돗자리를 베고 누웠는데 끝이 스르륵 풀려서 발이 번쩍 들렸어요."],
-    ["animals/bloom-loupe", 535, 84, 19.9, "꽃망울 고양이", "돋보기로 꽃망울을 봤더니 한쪽 눈이 온통 분홍이에요."],
+    ["animals/napkin-parasol", 517, 91, 18.7, "도시락 냅킨 생쥐", "냅킨 양산을 폈어요. 꽃잎 소나기는 못 막아도 기분은 내야죠."],
+    ["animals/tea-petal", 471, 80, 18.7, "찻잔 위 다람쥐", "찻잔에 뜬 꽃잎을 후 불었더니 건너편으로 갔어요. 돌아오면 또 불 거예요."],
+    ["animals/riceball-cheek", 590, 125, 18.8, "주먹밥 햄스터", "주먹밥이 커요, 제 볼이 커요? 양손으로 재 봐도 모르겠어요."],
+    ["animals/hill-seat", 322, 82, 18.8, "접은 돗자리 오리", "돗자리를 베고 누웠는데 끝이 스르륵 풀려서 발이 번쩍 들렸어요."],
+    ["animals/bloom-loupe", 486, 138, 19.9, "꽃망울 고양이", "돋보기로 꽃망울을 봤더니 한쪽 눈이 온통 분홍이에요."],
     ["animals/bento-fork", 509, 70, 19.4, "도시락 포크 고슴도치", "포크를 어디 뒀더라... 아, 등 가시 사이에 꽂혀 있었네요."],
-    ["animals/picnic-cloche", 412, 51, 18.7, "접시 덮개 흰담비", "덮개 안에 뭐가 있는지 궁금해서요. 코부터 살짝 넣어 보는 중이에요."],
+    ["animals/picnic-cloche", 410, 91, 18.7, "접시 덮개 흰담비", "덮개 안에 뭐가 있는지 궁금해서요. 코부터 살짝 넣어 보는 중이에요."],
     ["animals/hill-fan", 450, 111, 20.8, "벚꽃 부채 당나귀", "벚꽃 부채로 부쳤더니 꽃잎은 그대로고 제 앞머리만 날려요."],
-    ["animals/petal-press", 561, 71, 19.4, "꽃잎 아기 곰", "꽃잎을 끼워서 책을 꼭 닫았는데 귀끝이 끼었어요. 아야."],
-    ["animals/rind-smile", 447, 50, 18.7, "오렌지 껍질 거위", "오렌지 껍질을 부리 밑에 대 봤어요. 어때요, 활짝 웃는 것 같죠?"]
+    ["animals/petal-press", 575, 125, 19.4, "꽃잎 아기 곰", "꽃잎을 끼워서 책을 꼭 닫았는데 귀끝이 끼었어요. 아야."],
+    ["animals/rind-smile", 449, 76, 18.7, "오렌지 껍질 거위", "오렌지 껍질을 부리 밑에 대 봤어요. 어때요, 활짝 웃는 것 같죠?"]
   ]
 });

@@ -1971,6 +1971,9 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
         if (visible === goal) break;
       }
       const [[x, y]] = spots.splice(pick, 1);
+      // 고른 자리 바로 옆 후보(구경꾼 뒤 두 자리, 가까운 숨는 자리)는 빼서 찾을 손님 둘이 한 자리에 겹치지 않게 한다.
+      const nearSpots = spots.filter(([sx, sy]) => Math.hypot(sx - x, (sy - y) * 1.4) < 26);
+      if (spots.length - nearSpots.length >= 12) for (const s of nearSpots) spots.splice(spots.indexOf(s), 1);
       const charHeight = figureHeight(y) * sc.H / 400;
       const box = targetBox(def.id);
       const s = def.kind === 'char' ? charHeight / (box[3] - box[1]) : sc.W / 600 * (0.25 + 0.0007 * y);

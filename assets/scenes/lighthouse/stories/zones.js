@@ -106,7 +106,7 @@ for (const [zoneId, animal, x, y] of lighthouseVisitors) {
   lighthouseStoryZones.find(z => z.id === zoneId).objects.push({ art, x, y, size: (20 + y * .045) * .93 });
 }
 const lighthouseHideSpots = [
-  [56,271], [160,340], [193,255], [203,237],
+  [71,269], [160,340], [185,256], [185,234],
   [195,171], [233,190], [262,111], [304,186], [347,158], [362,188],
   [379,231], [418,233], [442,124], [478,223], [516,192], [549,150],
   // 무리 사이 자리: 밀도 보강 때 더함

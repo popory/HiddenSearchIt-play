@@ -88,14 +88,14 @@ function stagePackList() {
 function figureHeight(y) { return 20 + 0.045 * y; }
 function addLocalScenes(zones, voices, labels, additions) {
   for (const zone of zones) {
-    for (const [art, x, y, size, name, caption] of additions[zone.id] || []) {
+    for (const [art, x, y, size, name, caption, savedId] of additions[zone.id] || []) {
       const [kind, id] = art.split('/');
       if (kind === 'stories') {
         zone.events.push({ image: id, layout: { x, y, size }, caption });
         continue;
       }
       if (zone.scenery) {
-        zone.scenery.push([art, x - zone.x, y - zone.y, size / figureHeight(y)]);
+        zone.scenery.push([art, x - zone.x, y - zone.y, size / figureHeight(y), savedId]);
       } else {
         zone.objects.push({ art, x, y, size });
       }

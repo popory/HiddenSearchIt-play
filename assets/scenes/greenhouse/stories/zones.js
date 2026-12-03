@@ -12,7 +12,7 @@ const greenhouseStoryZones = [
       { art: 'animals/leaf-umbrella-vole', x: 33, y: 293, size: 27 },
       { art: 'animals/mitten-finch', x: 93, y: 326, size: 28 },
       { art: 'animals/coat-button-badger', x: 213, y: 290, size: 27 },
-      { art: 'animals/puddle-stamp-rabbit', x: 111, y: 242, size: 25 },
+      { art: 'animals/puddle-stamp-rabbit', x: 160, y: 184, size: 22.6 },
       { art: 'props/umbrella-stand', x: 51, y: 287, size: 25 },
       { art: 'props/boot-row', x: 117, y: 281, size: 16 },
     ],
@@ -117,7 +117,7 @@ const greenhouseHideSpots = [
   [129, 224], [153, 212], [204, 272], [231, 203], [246, 254], [297, 227],
   [342, 221], [318, 212], [276, 191], [363, 179], [249, 299], [282, 290],
   [336, 293], [360, 362], [426, 263], [471, 212], [510, 185], [546, 149],
-  [546, 206], [522, 257], [453, 272], [465, 248], [438, 362], [402, 332],
+  [546, 206], [522, 257], [453, 272], [465, 248], [427, 353], [402, 332],
 ];
 
 const greenhouseLabels = {
