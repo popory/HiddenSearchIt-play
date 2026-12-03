@@ -263,3 +263,37 @@ addLocalScenes(stagePacks['flower-market'].zones, stagePacks['flower-market'].vo
     ["animals/pedal-brush", 474, 190, 23.6, "페달 청소 솔 거북", "페달 닦는 솔인데요, 발바닥에 대면 간질간질해서 멈출 수가 없어요."]
   ]
 });
+
+replaceStageVisitors(stagePacks['flower-market'], {
+  'delivery': [
+    ["yard", "mushroom-reader", 43, 336, "bud-umbrella", 506, 93, 19, "꽃 우산 오리", "오늘은 꽃 한 송이 아래에서 장을 볼래요."],
+    ["yard", "map-reader", 156, 342, "watering-cap", 521, 162, 21, "모자 정원사 코끼리", "제 모자에 핀 꽃은 제가 직접 물을 줘요."],
+    ["ribbon-shop", "spoon-cheer", 314, 344, "mini-hedge", 480, 148, 22, "네모 화분 알파카", "네모 화분이랑 제 곱슬머리, 어느 쪽이 더 폭신해 보여요?"],
+    ["ribbon-shop", "berry-spines", 394, 390, "moss-pillow", 412, 357, 30, "이끼 베개 기니피그", "이 화분은 잠깐만 빌릴게요. 볼이 벌써 폭신해요."],
+    ["ribbon-shop", "scarecrow-pretend", 406, 315, "rose-tongs", 433, 347, 29, "장미 집게 하마", "가시는 찔리고 싶지 않아서 빵 집게를 빌려 왔어요."],
+    ["ribbon-shop", "juice-giggle", 455, 372, "basket-peek", 476, 372, 30, "꽃바구니 꼬리 레서판다", "바구니에서 삐져나온 줄기를 잡았는데 제 꼬리였어요."],
+    ["delivery", "jam-lick", 520, 352, "straw-trellis", 502, 355, 30, "새싹 사다리 병아리", "완두야, 이 사다리 타면 가장 높은 잎까지 갈 수 있어요."],
+    ["delivery", "straw-loop", 565, 388, "floral-socks", 526, 380, 30, "줄기 양말 염소", "오늘은 꽃대 발목도 따뜻하겠죠?"],
+    ["ribbon-shop", "daisy-sniff", 395, 302, "tag-fan", 426, 284, 27, "잎표 부채 사막여우", "잎사귀 표를 펼쳤더니 제 볼까지 시원해요."],
+    ["delivery", "butterfly-paw", 420, 186, "seed-scoop", 460, 238, 24, "씨앗 국자 두더지", "씨앗은 한 알인데 국자는 가장 큰 걸 골랐어요."],
+    ["delivery", "jam-salute", 453, 138, "lavender-braid", 486, 192, 23, "라벤더 귀 토끼", "귀에 라벤더를 땋았더니 고개를 돌릴 때마다 향긋해요."]
+  ],
+  'yard': [
+    ["yard", "wool-winder", 109, 386, "label-flip", 80, 366, 29, "거꾸로 꽃표 양", "그림대로 꽂았는데 뿌리가 하늘을 보고 있네요."],
+    ["yard", "audience-granny", 123, 279, "pollen-stache", 109, 315, 28, "꽃가루 수염 너구리", "이 노란 수염은 오늘 아침에 막 피었어요."],
+    ["yard", "pancake-chick", 148, 373, "pot-crown", 107, 374, 30, "토분 왕관 물개", "잠깐만요, 고개를 끄덕이면 왕관이 내려와요."],
+    ["yard", "painter-watch", 184, 313, "stem-ruler", 185, 304, 28, "꽃대 키재기 미어캣", "어제는 꽃대보다 컸는데 오늘은 까치발을 들어야 해요."],
+    ["yard", "stage-bow", 183, 373, "daisy-cuff", 207, 395, 31, "꽃단추 팔토시 고양이", "팔을 걷어도 데이지 단추는 꼭 보이게 할래요."],
+    ["yard", "reading-badger", 198, 350, "bulb-lunch", 206, 349, 29, "구근 도시락 돼지", "도시락처럼 쌌지만 봄에 심을 알뿌리예요."]
+  ],
+  'ribbon-shop': [
+    ["ribbon-shop", "horn-turtle", 238, 319, "spade-mirror", 214, 300, 27, "모종삽 거울 비버", "모종삽에 앞니가 두 개 다 비쳐요. 잘 닦였네요."],
+    ["ribbon-shop", "encore-bouquet", 261, 324, "petal-slipper", 255, 322, 29, "꽃잎 덧신 당나귀", "발에 꽃잎을 신었더니 걷는 곳마다 꽃길이에요."],
+    ["ribbon-shop", "cream-whisk", 255, 284, "raffia-mane", 287, 283, 27, "라피아 갈기 말", "어디까지가 갈기고 어디부터가 포장끈일까요?"],
+    ["ribbon-shop", "apple-dance", 288, 255, "sprout-pocket", 328, 284, 26, "주머니 새싹 웜뱃", "주머니에 뭘 넣었는지 싹이 먼저 알려 주네요."],
+    ["ribbon-shop", "lemon-squeeze", 335, 349, "posy-scale", 284, 359, 29, "꽃다발 저울 원숭이", "오른손 한 송이, 왼손 한 송이. 이제 저울이 맞나요?"],
+    ["ribbon-shop", "tea-sniffer", 371, 293, "cone-vase", 379, 303, 27, "종이 꽃병 펭귄", "손가락을 잠깐 빼면 꽃병이 또 누워 버려요."],
+    ["ribbon-shop", "twig-conductor", 390, 284, "pinwheel-petal", 399, 295, 26, "꽃잎 바람개비 강아지", "꽃 한 송이가 제 입김을 타고 빙글 돌아요."],
+    ["ribbon-shop", "scarf-dream", 421, 271, "bloom-buttons", 408, 242, 25, "꽃단추 고슴도치", "단추를 하나씩 채웠더니 배에 꽃길이 생겼어요."]
+  ]
+});

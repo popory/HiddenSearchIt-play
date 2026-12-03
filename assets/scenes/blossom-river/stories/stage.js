@@ -260,3 +260,37 @@ addLocalScenes(stagePacks['blossom-river'].zones, stagePacks['blossom-river'].vo
     ["animals/rind-smile", 449, 76, 18.7, "오렌지 껍질 거위", "오렌지 껍질을 부리 밑에 대 봤어요. 어때요, 활짝 웃는 것 같죠?"]
   ]
 });
+
+replaceStageVisitors(stagePacks['blossom-river'], {
+  'dock': [
+    ["dock", "cherry-scooter", 72, 271, "dumpling-scope", 71, 239, 25, "경단 망원경 너구리", "경단 구멍으로 보니까 강이 딱 한 입 크기예요."],
+    ["dock", "applauding-beaver", 126, 295, "pebble-slipper", 108, 263, 26, "돌 신발 오리", "돌을 주웠는데 주머니가 없어서요. 걸을 때마다 도각도각해요."],
+    ["dock", "daisy-sniff", 128, 203, "petal-beard", 130, 212, 24, "꽃잎 수염 물범", "한 장만 더 붙이면 선장님 수염이랑 똑같겠죠?"],
+    ["dock", "tablecloth-ghost", 145, 258, "mat-roll", 141, 255, 25, "돌돌 돗자리 양", "분명히 펴고 있었는데 왜 제 발부터 싸이는 걸까요?"],
+    ["dock", "kerchief-giggle", 172, 207, "reed-straw", 163, 237, 25, "갈대 빨대 기린", "목이랑 빨대 중에 어느 쪽이 더 긴지 재고 있어요."],
+    ["dock", "cake-face", 65, 305, "knot-tail", 72, 314, 28, "꼬리 매듭 원숭이", "배는 아직 안 묶었는데 제 꼬리는 단단히 묶였어요."],
+    ["dock", "jam-salute", 140, 191, "lunch-lid", 169, 198, 24, "도시락 배 비버", "도시락 뚜껑 배에 반찬부터 태울까요?"],
+    ["river", "scarf-dream", 208, 157, "cherry-earring", 194, 196, 23, "체리 귀걸이 염소", "고개를 돌릴 때마다 귀에서 간식 냄새가 나요."],
+    ["dock", "scarecrow-pretend", 136, 319, "ripple-hoop", 136, 314, 28, "물결 지휘자 펭귄", "물결이 이렇게 동그랬어요. 제 날개 끝을 보세요!"]
+  ],
+  'river': [
+    ["river", "saucer-bow", 254, 145, "pocket-paddle", 209, 170, 22, "주머니 노 돼지", "큰 노를 놓고 와도 괜찮아요. 주머니에 한 자루 더 있어요."],
+    ["river", "dish-hedgehog", 278, 119, "sandal-ferry", 256, 147, 21, "나막신 선장 두더지", "꽃잎 손님, 어느 나루에서 내리실래요?"],
+    ["river", "tea-fox", 293, 129, "cork-tower", 275, 133, 20, "마개 탑 강아지", "코끝이 간질간질해도 마개 하나만 더 올릴래요."],
+    ["river", "sideways-book", 320, 108, "twig-baton", 310, 107, 20, "꽃가지 지휘자 판다", "바람아, 제 꽃가지가 내려가면 살살 불어 주세요."],
+    ["river", "apron-yawn", 322, 93, "bento-bridge", 341, 83, 18, "주먹밥 다리 햄스터", "주먹밥 사이 다리예요. 건너기 전에 한입 먹어도 될까요?"],
+    ["hill", "barrow-nap", 394, 92, "bell-bib", 389, 102, 20, "방울 조끼 코알라", "가만히 있으면 되는데 방울 소리가 자꾸 궁금해요."],
+    ["hill", "berry-offer", 466, 145, "petal-stencil", 466, 129, 20, "꽃잎 액자 사슴", "여기 서 보세요. 누구든 벚꽃 한 송이가 돼요."]
+  ],
+  'hill': [
+    ["river", "butterfly-kitten", 364, 351, "bean-crew", 383, 319, 29, "콩깍지 선장 기니피그", "콩 선원 여러분, 꼬투리호가 곧 출발해요!"],
+    ["river", "bow-robin", 371, 379, "cup-stack", 372, 374, 30, "찻잔 탑 알파카", "턱을 잠깐 올렸는데 잔들이 제 키랑 꼭 맞아요."],
+    ["river", "bubble-blower", 408, 314, "wind-sleeve", 404, 343, 29, "바람 소매 라쿤", "이쪽 팔만 힘이 세 보이죠? 소매에 바람이 들었어요."],
+    ["hill", "hammock-stand-nap", 460, 318, "reed-flute", 431, 354, 30, "갈대 피리 하마", "한 소절만 더 불게요. 코에 붙은 꽃잎이 먼저 떨리네요."],
+    ["hill", "encore-bouquet", 523, 308, "spring-flag", 457, 318, 28, "손수건 깃발 당나귀", "노에 손수건을 달았더니 바람이 먼저 인사해요."],
+    ["hill", "dough-knead", 531, 339, "snack-compass", 478, 370, 30, "과자 나침반 말", "과자 나침반이 자꾸 도시락 쪽을 가리켜요."],
+    ["hill", "knitting-mouse", 539, 357, "basket-latch", 510, 341, 29, "바구니 걸쇠 병아리", "바구니한테 인사했더니 제 소매도 따라왔어요."],
+    ["hill", "cream-whisk", 545, 342, "sakura-fan", 540, 354, 29, "꽃잎 부채 코끼리", "귀 하나 부치는 데 꽃잎 한 장이면 충분할까요?"],
+    ["hill", "cupcake-mole", 566, 348, "ribbon-wave", 575, 327, 28, "물결 리본 카피바라", "강물 따라 리본도 살랑살랑, 저도 살랑살랑해요."]
+  ]
+});

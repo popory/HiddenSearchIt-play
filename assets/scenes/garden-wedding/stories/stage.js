@@ -260,3 +260,37 @@ addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].
     ["animals/ribbon-toes", 455, 169, 22, "춤 신발 리본 사슴", "춤 신발 리본이 너무 길어서요. 방금 제 발로 밟았는데 못 본 척해 주세요."]
   ]
 });
+
+replaceStageVisitors(stagePacks['garden-wedding'], {
+  'tent': [
+    ["tent", "milk-pour", 30, 204, "basket-echo", 34, 223, 24, "바구니 메아리 양", "다 뿌렸는데도 바구니 안에서 꽃잎 소리가 나는 것 같아요."],
+    ["tent", "crate-pusher", 101, 244, "frosting-freckle", 49, 257, 25, "크림 주근깨 돼지", "어쩐지 인사할 때마다 달콤한 냄새가 났어요."],
+    ["tent", "spoon-cheer", 172, 205, "toe-chair", 131, 204, 23, "까치발 하객 기린", "발판 위에서 까치발까지 들면 신랑이 보이겠죠?"],
+    ["tent", "kneeling-server", 80, 286, "ring-siesta", 41, 288, 27, "쿠션 낮잠 물범", "반지는 잘 지키고 있어요. 턱만 잠깐 올려 둘게요."],
+    ["tent", "horn-turtle", 79, 316, "finger-frame", 104, 306, 28, "액자 사진사 원숭이", "찰칵! 손님을 찍으려 했는데 액자 안엔 제 얼굴만 있네요."],
+    ["aisle", "twig-conductor", 153, 323, "berry-toast", 115, 365, 29, "딸기 건배 생쥐", "제 잔에는 딸기가 먼저 건배하러 나왔어요."],
+    ["tent", "tea-fan", 46, 161, "bouquet-catch", 62, 171, 22, "부케 포수 비버", "부케가 어디로 날아와도 이 장갑이면 받아요."]
+  ],
+  'party': [
+    ["tent", "ear-cup", 61, 172, "wing-bow", 540, 183, 22, "날개 넥타이 펭귄", "날갯짓은 넥타이가 맡고, 저는 박수를 칠게요."],
+    ["party", "flag-wave", 458, 196, "satin-spats", 450, 197, 23, "구두 거울 토끼", "구두가 반짝이길래 봤더니 제 귀가 한 쌍 더 있어요."],
+    ["party", "dough-knead", 473, 204, "rose-salute", 506, 162, 22, "귀 인사 알파카", "두 앞발에는 꽃이 있으니 귀로 대신 인사할게요."],
+    ["party", "jam-salute", 503, 212, "corsage-clap", 493, 206, 23, "꽃팔찌 박수 판다", "짝짝! 꽃팔찌가 먼저 박수를 쳐 버렸어요."],
+    ["party", "butterfly-kitten", 545, 183, "petit-stack", 577, 198, 23, "케이크 탑 하마", "코에 잠깐 올렸을 뿐인데 케이크가 모자보다 높아요."],
+    ["party", "pear-polish", 487, 244, "chair-tassel", 500, 248, 25, "장식 술 사자", "의자 장식 술이 제 꼬리 끝이랑 꼭 닮았어요."],
+    ["party", "apple-bonk", 518, 300, "velvet-pouch", 507, 295, 27, "과자 반지 다람쥐", "동그랗고 반짝여서 꺼냈는데 간식 반지였어요."],
+    ["party", "daisy-sniff", 454, 328, "fan-peek", 466, 324, 28, "부채 엿보기 오소리", "부채를 다 펴도 이 꽃구멍으로 식이 보여요."],
+    ["party", "needle-thread", 515, 340, "bow-hem", 517, 350, 29, "드레스 인사 병아리 자매", "같이 인사하기로 했는데 우리 또 다른 쪽을 봤어요."]
+  ],
+  'aisle': [
+    ["aisle", "page-turn", 244, 186, "pearl-count", 238, 224, 24, "진주 세기 오리", "하나, 둘, 셋… 어머, 방금 건 제 단추였어요."],
+    ["aisle", "icing-taste", 285, 223, "confetti-cone", 298, 207, 23, "꽃종이 구두 사슴", "꽃종이가 구두에 먼저 도착했네요. 발끝으로 살살 뿌릴까요?"],
+    ["aisle", "stage-bow", 306, 236, "napkin-swan", 313, 241, 25, "냅킨 인사 백조", "반가워서 인사했는데 아주 얌전한 냅킨 손님이네요."],
+    ["aisle", "encore-bouquet", 205, 292, "lace-mitten", 244, 277, 26, "레이스 장갑 햄스터", "두 앞발이 다 들어가서 박수는 장갑 안에서 칠게요."],
+    ["aisle", "cake-face", 194, 313, "ribbon-train", 233, 320, 28, "예복 자락 여우원숭이", "뒤쪽 자락도 잘 보이게 제가 들고 걸을래요."],
+    ["aisle", "melon-measure", 302, 328, "rose-monocle", 292, 332, 29, "장미 외안경 당나귀", "한쪽 눈으로 보면 장미 정원이 더 장미 같아요."],
+    ["aisle", "mushroom-reader", 175, 343, "cake-parasol", 230, 367, 30, "설탕 우산 코알라", "설탕 우산이니까 햇살만 살짝 가릴게요."],
+    ["aisle", "back-stretch", 389, 359, "silk-bubble", 326, 384, 31, "비단 소매 기니피그", "소매가 이렇게 빵빵한데 속엔 바람만 들었어요."],
+    ["tent", "applauding-beaver", 194, 162, "vow-scroll", 268, 180, 22, "긴 두루마리 수달", "끝까지 읽으려면 발끝에서 한 번 더 말아야겠어요."]
+  ]
+});

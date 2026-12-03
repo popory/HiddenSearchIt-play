@@ -259,3 +259,35 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
     ["animals/basket-tassel", 158, 305, 17, "바구니 장식 술 족제비", "장식 술을 빗는 김에 제 꼬리도 같은 방향으로 가지런히 놓았어요."]
   ]
 });
+
+replaceStageVisitors(stagePacks['sunflower-balloons'], {
+  'launch': [
+    ["launch", "horn-turtle", 30, 320, "tiptoe-balloon", 53, 346, 29, "발끝 풍선 돼지", "풍선이 저를 드는 건지 제가 까치발을 드는 건지 모르겠어요."],
+    ["launch", "knitting-mouse", 55, 370, "tilting-brim", 76, 197, 19, "기우뚱 밀짚모자 염소", "모자에 꽃을 한 송이만 꽂았는데 고개가 저절로 기울어요."],
+    ["launch", "saucer-bow", 110, 341, "sack-squat", 95, 327, 24, "모래주머니 씨름 기니피그", "모래주머니를 일으키려다 제가 먼저 앉았어요."],
+    ["launch", "cup-catch", 124, 361, "spinner-dash", 124, 178, 22, "달리는 바람개비 너구리", "제가 멈춰도 바람개비는 조금 더 달려요."],
+    ["launch", "leaf-lens", 194, 338, "sun-turn", 169, 324, 28, "해바라기 따라잡기 기린", "해바라기가 도는 만큼만 고개를 돌려 볼래요."],
+    ["launch", "berry-offer", 204, 354, "seed-abacus", 203, 350, 29, "씨앗 주판 비버", "씨앗을 세다가 간식 생각이 나서 자꾸 처음부터 세요."],
+    ["launch", "kneeling-server", 202, 312, "basket-weave", 206, 314, 27, "바구니 꼬리 원숭이", "바구니가 왜 따라오나 했더니 제 꼬리까지 엮었어요."],
+    ["launch", "sketching-owl", 178, 385, "melon-visor", 41, 177, 18, "수박 모자 하마", "수박을 다 먹었더니 제 머리에 꼭 맞는 그늘이 남았어요."],
+    ["launch", "carrot-magician", 230, 378, "stalk-mic", 130, 332, 29, "꽃대 가수 오리", "꽃대 마이크로 열기구 출발 노래를 불러 드릴게요."],
+    ["sky", "daisy-sniff", 267, 197, "brim-lasso", 188, 383, 25, "밀짚 고리 양", "밀짚 한 올이 풀렸는데 제 발이 먼저 고리를 찾았어요."],
+    ["launch", "needle-thread", 148, 262, "silk-patch", 41, 159, 17, "열기구 망토 당나귀", "열기구 천 한 조각이면 제 등에도 축제가 열려요."],
+    ["field", "apple-bonk", 448, 382, "ribbon-altimeter", 143, 207, 20, "높이 리본 펭귄", "리본이 제 키를 넘으면 그 위는 올려다보며 잴게요."],
+    ["field", "barrow-nap", 532, 310, "seed-tweezers", 131, 297, 24, "씨앗 집게 두더지", "집게 끝을 잘 보세요. 가장 작은 씨 한 알이에요."],
+    ["launch", "florist-otter", 246, 310, "bloom-clock", 237, 312, 28, "해바라기 시계 사슴", "잎 바늘이 딱 간식 시간을 가리키고 있어요."],
+    ["launch", "encore-bouquet", 155, 364, "sun-sip", 137, 362, 30, "커다란 음료 병아리", "컵이 커서 한 모금 마시면 제 부리가 안 보여요."],
+    ["launch", "cake-face", 37, 195, "bandana-sail", 38, 202, 23, "손수건 돛 강아지", "손수건 귀퉁이를 잡으니까 저도 작은 돛이 생겼어요."],
+    ["launch", "stage-bow", 58, 204, "dew-lens", 62, 197, 23, "이슬 돋보기 레서판다", "이슬 한 방울 속에 해바라기가 한 송이 더 있어요."],
+    ["launch", "balloon-hedgehog", 60, 186, "petal-propeller", 82, 191, 23, "꽃잎 프로펠러 토끼", "귀를 살짝 움직이면 모자 위 꽃잎이 돌아가요."],
+    ["launch", "fork-juggle", 142, 204, "rope-eight", 116, 213, 24, "매듭 안경 말", "매듭 연습하다가 제 눈에 꼭 맞는 안경이 생겼어요."],
+    ["launch", "shy-napkin", 70, 163, "field-postcard", 113, 159, 19, "꽃 엽서 알파카", "엽서 가운데로 얼굴을 쏙! 오늘은 제가 해바라기예요."],
+    ["launch", "lemon-squeeze", 106, 168, "shade-toes", 102, 177, 22, "발끝 그늘 물개", "잎 한 장으로 발가락 그늘은 충분해요."],
+    ["launch", "crate-pusher", 232, 292, "seed-maraca", 80, 166, 22, "씨앗 마라카스 카피바라", "씨앗 박을 흔들면 작은 열기구도 박자에 맞춰 흔들려요."],
+    ["launch", "sideways-book", 249, 297, "puff-bellows", 65, 171, 18, "작은 풀무 웜뱃", "작은 풀무를 꾹 누를 때마다 제 풍선이 한 입씩 커져요."]
+  ],
+  'field': [
+    ["field", "strap-knot", 372, 264, "snack-basket", 383, 279, 24, "토마토 승객 햄스터", "토마토 손님, 빵 바구니는 도착한 다음에 드세요."],
+    ["field", "flower-nap", 558, 214, "pocket-breeze", 552, 212, 24, "주머니 바람 코알라", "주머니 부채라서 턱밑부터 살살 시원해져요."]
+  ]
+});
