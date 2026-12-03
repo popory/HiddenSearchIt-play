@@ -203,7 +203,7 @@ function loadPicture(url) {
     im.src = url;
   });
 }
-const sceneImageVersions = { picnic: '?v=picnic-1202-gpt', greenhouse: '?v=greenhouse-1202-soft' };
+const sceneImageVersions = { picnic: '?v=picnic-1202-gpt', lighthouse: '?v=lighthouse-1203-r58', greenhouse: '?v=greenhouse-1202-soft' };
 for (const pack of stagePackList()) if (pack.version) sceneImageVersions[pack.id] = pack.version;
 /* 원화와 정원 장식을 한 번 합성해 가림 레이어와 돋보기가 같은 그림을 사용한다. */
 async function loadSceneBackdrop(id, base) {

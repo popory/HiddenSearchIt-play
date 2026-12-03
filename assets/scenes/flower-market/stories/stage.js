@@ -42,7 +42,7 @@ registerStage({
     ['orange-peel', 534, 95], ['tea-fan', 157, 317], ['reading-badger', 198, 350], ['tea-sniffer', 371, 293], ['rose-strainer', 357, 349], ['scarecrow-pretend', 406, 315],
     ['butterfly-kitten', 197, 376], ['icing-taste', 450, 304], ['apple-dance', 288, 255], ['leaf-lens', 426, 384], ['fiddler', 89, 271], ['horn-turtle', 238, 319],
     ['rose-postmouse', 244, 260], ['apron-yawn', 207, 327], ['applauding-beaver', 233, 344], ['tart-pride', 63, 294], ['pear-polish', 185, 388], ['audience-granny', 123, 279],
-    ['shoulder-ride', 439, 133], ['sketching-owl', 410, 280], ['scarf-dream', 421, 271], ['mushroom-reader', 43, 336], ['tray-balance', 461, 205], ['florist-otter', 517, 60],
+    ['shoulder-ride', 439, 133], ['hammock-stand-nap', 525, 310], ['scarf-dream', 421, 271], ['mushroom-reader', 43, 336], ['tray-balance', 461, 205], ['florist-otter', 517, 60],
     ['sugar-swim', 362, 352], ['spoon-cheer', 314, 344], ['tea-fox', 166, 383], ['bubble-blower', 470, 125], ['berry-spines', 394, 390], ['kite-tangle', 198, 292],
     ['race-fawn', 260, 371], ['bow-robin', 367, 389], ['strap-knot', 372, 367], ['cherry-scooter', 451, 221], ['tablecloth-ghost', 31, 291], ['wool-winder', 109, 386],
     ['triangle-player', 539, 57], ['napkin-rabbit', 426, 160], ['saucer-bow', 36, 313], ['encore-bouquet', 261, 324], ['knitting-mouse', 340, 375], ['page-turn', 140, 294],

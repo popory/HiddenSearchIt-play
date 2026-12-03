@@ -34,7 +34,7 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['berry-spines', 268, 296], ['daisy-sniff', 506, 282], ['kite-tangle', 262, 336], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 558, 214], ['bow-robin', 462, 378], ['map-reader', 166, 176], ['icing-taste', 40, 180], ['applauding-beaver', 230, 350],
+    ['berry-spines', 268, 296], ['daisy-sniff', 506, 282], ['kite-tangle', 262, 336], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 558, 214], ['bow-robin', 462, 378], ['map-reader', 166, 176], ['hammock-stand-nap', 32, 168], ['applauding-beaver', 230, 350],
     ['reading-badger', 372, 200], ['audience-granny', 475, 340], ['clap-squirrels', 404, 394], ['book-peek', 498, 252], ['lemon-squeeze', 106, 168], ['tea-fox', 126, 258],
     ['saucer-bow', 110, 341], ['carrot-magician', 230, 378], ['sugar-swim', 426, 314], ['fiddler', 34, 350], ['daisy-sniff', 267, 197], ['butterfly-paw', 375, 255],
     ['apron-yawn', 418, 389], ['pancake-chick', 126, 345], ['tablecloth-ghost', 494, 268], ['icing-taste', 446, 388], ['knitting-mouse', 55, 370], ['stage-bow', 58, 204],

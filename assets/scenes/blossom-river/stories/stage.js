@@ -35,7 +35,7 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['balloon-hedgehog', 400, 82], ['twig-conductor', 590, 166],
+    ['balloon-hedgehog', 400, 82], ['hammock-stand-nap', 460, 318],
     ['butterfly-paw', 54, 164], ['tray-balance', 164, 310], ['fork-juggle', 325, 126], ['cherry-scooter', 72, 271], ['needle-thread', 164, 345], ['painter-watch', 115, 323],
     ['tea-sniffer', 114, 181], ['dish-hedgehog', 278, 119], ['reading-badger', 159, 262], ['kerchief-giggle', 172, 207], ['knitting-mouse', 539, 357], ['shy-napkin', 379, 151],
     ['leaf-lens', 198, 235], ['dough-knead', 531, 339], ['fruit-tally', 328, 337], ['audience-granny', 385, 71], ['lemon-squeeze', 74, 319], ['triangle-player', 552, 325],

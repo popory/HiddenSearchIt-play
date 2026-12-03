@@ -277,3 +277,12 @@ Object.assign(picnicPropLines, {
   'orchard-barrow': '사과 하나가 바퀴 앞을 막고 버텨요. 수레에서 내리기 싫은가 봐요.',
   'bird-feeder': '모이 대신 작은 쿠키가 놓였어요. 참새들 사이에 소문이 쫙 났대요.',
 });
+
+/* R58·R59(2026-12-03): 찻잔 화분은 꽃 찻집 광장(zones.js), 해먹 받침대 낮잠 토끼는 새 스테이지 4곳 crowd 에 있다 */
+Object.assign(picnicNeighborLabels, {
+  'props/teacup-planter': '큰 찻잔 화분', 'animals/hammock-stand-nap': '해먹 받침대에서 낮잠 자는 토끼',
+});
+Object.assign(picnicPropLines, {
+  'teacup-planter': '찻잔에 딸기를 심었더니 받침에 흙 쿠키가 따라 나왔어요. 먹는 쿠키는 아니에요!',
+});
+picnicBystanderLines['hammock-stand-nap'] = '나무가 없어서 해먹 다리를 챙겨 왔어요. 한쪽이 짧아 도토리를 괴었는데, 도토리가 빠지면 저도 같이 굴러요… 쿨쿨.';

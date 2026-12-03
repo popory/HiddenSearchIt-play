@@ -15,7 +15,7 @@ const picnicStoryZones = [
     x: 225, y: 185,
     scenery: [
       // R56 돌 광장·찻집 소품(2026-12-03): 광장 바닥 빈자리에 둔다
-      ['props/stone-birdbath', 30, -10, 13], ['props/herb-crate', 5, -120, 11], ['props/cushion-basket', 105, -40, 12], ['props/milk-churn', 65, -133, 12],
+      ['props/stone-birdbath', 30, -10, 13], ['props/herb-crate', 5, -120, 11], ['props/cushion-basket', 105, -40, 12], ['props/milk-churn', 65, -133, 12], ['props/teacup-planter', 40, -93, 13],
       ['props/pie-box', 279, -84, 20, 'props/pie-box@227,-98'],
       ['props/honey-jars', 188, -91, 17],
       ['props/tea-table', 94, -20, 40],

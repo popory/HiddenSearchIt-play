@@ -28,7 +28,7 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. R57 겨울 구경꾼으로 일부를 바꿨고, 남은 피크닉 구경꾼도 겨울 그림이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['rocking-chair', 552, 253, 18.9], ['orange-basket', 369, 286, 13.9], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
+    ['rocking-chair', 552, 253, 18.9], ['bath-pail-stack', 369, 286, 15], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
     ['firewood-pile', 445, 364, 20, 1], ['bamboo-screen', 362, 140, 15, 1], ['kettle-brazier', 314, 285, 17, 1], ['firewood-pile', 218, 309, 18.5, 1],
     ['orange-basket', 494, 340, 15.1, 1], ['cocoa-pot', 396, 307, 12.3], ['snowy-pine-pot', 418, 376, 19, 1], ['slipper-rack', 120, 328, 17],
     ['lodge-lantern', 451, 249, 15, 1], ['towel-hamper', 300, 369, 15.7, 1], ['knitting-hamper', 288, 82, 9.6], ['snowy-logs', 366, 350, 14.2, 1],
@@ -141,6 +141,7 @@ registerStage({
     propSize: { 'rocking-chair': 16, 'spa-tub': 15, 'orange-basket': 12 },
   },
   labels: {
+    'props/bath-pail-stack': '목욕 바가지 통 탑',
     'props/stone-lantern-snow': '눈 쌓인 석등', 'props/slipper-rack': '슬리퍼 선반', 'props/milk-bottle-crate': '목욕 뒤 우유병 상자', 'props/bamboo-screen': '대나무 가림막',
     'props/snowy-pine-pot': '눈 소나무 화분', 'props/kettle-brazier': '무쇠 주전자 화로', 'props/snow-monkey-stone': '눈 원숭이 돌 조각',
     'animals/towel-pagoda': '수건 탑 코알라', 'animals/citrus-regatta': '귤껍질 돛배 비버', 'animals/milk-whiskers': '우유 콧수염 강아지', 'animals/slipper-swap': '짝짝이 신발 너구리',
@@ -225,6 +226,7 @@ registerStage({
     'cocoa-mustache-squirrel': '보세요, 멋진 콧수염이죠? 한 모금 더 마시면 턱수염도 생길 거예요.',
   },
   propLines: {
+    'bath-pail-stack': '맨 위 바가지에 고무 오리가 먼저 들어앉았어요. 거품까지 챙긴 걸 보니 오늘 제일 일찍 온 손님이에요.',
     'stone-lantern-snow': '석등 지붕에 쌓인 눈이 털모자처럼 보여요. 석등도 따뜻하게 차려입었어요.',
     'slipper-rack': '슬리퍼 한 짝만 거꾸로 꽂혀 있어요. 누가 한 발로 들어갔나 봐요.',
     'milk-bottle-crate': '우유병 하나에 김이 서려 안경 쓴 것처럼 보여요. 온천에 다녀온 병이래요.',

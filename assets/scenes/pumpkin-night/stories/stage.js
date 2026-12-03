@@ -34,7 +34,7 @@ registerStage({
     ['cobweb-chair', 314, 146, 16], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candle-crate', 126, 392, 16, 1],
     ['costume-rack', 483, 330, 23.3, 1], ['lantern-fence', 398, 337, 15, 1], ['hay-ghost', 518, 365, 16], ['treat-hamper', 199, 189, 11.8],
     ['mask-chest', 196, 292, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
-    ['sweet-jar-stack', 113, 337, 19.3, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
+    ['potion-shelf', 135, 355, 19, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
     ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 153, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 444, 296, 15.1],
     ['broom-stand', 433, 146, 12.5, 1], ['lantern-pole', 467, 78, 17.6], ['sweet-jar-stack', 270, 187, 15.2, 1], ['sweet-jar-stack', 379, 300, 18.3, 1],
     ['mask-chest', 437, 200, 12.9, 1],
@@ -144,6 +144,7 @@ registerStage({
     propSize: { 'costume-rack': 18, 'candy-jar': 12, 'pumpkin-string': 18 },
   },
   labels: {
+    'props/potion-shelf': '물약 병 선반',
     'props/cauldron': '작은 솥', 'props/candle-crate': '초 상자', 'props/cobweb-chair': '거미줄 의자', 'props/owl-perch': '부엉이 횃대',
     'props/pumpkin-barrow': '호박 실은 외바퀴 수레', 'props/hay-ghost': '이불 쓴 건초 인형', 'props/lantern-fence': '등불 울타리',
     'animals/costume-fox': '의상 가게 여우', 'animals/ghost-sheet-rabbit': '유령 천 토끼', 'animals/cape-backwards-mole': '망토 거꾸로 두더지',
@@ -196,6 +197,7 @@ registerStage({
     'lantern-pole-otter': '행진 맨 앞은 제 등불이에요. 나방 손님들이 저보다 행진을 더 열심히 해요.',
   },
   propLines: {
+    'potion-shelf': '병 하나에서 하트 거품이 퐁퐁 올라와요. 뚜껑을 닫아도 새어 나오는 걸 보니 꽤 진한가 봐요.',
     'cauldron': '솥 김이 유령 모양으로 피어올라 방긋 웃어요. 무서운 척은 영 못 해요.',
     'candle-crate': '초 하나에 촛농이 흘러 콧수염이 생겼어요. 제법 멋진 신사 초예요.',
     'cobweb-chair': '거미줄 한가운데 작은 리본이 매여 있어요. 거미가 꾸미기를 좋아하나 봐요.',
