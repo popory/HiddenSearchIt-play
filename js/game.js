@@ -81,8 +81,7 @@
     const wasFit = Math.abs(cam.z - minZ) < .0001;
     vw = canvas.clientWidth; vh = canvas.clientHeight;
     if (mode === 'play') {
-      const tray = $('#tray');
-      INSET_B = getComputedStyle(tray).display === 'grid' ? 14 : tray.offsetHeight + 28;
+      INSET_B = trayInset();
       INSET_T = Math.ceil($('#hud').getBoundingClientRect().bottom) + 10;
     }
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
@@ -421,8 +420,41 @@
     'plum-catch': '앞발을 벌리고 떨어지는 자두를 받아요.'
   };
   /* 고정 친구 목록 그림은 원래 캐릭터 그림을 줄여 쓰므로, 투명 여백을 잘라 정사각에 꽉 차게 보여 준다(옆으로 긴 그림이 작아 보이지 않게) */
-  function cropOnLoad(img) {
-    const crop = () => {
+  /* 목록 그림은 모자이크로 가려 둔다. 색과 몸집만 보이고, 찾으면 또렷한 그림으로 바뀐다(revealCard).
+     고정 친구 그림은 먼저 투명 여백을 자른 뒤 가린다. */
+  const MOSAIC_CELLS = 12;
+  function trayFace(img, crop, mosaic) {
+    const step = () => {
+      if (!img.naturalWidth || img.dataset.clear) return;
+      if (crop && !img.dataset.cropped) { cropNow(img); if (img.dataset.cropped) return; }
+      if (!mosaic) return;
+      const w = img.naturalWidth, h = img.naturalHeight, cw = MOSAIC_CELLS, ch = Math.max(1, Math.round(MOSAIC_CELLS * h / w));
+      // 한 번에 줄이면 칸 색이 한 점에서만 뽑혀 지저분해서, 4배 크기를 거쳐 두 번 줄인다
+      const mid = document.createElement('canvas'); mid.width = cw * 4; mid.height = ch * 4;
+      mid.getContext('2d').drawImage(img, 0, 0, mid.width, mid.height);
+      const small = document.createElement('canvas'); small.width = cw; small.height = ch;
+      const sg = small.getContext('2d', { willReadFrequently: true }); sg.drawImage(mid, 0, 0, cw, ch);
+      // 가장자리 칸이 반투명이면 색이 바래 보여서, 몸이 조금이라도 걸친 칸은 진하게 채운다(실루엣이 힌트가 된다)
+      try {
+        const px = sg.getImageData(0, 0, cw, ch), d = px.data;
+        for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 50 ? 255 : 0;
+        sg.putImageData(px, 0, 0);
+      } catch (err) {}
+      const k = Math.ceil(140 / Math.max(cw, ch)), out = document.createElement('canvas');
+      out.width = cw * k; out.height = ch * k;
+      const g = out.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, out.width, out.height);
+      img.dataset.clear = img.src;
+      try { img.src = out.toDataURL(); } catch (err) { delete img.dataset.clear; }
+    };
+    img.addEventListener('load', step);
+    if (img.complete) step();
+  }
+  function revealCard(card) {
+    const im = card?.querySelector('img.portrait');
+    if (im?.dataset.clear && im.src !== im.dataset.clear) { im.src = im.dataset.clear; card.classList.add('unveil'); }
+  }
+  function cropNow(img) {
+    {
       if (img.dataset.cropped || !img.naturalWidth) return;
       const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas');
       c.width = w; c.height = h;
@@ -438,8 +470,7 @@
       out.getContext('2d').drawImage(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1, (side - (x1 - x0)) / 2, (side - (y1 - y0)) / 2, x1 - x0 + 1, y1 - y0 + 1);
       img.dataset.cropped = '1';
       img.src = out.toDataURL();
-    };
-    if (img.complete) crop(); else img.addEventListener('load', crop, { once: true });
+    }
   }
   function buildTray() {
     const tray = $('#tray'); tray.innerHTML = '';
@@ -448,17 +479,59 @@
       if (t.touchPlace) card.appendChild(el('small', 'hide-tag', '소품 속'));
       if (t.bystander) card.classList.add('request-friend');
       const face = portrait(t.def, 'tray', 68, t.tray || localArt(scene.theme, 'ui/tray/' + t.id));
-      if (t.bystander) cropOnLoad(face);
+      trayFace(face, t.bystander, !t.found);
       card.appendChild(face);
       card.appendChild(el('div', 'nm', t.name));
+      card.addEventListener('mouseenter', () => showClue(t, 9000));
+      card.addEventListener('focus', () => showClue(t, 9000));
       if (st.request) {
         card.type = 'button';
         card.setAttribute('aria-label', t.name + ' · 생김새 보기');
-        card.addEventListener('click', () => t.found && yearReady(t) ? showYearEnding(t) : openNote(t.name, t.desc, t.touchPlace?.inside.src || t.ent.art?.src || card.querySelector('img').src));
+        // 찾기 전에는 쪽지에도 모자이크 그림과 생김새 힌트만 보여 준다
+        card.addEventListener('click', () => t.found && yearReady(t) ? showYearEnding(t)
+          : openNote(t.name, t.found ? t.desc : '생김새 힌트 · ' + clueText(t), t.found ? t.touchPlace?.inside.src || t.ent.art?.src || card.querySelector('img').src : card.querySelector('img').src));
       }
       tray.appendChild(card);
     }
     tray.scrollLeft = 0; tray.scrollTop = 0;
+    clueAt = 0; clueHold = 0; showClue(null);
+  }
+  /* 목록 위 "생김새 쪽지": 아직 못 찾은 친구의 외형 힌트를 몇 초마다 하나씩 돌려 보여 준다.
+     목록 그림에 손을 올리면 그 친구 힌트로 바로 바뀐다. */
+  let clueAt = 0, clueHold = 0, clueId = null;
+  function clueText(t) {
+    const d = (t.desc || '').replace(/\s*어딘가 속에 숨어 있어요.*$/, '').trim();
+    return d.split(/(?<=[.!?])\s+/)[0];
+  }
+  function showClue(t, hold) {
+    const box = $('#clue');
+    if (mode !== 'play' || !scene) { box.classList.add('hidden'); return; }
+    const left = scene.targets.filter(q => !q.found);
+    if (!t || t.found) t = left.length ? left[(left.findIndex(q => q.id === clueId) + 1) % left.length] : null;
+    document.querySelectorAll('#tray .card.clue-on').forEach(c => c.classList.remove('clue-on'));
+    if (!t) { clueId = null; box.classList.add('hidden'); syncTrayInset(); return; }
+    clueId = t.id; clueAt = performance.now(); if (hold) clueHold = clueAt + hold;
+    box.replaceChildren(el('small', null, '생김새 힌트'), el('b', null, t.name), el('span', null, clueText(t)));
+    box.classList.remove('hidden');
+    document.querySelector('#tray .card[data-id="' + t.id + '"]')?.classList.add('clue-on');
+    syncTrayInset();
+  }
+  setInterval(() => {
+    if (mode !== 'play' || !scene || $('#clue').classList.contains('hidden') || document.hidden) return;
+    const now = performance.now();
+    if (now > clueHold && now - clueAt > 5200) showClue(null);
+  }, 500);
+  /* 쪽지는 목록 바로 위(넓은 화면의 옆 목록이면 목록 아래)에 붙이고, 그만큼 그림판 아래 여백을 늘린다 */
+  function trayInset() {
+    const tray = $('#tray'), box = $('#clue'), grid = getComputedStyle(tray).display === 'grid';
+    const r = tray.getBoundingClientRect(), shown = !box.classList.contains('hidden');
+    box.classList.toggle('side', grid);
+    if (grid) { box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.bottom = ''; }
+    else { box.style.top = ''; box.style.bottom = Math.round(innerHeight - r.top + 8) + 'px'; }
+    return grid ? 14 : tray.offsetHeight + 28 + (shown ? box.offsetHeight + 8 : 0);
+  }
+  function syncTrayInset() {
+    if (mode === 'play' && trayInset() !== INSET_B) resize();
   }
   /* 목록이 옆으로 더 이어지면 그쪽 가장자리를 흐리게 해 밀어 볼 수 있음을 알린다 */
   function syncTrayEdges() {
@@ -739,7 +812,7 @@
       marks = []; confetti = []; hint = null; emotes = []; pokes = []; st.acorns = ACORNS; st.acornAt = performance.now(); hushBubble();
       buildTray();
       syncQuestButton();
-      $('#tray').classList.remove('hidden'); INSET_B = $('#tray').offsetHeight + 28; calcMinZ();
+      $('#tray').classList.remove('hidden'); INSET_B = trayInset(); calcMinZ();
       const title = $('#lvName');
       title.disabled = !req;
       title.replaceChildren(el('span', 'full-title', req ? req.title : th.name), el('span', 'short-title', '부탁'));
@@ -765,7 +838,7 @@
     mode = 'title'; camAnim = null; hint = null; marks = []; confetti = []; emotes = []; hushBubble();
     clearTimeout(toastTimer); $('#toast').classList.remove('show');
     syncMusic();
-    $('#hud').classList.add('hidden'); $('#tray').classList.add('hidden'); $('#result').classList.add('hidden'); $('#decor').classList.add('hidden');
+    $('#hud').classList.add('hidden'); $('#tray').classList.add('hidden'); $('#clue').classList.add('hidden'); $('#result').classList.add('hidden'); $('#decor').classList.add('hidden');
     $('#btnDone').classList.add('hidden');
     $('#title').classList.remove('hidden');
     document.body.classList.remove('picnic-play'); resize();
@@ -952,7 +1025,8 @@
     t.found = true; t.foundAt = performance.now();
     stopReading();
     sfx.found(); burst(sx, sy, 30, 5);
-    const card = document.querySelector('#tray .card[data-id="' + t.id + '"]'); if (card) card.classList.add('found');
+    const card = document.querySelector('#tray .card[data-id="' + t.id + '"]'); if (card) { card.classList.add('found'); revealCard(card); }
+    if (clueId === t.id || !clueId) showClue(null);
     const left = scene.targets.filter(q => !q.found).length;
     updateHud();
     const firstHere = st.request && !t.bystander && !growth().met[t.id];
