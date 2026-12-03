@@ -104,3 +104,21 @@ function addLocalScenes(zones, voices, labels, additions) {
     }
   }
 }
+
+// 검수한 피크닉 구경꾼 자리를 비우고 같은 수의 현지 친구를 지정한 구역에 놓는다.
+function replaceStageVisitors(pack, replacements) {
+  for (const [zoneId, rows] of Object.entries(replacements)) {
+    const zone = pack.zones.find(z => z.id === zoneId);
+    for (const [oldZone, oldKey, oldX, oldY, key, x, y, size, name, line] of rows) {
+      const previous = pack.zones.find(z => z.id === oldZone);
+      const index = previous.objects.findIndex(o => o.art === 'animals/' + oldKey && o.x === oldX && o.y === oldY);
+      if (index < 0) throw new Error('교체할 구경꾼을 찾지 못했습니다: ' + oldKey);
+      previous.objects.splice(index, 1);
+      const art = 'animals/' + key;
+      zone.objects.push({ art, x, y, size });
+      pack.labels[art] = name;
+      pack.voices[key] = line;
+      pack.sharedArt.set(art, pack.id);
+    }
+  }
+}

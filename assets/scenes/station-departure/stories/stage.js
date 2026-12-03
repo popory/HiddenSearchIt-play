@@ -260,3 +260,37 @@ addLocalScenes(stagePacks['station-departure'].zones, stagePacks['station-depart
     ["animals/cabin-slipper", 561, 54, 13, "침대칸 슬리퍼 한 짝 햄스터", "슬리퍼 한 짝이면 저한텐 카누예요. 침대칸 바닥을 노 저어 건너는 중이에요."]
   ]
 });
+
+replaceStageVisitors(stagePacks['station-departure'], {
+  'platform': [
+    ["platform", "berry-spines", 260, 240, "valise-heave", 254, 236, 25, "가방 드는 햄스터", "큼직한 여행 가방을 두 앞발로 들어 보지만 바닥을 떠나는 건 자기 뒷발이다."],
+    ["platform", "milk-pour", 273, 257, "bento-peek", 275, 268, 26, "도시락 엿보는 염소", "짝꿍 몰래 도시락 뚜껑을 들었는데 주먹밥 한 알이 뚜껑에 붙어 왔다."],
+    ["platform", "encore-bouquet", 321, 221, "float-ready", 323, 221, 24, "튜브 끼고 온 아기 물개", "바다에 도착하기도 전에 줄무늬 튜브에 끼어 지느러미가 짧아졌다."],
+    ["platform", "flag-wave", 365, 234, "sandwich-strap", 409, 306, 25, "샌드위치 들고 탄 비버", "샌드위치를 놓칠까 봐 도시락 가방 끈처럼 리본을 둘렀다."],
+    ["platform", "clap-squirrels", 370, 282, "apricot-nose", 325, 309, 27, "살구 냄새 맡는 아기 말", "도시락 속 살구를 세다가 동그란 콧구멍 앞에 두 알을 나란히 대 본다."],
+    ["platform", "tray-balance", 460, 226, "bottle-catch", 445, 235, 25, "물병 마개 잡는 펭귄", "물병을 열고 보니 마개가 밀짚모자 위에 모자 장식처럼 얹혀 있다."],
+    ["platform", "painter-watch", 520, 230, "pocket-crab", 538, 238, 25, "게 흉내 내는 수달", "도시락 집게 두 개를 집어 양손으로 바닷게 흉내를 낸다."],
+    ["platform", "butterfly-kitten", 540, 240, "platform-peas", 548, 212, 24, "완두콩 줄 세우는 오리", "도시락 완두콩을 줄 세우다 맨 앞 한 알을 부리에 숨긴다."],
+    ["platform", "tart-pride", 329, 309, "strap-skip", 298, 288, 27, "가방끈 넘는 강아지", "가방끈이 발에 걸리자 줄넘기처럼 한 발을 폴짝 든다."],
+    ["platform", "carrot-magician", 478, 261, "peach-parcel", 565, 237, 26, "복숭아 짐표 매는 기니피그", "소중한 도시락 복숭아 한 알에도 여행 가방과 똑같은 꽃무늬 짐표를 단다."],
+    ["platform", "tea-sniffer", 410, 266, "straw-brim", 424, 261, 26, "모자 챙에 낀 기린", "고개를 갸웃해도 밀짚모자가 꼼짝하지 않는다. 작은 뿔 두 개가 모자 구멍에 쏙 들어갔다."]
+  ],
+  'ticket-hall': [
+    ["ticket-hall", "back-stretch", 48, 377, "ticket-dash", 265, 300, 31, "표 물고 달리는 제비", "표를 부리에 물고 달리는데 날개로는 모자부터 꽉 잡는다."],
+    ["ticket-hall", "dough-knead", 82, 391, "route-unfold", 245, 351, 31, "시간표에 파묻힌 너구리", "시간표를 지도처럼 활짝 편 너구리가 색색의 노선을 따라가며 종이 위로 눈을 내민다."],
+    ["ticket-hall", "horn-turtle", 130, 364, "whistle-copy", 220, 351, 30, "역장 흉내 내는 병아리", "큰 호루라기를 불려고 볼을 부풀렸더니 역장 모자가 기울었다."],
+    ["ticket-hall", "fork-juggle", 203, 378, "tag-loop", 127, 393, 29, "꼬리표 단 레서판다", "여행 가방에 달려던 무늬표가 자기 줄무늬 꼬리에 매달렸다."],
+    ["ticket-hall", "pear-wobble", 270, 380, "cushion-squash", 262, 393, 31, "방석 누르는 아기 하마", "방석을 접으려고 꼭 끌어안았더니 양 끝이 볼 옆에서 빵처럼 부풀었다."],
+    ["platform", "butterfly-paw", 270, 306, "fare-fan", 172, 354, 30, "표로 부채질하는 여우원숭이", "접힌 표 다발을 부채처럼 펼쳐 부치다 자기 이마 털만 곤두섰다."],
+    ["platform", "cherry-scooter", 280, 292, "roll-pillow", 283, 318, 29, "수건 베개 만드는 알파카", "여행 수건을 돌돌 말아 베개를 만들었는데, 반대쪽 끝은 아직 제 목을 감싸고 있다."],
+    ["platform", "crate-pusher", 292, 273, "umbrella-crook", 239, 325, 28, "우산 손잡이에 놀란 오소리", "접은 우산의 오리 모양 손잡이에 먹이를 내민다."],
+    ["platform", "fiddler", 246, 234, "bag-nest", 310, 344, 31, "가방에 둥지 튼 메추라기", "짐가방 속 손수건을 둥지처럼 고르고 표를 품에 꼭 끼워 넣는다."]
+  ],
+  'train': [
+    ["platform", "sugar-swim", 302, 168, "hat-chase", 412, 204, 22, "모자 놓친 코알라", "한 손으로 기차에 인사하고, 다른 손으로 날아가던 밀짚모자 챙을 붙잡는다."],
+    ["platform", "pear-polish", 316, 179, "sea-telescope", 361, 212, 22, "바다 찾는 카피바라", "망원경을 끝까지 늘여 바다를 찾느라 짧은 앞발을 번쩍 들었다."],
+    ["platform", "balloon-hedgehog", 443, 191, "scarf-semaphore", 431, 168, 22, "목도리 신호원 아기 당나귀", "손 깃발을 들 때마다 목에 맨 같은 색 반다나도 같이 펄럭인다."],
+    ["platform", "scarecrow-pretend", 495, 209, "binocular-cups", 436, 210, 23, "종이컵 망원경 미어캣", "종이컵 두 개를 눈에 댔는데 한쪽 컵 바닥이 아직 막혀 있다."],
+    ["platform", "audience-granny", 573, 183, "shell-listen", 556, 192, 23, "조개에 귀 기울인 양", "바다 소리를 들으려고 조개를 댔더니 제 곱슬 귀털이 조개 안으로 삐져 들어간다."]
+  ]
+});

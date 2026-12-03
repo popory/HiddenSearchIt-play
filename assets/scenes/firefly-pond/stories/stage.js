@@ -263,3 +263,37 @@ addLocalScenes(stagePacks['firefly-pond'].zones, stagePacks['firefly-pond'].voic
     ["animals/night-kettle", 522, 89, 20.0, "달빛 찻주전자 아기 곰", "찻주전자를 기울였더니 뚜껑 안에 제 귀가 비쳤어요. 달빛 차에 귀가 떴어요."]
   ]
 });
+
+replaceStageVisitors(stagePacks['firefly-pond'], {
+  'lantern-path': [
+    ["lantern-path", "pancake-chick", 55, 145, "seed-snout", 76, 151, 21, "수박씨 겨루는 겨울잠쥐", "수박씨를 멀리 뱉으려다 볼만 수박처럼 부풀었다."],
+    ["lantern-path", "milk-pour", 75, 190, "fan-tamper", 99, 172, 22, "부채질하는 새끼 맥", "힘차게 부채질하다 자기 밀짚모자를 날렸다."],
+    ["lantern-path", "shoulder-ride", 105, 227, "wick-nod", 130, 196, 23, "졸음 등불 두더지", "졸던 두더지가 둥근 종이등을 베개처럼 꼭 끌어안았다."],
+    ["lantern-path", "flag-wave", 102, 234, "rind-slippers", 118, 218, 25, "수박신 아기 펭귄", "수박 껍질을 신발로 신고 미끄러지지 않으려 날개를 벌린다."],
+    ["lantern-path", "sugar-swim", 147, 263, "dumpling-count", 157, 250, 26, "경단 세는 얼룩송아지", "꼬치의 경단은 세고 볼 속에 숨긴 한 알은 쏙 뺐다."],
+    ["lantern-path", "lemon-squeeze", 121, 275, "sash-tangle", 158, 281, 27, "띠를 묶는 강아지", "유카타 띠를 예쁘게 묶다가 꼬리까지 한데 묶었다."],
+    ["lantern-path", "florist-otter", 150, 338, "melon-scoop", 165, 312, 28, "수박 뜨는 아기 판다", "수박을 동그랗게 뜨다 코 끝에도 빨간 공 하나를 얹었다."],
+    ["lantern-path", "jam-salute", 149, 363, "lantern-fringe", 174, 338, 29, "등술 고친 알파카", "작은 빗을 들고 등불의 술과 자기 앞머리를 똑같이 가지런히 빗으려 한다."],
+    ["lantern-path", "triangle-player", 106, 356, "sleeve-snack", 210, 360, 30, "소매 간식 기니피그", "양손이 빈 줄 알았는데 넓은 소매에서 콩과자가 우수수 나왔다."]
+  ],
+  'pond': [
+    ["lantern-path", "wool-loop", 201, 204, "net-ear-loop", 482, 328, 24, "잠자리채 토끼", "잠자리 대신 자기 귀 한쪽을 채에 담았다."],
+    ["lantern-path", "orange-peel", 168, 254, "reed-whistle", 223, 216, 24, "갈대피리 아기 염소", "피리를 불려다 갈대 끝 잎이 코를 간질였다."],
+    ["pond", "needle-thread", 340, 162, "lotus-cup", 260, 189, 23, "연잎잔 아기 오리", "이슬잔을 기울이자 물방울이 부리 위에 동그랗게 앉았다."],
+    ["pond", "scarf-dream", 344, 146, "float-paddle", 328, 152, 22, "노를 든 아기 비버", "노를 들고 보니 납작한 자기 꼬리하고 똑같이 생겼다."],
+    ["pond", "tea-sniffer", 330, 114, "tadpole-socks", 452, 326, 22, "올챙이 양말 수달", "한 짝을 거꾸로 신어 양말 꼬리가 앞으로 튀어나왔다."],
+    ["pond", "apron-yawn", 362, 170, "lily-post", 488, 306, 21, "연잎 편지 생쥐", "등에 멘 연잎 편지가 풀리지 않게 긴 꼬리로 한 번 더 걸었다."],
+    ["pond", "berry-offer", 382, 144, "bell-bubble", 344, 154, 21, "물방울 종 아기 물총새", "종을 울리려다 방울에 비친 부리와 눈이 마주쳤다."],
+    ["pond", "apple-bonk", 360, 111, "fan-froglet", 372, 159, 21, "부채 뒤 아기 개구리", "연잎 부채 뒤에 숨었는데 동그란 두 눈이 위로 나왔다."]
+  ],
+  'star-hill': [
+    ["star-hill", "tablecloth-ghost", 414, 120, "star-wish", 448, 89, 19, "두 손 모은 아기 사슴", "별에 소원을 빌었는데 코앞에서 반딧불이가 깜박였다."],
+    ["star-hill", "scarecrow-pretend", 495, 76, "map-flip", 506, 46, 19, "별책 든 너구리", "별자리를 맞춰 보려고 책보다 자기 고개를 더 기울였다."],
+    ["star-hill", "page-turn", 499, 57, "coil-whisker", 486, 87, 18, "연기 콧수염 아기 돼지", "손에 든 모기향에서 나온 연기가 코 밑에 콧수염 두 쪽을 만들었다."],
+    ["star-hill", "pear-polish", 524, 112, "moon-cookie", 528, 74, 18, "달과자 아기 친칠라", "한 입 베어 문 과자를 들어 하늘의 초승달에 맞춰 본다."],
+    ["star-hill", "reed-baton", 550, 78, "dew-lens", 545, 81, 18, "외눈안경 아기 두꺼비", "잎사귀 고리에 맺힌 이슬을 안경으로 써 한쪽 눈만 커졌다."],
+    ["star-hill", "sideways-book", 544, 122, "pillow-star", 460, 110, 19, "별베개 아기 양", "별을 세다 베개 끝 한 꼭짓점까지 함께 세고 잠들었다."],
+    ["star-hill", "balloon-hedgehog", 578, 129, "glow-button", 496, 58, 20, "단추 찾는 아기 족제비", "잠옷 단추를 채우려다 그 자리에 앉은 반딧불이를 발견했다."],
+    ["star-hill", "kerchief-giggle", 473, 56, "quill-comb", 511, 95, 20, "별핀을 꽂은 고슴도치", "별핀을 하나씩 꽂다 보니 등에 작은 별자리가 생겼다."]
+  ]
+});

@@ -259,3 +259,37 @@ addLocalScenes(stagePacks['harvest-fair'].zones, stagePacks['harvest-fair'].voic
     ["animals/medal-rub", 495, 163, 22.5, "동메달 여우", "동메달을 닦았더니 제 이가 비쳐요. 메달도 반짝, 이도 반짝!"]
   ]
 });
+
+replaceStageVisitors(stagePacks['harvest-fair'], {
+  'chestnut-woods': [
+    ["chestnut-woods", "pear-polish", 54, 204, "acorn-cupstack", 50, 203, 23, "도토리 잔 비버", "도토리 깍정이 잔을 쌓았더니 맨 위 잔이 코에 씌워졌어요."],
+    ["chestnut-woods", "harvest-rabbit", 86, 172, "maple-mask", 78, 183, 23, "단풍 가면 아기염소", "눈구멍을 낸 단풍잎으로 얼굴을 가렸는데 뿔 두 개가 훤히 보여요."],
+    ["chestnut-woods", "knitting-mouse", 130, 186, "burr-magnet", 104, 170, 22, "밤송이 꼬리 고양이", "꼬리로 밤송이를 쓸어 모으다가 밤송이 세 개를 줄줄이 달고 왔어요."],
+    ["chestnut-woods", "tart-pride", 110, 232, "yam-hug", 116, 188, 24, "고구마 씨름 두더지", "자기 키만 한 고구마를 번쩍 안아 들고 두 장화로 버텨요."],
+    ["chestnut-woods", "route-pointer", 134, 240, "maple-glider", 128, 236, 25, "단풍잎 글라이더 날다람쥐", "단풍잎을 글라이더처럼 펼쳤는데 발은 아직 땅에 꼭 붙어 있어요."],
+    ["chestnut-woods", "cake-face", 130, 284, "burdock-beard", 140, 275, 26, "우엉 수염 아기곰", "우엉 뿌리를 입 앞에 댔더니 턱보다 긴 수염이 생겼어요."],
+    ["chestnut-woods", "cream-whisk", 154, 304, "mushroom-brolly", 152, 266, 27, "버섯 양산 청개구리", "작은 버섯을 양산처럼 들었더니 한쪽 눈에만 그늘이 생겼어요."],
+    ["chestnut-woods", "sideways-book", 164, 320, "chestnut-castanet", 155, 315, 28, "밤송이 짝짝 멧돼지", "밤송이 두 쪽으로 짝짝 소리를 내려는데, 그 사이에 제 코가 쏙 들어갔어요."]
+  ],
+  'market-row': [
+    ["market-row", "tea-fox", 228, 168, "apple-stem", 227, 167, 22, "사과 꼭지 오목눈이", "사과 옆에서 꼭지와 잎을 머리에 얹고 볼을 한껏 부풀려요."],
+    ["market-row", "tart-mouse", 247, 208, "jam-cuff", 247, 181, 23, "잼 병 소매 라쿤", "빈 잼 병에서 앞발이 안 빠져 새 벙어리장갑인 척해요."],
+    ["market-row", "twig-conductor", 262, 205, "pear-scarf", 261, 206, 24, "배 목도리 판다", "배가 추울까 봐 목도리를 감다가 자기 목과 배를 함께 감아 버렸어요."],
+    ["market-row", "crate-pusher", 248, 226, "corn-comb", 249, 225, 24, "옥수수수염 빗질 알파카", "옥수수수염을 빗어 자기 앞머리와 똑같은 가르마를 만들어요."],
+    ["market-row", "painter-watch", 302, 198, "pretzel-tail", 282, 255, 25, "프레첼 꼬리 족제비", "프레첼을 꼬리에 끼우고 두 손이 빈 채로 장을 봐요."],
+    ["market-row", "cup-catch", 305, 319, "cider-foam", 322, 268, 26, "사과즙 수염 바다표범", "사과즙을 한 모금 마셨더니 윗입술에 하얀 거품 콧수염이 생겼어요."],
+    ["market-row", "stage-bow", 319, 335, "squash-phone", 315, 295, 27, "단호박 전화 아기양", "굽은 호박을 전화기처럼 귀에 대고 대답을 기다려요."],
+    ["market-row", "cherry-scooter", 394, 324, "rollup-pie", 344, 302, 28, "말린 파이 반죽 수달", "파이 반죽을 밀다가 앞치마 끝까지 함께 말아 넣었어요."],
+    ["market-row", "fork-juggle", 250, 340, "walnut-purse", 315, 336, 29, "호두 지갑 병아리", "호두 껍데기 지갑을 열었는데 안에서 호두 알 한 알만 나와요."]
+  ],
+  'weigh-stage': [
+    ["weigh-stage", "scarecrow-pretend", 498, 108, "rosette-back", 465, 91, 19, "등 뒤 일등 리본 사슴", "리본을 달아 주려다 자기 꼬리에 달린 줄 모르고 가슴을 찾아봐요."],
+    ["weigh-stage", "applauding-beaver", 558, 128, "scale-beans", 514, 98, 19, "강낭콩 추 햄스터", "강낭콩으로 무게를 재다 볼주머니에 한 알을 비축해 두었어요."],
+    ["weigh-stage", "tea-sniffer", 536, 158, "ribbon-measure", 554, 102, 19, "호박 둘레 리본 거북", "호박의 허리둘레를 재던 리본이 자기 등딱지까지 한 바퀴 감쌌어요."],
+    ["weigh-stage", "hamper-cat", 442, 152, "gourd-trumpet", 470, 116, 20, "조롱박 나팔 오리", "조롱박을 불었더니 나팔 끝 호박씨 한 알이 부리 위로 돌아왔어요."],
+    ["weigh-stage", "butterfly-paw", 472, 172, "beanbag-cushion", 493, 132, 20, "콩주머니 방석 코기", "콩주머니에 털썩 앉으니 뒷발바닥이 관객 쪽으로 나란히 인사해요."],
+    ["weigh-stage", "ribbon-tug", 526, 168, "rake-applause", 525, 131, 20, "갈퀴 박수 비버", "손뼉 대신 가을 갈퀴 두 개를 마주쳤더니 빗살이 서로 맞물렸어요."],
+    ["weigh-stage", "dish-hedgehog", 494, 176, "seed-shaker", 477, 162, 21, "호박씨 딸랑이 너구리", "맑은 딸랑이를 흔들다가 마지막 씨앗 한 알이 뚜껑에 붙은 걸 발견해요."],
+    ["weigh-stage", "book-peek", 514, 180, "leaf-cheer", 506, 177, 22, "낙엽 응원 깃발 펭귄", "양손의 낙엽 깃발을 번쩍 들었더니 더 작은 낙엽 한 장이 이마에 붙어요."]
+  ]
+});
