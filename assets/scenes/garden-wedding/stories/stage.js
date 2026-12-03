@@ -17,9 +17,9 @@ registerStage({
   foreground: [[[0, 230], [70, 280], [200, 350], [230, 400], [0, 400]], [[470, 215], [600, 200], [600, 400], [355, 400], [360, 350], [480, 330]]],
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
-    ['milk-pour', 30, 204], ['wool-loop', 400, 312], ['wool-winder', 140, 317], ['sugar-swim', 430, 317], ['strap-knot', 473, 240], ['tablecloth-ghost', 445, 180],
-    ['butterfly-kitten', 545, 183], ['jam-salute', 503, 212], ['hamper-cat', 180, 317], ['fiddler', 348, 221], ['lemon-squeeze', 390, 337], ['dough-knead', 473, 204],
-    ['crate-pusher', 95, 297], ['bow-robin', 65, 312], ['apple-dance', 410, 327], ['sideways-book', 420, 342], ['pear-wobble', 575, 175],
+    ['milk-pour', 30, 204], ['wool-loop', 400, 312], ['wool-winder', 140, 317], ['sugar-swim', 382, 284], ['strap-knot', 473, 240], ['tablecloth-ghost', 445, 180],
+    ['butterfly-kitten', 545, 183], ['jam-salute', 503, 212], ['hamper-cat', 180, 317], ['fiddler', 348, 221], ['lemon-squeeze', 338, 316], ['dough-knead', 473, 204],
+    ['crate-pusher', 126, 272], ['bow-robin', 65, 312], ['apple-dance', 410, 327], ['sideways-book', 420, 342], ['pear-wobble', 575, 175],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
@@ -39,13 +39,13 @@ registerStage({
     ['audience-granny', 495, 225], ['tea-sniffer', 163, 248], ['horn-turtle', 79, 316], ['clap-squirrels', 483, 318], ['balloon-hedgehog', 22, 217], ['tea-fan', 46, 161],
     ['pancake-chick', 207, 317], ['spoon-cheer', 172, 205], ['book-peek', 72, 303], ['twig-conductor', 153, 323], ['kerchief-giggle', 387, 307], ['apple-bonk', 187, 297],
     ['route-pointer', 101, 191], ['carrot-magician', 380, 346], ['napkin-rabbit', 477, 253], ['berry-spines', 393, 144], ['kite-tangle', 87, 243], ['butterfly-paw', 386, 237],
-    ['pear-polish', 487, 244], ['cherry-scooter', 426, 287], ['orange-peel', 193, 233], ['needle-thread', 445, 318], ['shoulder-ride', 142, 217], ['triangle-player', 451, 127],
+    ['pear-polish', 487, 244], ['cherry-scooter', 426, 287], ['orange-peel', 193, 233], ['needle-thread', 450, 288], ['shoulder-ride', 142, 217], ['triangle-player', 451, 127],
     ['tea-fox', 552, 208], ['map-reader', 523, 215], ['flag-wave', 458, 196], ['cream-whisk', 93, 324], ['knitting-mouse', 117, 317], ['kneeling-server', 80, 286],
-    ['florist-otter', 461, 170], ['fork-juggle', 26, 173], ['reading-badger', 434, 166], ['cup-catch', 113, 293], ['apron-yawn', 399, 175], ['juice-giggle', 533, 170],
+    ['florist-otter', 461, 170], ['fork-juggle', 26, 173], ['reading-badger', 434, 166], ['cup-catch', 130, 292], ['apron-yawn', 399, 175], ['juice-giggle', 533, 170],
     ['encore-bouquet', 205, 292], ['page-turn', 244, 186], ['fruit-tally', 411, 288], ['cherry-earrings', 351, 206], ['painter-watch', 51, 189], ['tart-mouse', 24, 186],
-    ['hammock-nap', 450, 255], ['shy-napkin', 546, 196], ['scarecrow-pretend', 577, 196], ['barrow-nap', 139, 294], ['ear-cup', 61, 172], ['mushroom-reader', 175, 343],
+    ['hammock-nap', 434, 260], ['shy-napkin', 546, 196], ['scarecrow-pretend', 577, 196], ['barrow-nap', 139, 294], ['ear-cup', 61, 172], ['mushroom-reader', 175, 343],
     ['applauding-beaver', 194, 162], ['bubble-blower', 132, 331], ['cupcake-mole', 576, 149], ['rose-postmouse', 449, 340], ['back-stretch', 389, 359], ['daisy-sniff', 454, 328],
-    ['cake-face', 194, 313], ['melon-measure', 345, 337], ['sketching-owl', 486, 309], ['tart-pride', 168, 324], ['scarf-dream', 413, 131], ['stage-bow', 339, 235],
+    ['cake-face', 194, 313], ['melon-measure', 302, 328], ['sketching-owl', 486, 309], ['tart-pride', 168, 324], ['scarf-dream', 413, 131], ['stage-bow', 339, 235],
   ],
   locals: {
     'hat-salute': ['모자 인사 당나귀', '축하드려요! 모자를 벗었더니 눌려 있던 귀가 퐁 튀어나왔어요. 귀도 같이 인사하는 거예요.'],
@@ -92,7 +92,7 @@ registerStage({
       objects: [
         { art: 'animals/groom-rabbit', x: 75, y: 182, size: 27 },
         { art: 'animals/ring-mouse', x: 120, y: 180, size: 27 },
-        { art: 'animals/veil-ducklings', x: 60, y: 224, size: 29 },
+        { art: 'animals/veil-ducklings', x: 110, y: 264, size: 31 },
         { art: 'props/veil-stand', x: 150, y: 176, size: 20 },
       ],
       events: [],

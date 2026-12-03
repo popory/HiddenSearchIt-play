@@ -17,7 +17,7 @@ registerStage({
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
     ['butterfly-kitten', 540, 240], ['tea-fox', 588, 183], ['cake-face', 495, 241], ['fork-juggle', 203, 378], ['spoon-cheer', 383, 301], ['scarf-dream', 573, 170],
-    ['clap-squirrels', 370, 282], ['tart-mouse', 390, 259], ['tea-sniffer', 410, 266], ['barrow-nap', 575, 228], ['pear-wobble', 233, 379], ['bubble-blower', 445, 251],
+    ['clap-squirrels', 370, 282], ['tart-mouse', 390, 259], ['tea-sniffer', 410, 266], ['barrow-nap', 575, 228], ['pear-wobble', 270, 380], ['bubble-blower', 445, 251],
     ['leaf-lens', 285, 208], ['tart-pride', 45, 155], ['tray-balance', 460, 226], ['map-reader', 510, 210], ['juice-giggle', 280, 234],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
@@ -37,7 +37,7 @@ registerStage({
     ['painter-watch', 520, 230], ['cupcake-mole', 585, 160], ['cherry-scooter', 280, 292],
     ['shy-napkin', 562, 235], ['back-stretch', 48, 377], ['bow-robin', 39, 387], ['dish-hedgehog', 301, 193], ['carrot-magician', 478, 261], ['fruit-tally', 107, 383],
     ['horn-turtle', 130, 364], ['cherry-earrings', 249, 277], ['milk-pour', 273, 257], ['route-pointer', 445, 337], ['book-peek', 532, 213], ['flag-wave', 365, 234],
-    ['wool-loop', 209, 189], ['apple-dance', 430, 316], ['twig-conductor', 553, 165], ['mushroom-reader', 516, 246], ['rose-postmouse', 390, 276], ['cream-whisk', 263, 185],
+    ['wool-loop', 209, 189], ['apple-dance', 430, 316], ['twig-conductor', 553, 165], ['mushroom-reader', 516, 246], ['rose-postmouse', 442, 284], ['cream-whisk', 263, 185],
     ['icing-taste', 259, 297], ['page-turn', 335, 202], ['shoulder-ride', 368, 305], ['berry-spines', 260, 240], ['ear-cup', 20, 101], ['pear-polish', 316, 179],
     ['encore-bouquet', 321, 221], ['needle-thread', 355, 280], ['melon-measure', 430, 259], ['cherry-scooter', 197, 351], ['stage-bow', 407, 229], ['napkin-rabbit', 386, 221],
     ['audience-granny', 573, 183], ['reading-badger', 453, 262], ['sugar-swim', 232, 175], ['apron-yawn', 405, 292], ['orange-peel', 142, 179], ['ribbon-tug', 444, 312],
@@ -218,7 +218,7 @@ addLocalScenes(stagePacks['station-departure'].zones, stagePacks['station-depart
     ["animals/clock-winder", 126, 330, 28.4, "큰 시계 태엽 열쇠 두더지", "태엽 열쇠를 돌리려고 매달렸는데 열쇠 대신 제가 한 바퀴 돌았어요."],
     ["animals/ticket-wallet", 210, 279, 26.5, "표 지갑 오리", "표 지갑을 열었다 닫았다 하니 제 부리랑 똑같이 움직여요. 꽉, 꽉!"],
     ["animals/hall-bench", 36, 354, 29.1, "대합실 벤치 팔걸이 햄스터", "벤치 팔걸이에 등을 대고 가로로 앉았어요. 저한텐 이게 딱 소파예요."],
-    ["animals/poster-roll", 138, 330, 28.3, "둘둘 만 그림 포스터 사슴", "포스터를 둘둘 말아서 망원경으로 쓰는 중이에요. 기차가 아직 안 보여요."],
+    ["animals/poster-roll", 146, 340, 28.7, "둘둘 만 그림 포스터 사슴", "포스터를 둘둘 말아서 망원경으로 쓰는 중이에요. 기차가 아직 안 보여요."],
     ["animals/fogged-specs", 90, 336, 28.6, "안경 한쪽만 닦아 두 개구리", "안경 한쪽만 닦았더니 한쪽 눈만 커 보여요. 그래도 시계는 잘 보여요."],
     ["animals/coin-stacker", 199, 288, 26.8, "동전 고슴도치", "동전 탑에 마지막 하나만 얹으면 돼요. 까치발, 까치발..."],
     ["animals/fare-pencil", 210, 252, 25.7, "짧은 연필 생쥐", "연필을 귀에 꽂았는데 귀 뒤로 쏙 사라졌어요. 어디 갔는지 아세요?"],

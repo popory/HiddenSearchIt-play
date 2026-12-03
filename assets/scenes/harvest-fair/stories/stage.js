@@ -15,8 +15,8 @@ registerStage({
   celebrate: ['leaf-fall-a', 'leaf-fall-b'],
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
-    ['orange-peel', 225, 375], ['rose-postmouse', 80, 350], ['tea-fan', 530, 223], ['reading-badger', 500, 265], ['pear-polish', 35, 225], ['flower-nap', 450, 280],
-    ['ribbon-tug', 565, 198], ['apple-bonk', 540, 265], ['fruit-tally', 50, 240], ['hammock-nap', 55, 215],
+    ['orange-peel', 225, 375], ['rose-postmouse', 186, 328], ['tea-fan', 462, 216], ['reading-badger', 442, 216], ['pear-polish', 54, 204], ['flower-nap', 410, 300],
+    ['ribbon-tug', 565, 198], ['apple-bonk', 526, 340], ['fruit-tally', 50, 240], ['hammock-nap', 86, 172],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
@@ -32,16 +32,16 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['knitting-mouse', 150, 190], ['fork-juggle', 180, 170], ['needle-thread', 560, 280], ['daisy-sniff', 480, 280], ['fiddler', 30, 250], ['kerchief-giggle', 360, 160], ['triangle-player', 90, 130], ['strap-knot', 190, 300],
-    ['fiddler', 324, 215], ['sugar-swim', 485, 270], ['flag-wave', 219, 390], ['carrot-magician', 533, 245], ['milk-pour', 419, 332], ['berry-spines', 343, 265],
-    ['sideways-book', 80, 376], ['butterfly-paw', 479, 205], ['book-peek', 516, 219], ['bow-robin', 85, 231], ['balloon-hedgehog', 192, 361], ['cup-catch', 305, 319],
-    ['cream-whisk', 51, 322], ['wool-loop', 553, 190], ['jam-salute', 415, 351], ['kite-tangle', 339, 155], ['tea-fox', 199, 162], ['dish-hedgehog', 533, 180],
-    ['cake-face', 67, 345], ['race-fawn', 178, 369], ['daisy-sniff', 437, 285], ['juice-giggle', 265, 381], ['scarecrow-pretend', 560, 213], ['mushroom-reader', 514, 269],
-    ['audience-granny', 245, 140], ['butterfly-kitten', 562, 266], ['tart-pride', 35, 240], ['map-reader', 143, 181], ['cherry-earrings', 111, 363], ['twig-conductor', 262, 205],
-    ['dough-knead', 552, 361], ['back-stretch', 313, 135], ['sketching-owl', 546, 205], ['pancake-chick', 405, 280], ['hamper-cat', 466, 187], ['cherry-scooter', 473, 295],
+    ['knitting-mouse', 150, 190], ['fork-juggle', 180, 170], ['needle-thread', 514, 356], ['daisy-sniff', 438, 252], ['fiddler', 78, 200], ['kerchief-giggle', 360, 160], ['triangle-player', 90, 130], ['strap-knot', 190, 300],
+    ['fiddler', 324, 215], ['sugar-swim', 450, 340], ['flag-wave', 219, 390], ['carrot-magician', 430, 240], ['milk-pour', 419, 332], ['berry-spines', 343, 265],
+    ['sideways-book', 80, 376], ['butterfly-paw', 479, 205], ['book-peek', 514, 180], ['bow-robin', 85, 231], ['balloon-hedgehog', 192, 361], ['cup-catch', 305, 319],
+    ['cream-whisk', 154, 304], ['wool-loop', 553, 190], ['jam-salute', 415, 351], ['kite-tangle', 339, 155], ['tea-fox', 199, 162], ['dish-hedgehog', 533, 180],
+    ['cake-face', 130, 284], ['race-fawn', 178, 369], ['daisy-sniff', 437, 285], ['juice-giggle', 265, 381], ['scarecrow-pretend', 582, 180], ['mushroom-reader', 514, 269],
+    ['audience-granny', 245, 140], ['butterfly-kitten', 570, 340], ['tart-pride', 110, 232], ['map-reader', 143, 181], ['cherry-earrings', 170, 304], ['twig-conductor', 262, 205],
+    ['dough-knead', 552, 361], ['back-stretch', 313, 135], ['sketching-owl', 546, 205], ['pancake-chick', 405, 280], ['hamper-cat', 466, 187], ['cherry-scooter', 394, 324],
     ['clap-squirrels', 438, 267], ['apron-yawn', 71, 245], ['strap-knot', 580, 209], ['lemon-squeeze', 178, 185], ['shoulder-ride', 350, 194], ['crate-pusher', 248, 226],
-    ['pear-wobble', 531, 279], ['bubble-blower', 381, 164], ['painter-watch', 308, 198], ['scarf-dream', 196, 310], ['florist-otter', 69, 212], ['icing-taste', 24, 232],
-    ['tea-sniffer', 543, 228], ['page-turn', 470, 266], ['horn-turtle', 253, 365], ['fork-juggle', 212, 364], ['spoon-cheer', 69, 316], ['cupcake-mole', 91, 115],
+    ['pear-wobble', 546, 340], ['bubble-blower', 381, 164], ['painter-watch', 308, 198], ['scarf-dream', 196, 310], ['florist-otter', 69, 212], ['icing-taste', 86, 252],
+    ['tea-sniffer', 562, 172], ['page-turn', 406, 252], ['horn-turtle', 253, 365], ['fork-juggle', 250, 340], ['spoon-cheer', 130, 300], ['cupcake-mole', 91, 115],
     ['stage-bow', 319, 335], ['wool-winder', 334, 187], ['saucer-bow', 193, 183], ['tart-mouse', 247, 208], ['leaf-lens', 351, 146], ['route-pointer', 133, 199],
     ['napkin-rabbit', 396, 355], ['applauding-beaver', 558, 128],
   ],
@@ -213,15 +213,15 @@ registerStage({
 
 addLocalScenes(stagePacks['harvest-fair'].zones, stagePacks['harvest-fair'].voices, stagePacks['harvest-fair'].labels, {
   "chestnut-woods": [
-    ["animals/nut-tongs", 21, 131, 21.5, "밤 집게 멧돼지", "밤 집게로 제 콧등에 박힌 밤가시를 빼는 중이에요. 살살, 아주 살살."],
+    ["animals/nut-tongs", 46, 128, 21.4, "밤 집게 멧돼지", "밤 집게로 제 콧등에 박힌 밤가시를 빼는 중이에요. 살살, 아주 살살."],
     ["animals/burr-shoe", 142, 125, 21.2, "빈 밤송이 족제비", "빈 밤송이에 발을 넣었더니 폭신한 털신 같아요. 사뿐사뿐 걸어요."],
     ["animals/leaf-sifter", 213, 120, 21.1, "낙엽 체 오리", "낙엽을 체에 치다가 제 꼬리깃을 낙엽인 줄 알았어요. 깜빡 속았어요."],
-    ["animals/chestnut-pouch", 20, 170, 22.8, "밤 주머니 다람쥐", "밤 주머니가 꽉 찼어요. 그럼 이제 볼에 넣어도 되겠죠?"],
+    ["animals/chestnut-pouch", 50, 164, 22.5, "밤 주머니 다람쥐", "밤 주머니가 꽉 찼어요. 그럼 이제 볼에 넣어도 되겠죠?"],
     ["animals/moss-cap", 174, 121, 21.1, "이끼 모자 개구리", "이끼 모자를 꾹 눌러 썼더니 눈만 봉긋 나와요. 숲에 숨기 딱 좋죠?"],
     ["animals/stump-drum", 150, 291, 26.9, "속 빈 밤나무 토막 두더지", "나무 토막을 두드렸는데 생각보다 소리가 커서 제가 귀를 막았어요."],
     ["animals/acorn-whistle", 29, 380, 29.9, "도토리 피리 사슴", "도토리 피리를 불었더니 도토리 모자가 코끝에 붙었어요. 소리도 났어요!"],
     ["animals/twig-yoke", 51, 143, 21.9, "작은 나뭇가지 멜대 비버", "멜대 한쪽이 비어서 제 꼬리를 매달았어요. 이제 균형이 딱 맞아요."],
-    ["animals/nut-sled", 28, 288, 26.8, "나무껍질 썰매 햄스터", "썰매에 밤을 하나 실었는데 너무 무거워요. 땀 좀 닦고 갈게요."],
+    ["animals/nut-sled", 110, 276, 26.3, "나무껍질 썰매 햄스터", "썰매에 밤을 하나 실었는데 너무 무거워요. 땀 좀 닦고 갈게요."],
     ["animals/leaf-gaiters", 88, 161, 22.5, "낙엽 각반 고슴도치", "낙엽 각반을 맸더니 등에 붙은 잎까지 알록달록해요. 가을 옷 완성!"]
   ],
   "market-row": [

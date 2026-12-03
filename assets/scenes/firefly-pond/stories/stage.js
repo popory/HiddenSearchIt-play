@@ -118,7 +118,7 @@ registerStage({
     {
       id: 'star-hill', name: '반딧불이 언덕',
       objects: [
-        { art: 'animals/stargazer-owl', x: 430, y: 112, size: 23 },
+        { art: 'animals/stargazer-owl', x: 426, y: 80, size: 21.5 },
         { art: 'animals/firefly-hat-bear', x: 500, y: 90, size: 22 },
         { art: 'animals/jar-escape-mouse', x: 560, y: 142, size: 24 },
         { art: 'props/stargaze-mat', x: 480, y: 152, size: 16 },

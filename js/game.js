@@ -589,6 +589,10 @@
       sc.ents = sc.ents.filter(e => e !== original);
       place.target = t;
       place.inside = original.art;
+      // 이번 판에 숨은 한 손님의 놀란 모습만 미리 읽는다.
+      cachedPicture(sceneArtUrl('picnic', 'targets/' + t.id + '-surprised')).then(image => {
+        if (image.ok) { place.reaction = image; dirty = true; }
+      });
       t.touchPlace = place;
       t.ent = place;
       t.desc += ' 어딘가 속에 숨어 있어요. 소품을 눌러 보세요.';
@@ -625,8 +629,9 @@
       }
       ctx.drawImage(place.art, -w / 2, -h, w, h);
       if (open && place.inside) {
-        const ph = h * .87, pw = ph * place.inside.naturalWidth / place.inside.naturalHeight;
-        ctx.drawImage(place.inside, -pw / 2, -h * 1.23, pw, ph);
+        const face = place.reaction || place.inside;
+        const ph = h * .87, pw = ph * face.naturalWidth / face.naturalHeight;
+        ctx.drawImage(face, -pw / 2, -h * 1.23, pw, ph);
       }
       if (scene.touchGuideUntil > now && place === scene.touchables[0]) {
         ctx.fillStyle = '#fff2ae'; ctx.font = 'bold ' + Math.round(h * .5) + 'px serif';

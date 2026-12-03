@@ -23,7 +23,7 @@ registerStage({
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
     ['carrot-magician', 275, 243], ['dough-knead', 290, 350], ['applauding-beaver', 323, 113], ['wool-loop', 370, 128], ['icing-taste', 538, 310], ['ribbon-tug', 485, 200],
-    ['cherry-earrings', 390, 155],
+    ['knitting-mouse', 390, 155],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
@@ -38,14 +38,14 @@ registerStage({
     ['tub-stool', 401, 120, 10.4], ['boot-tree', 182, 344, 19.5, 1],
   ],
   crowd: [
-    ['needle-thread', 483, 215], ['balloon-hedgehog', 308, 341], ['cupcake-mole', 359, 246], ['flag-wave', 228, 238], ['leaf-lens', 469, 191], ['apple-bonk', 351, 130],
-    ['apple-dance', 262, 250], ['cream-whisk', 332, 255], ['tart-pride', 560, 192], ['daisy-sniff', 292, 101], ['route-pointer', 460, 158], ['tea-fox', 492, 108],
-    ['wool-winder', 530, 171], ['clap-squirrels', 84, 297], ['crate-pusher', 324, 374], ['scarecrow-pretend', 561, 107], ['cake-face', 373, 177], ['pear-polish', 121, 343],
-    ['bow-robin', 84, 288], ['back-stretch', 111, 333], ['ear-cup', 179, 310], ['audience-granny', 406, 159], ['twig-conductor', 295, 315], ['bubble-blower', 266, 278],
-    ['butterfly-paw', 222, 305], ['tea-fan', 509, 199], ['berry-offer', 310, 356], ['shoulder-ride', 157, 270], ['juice-giggle', 581, 135], ['sideways-book', 260, 119],
-    ['hamper-cat', 75, 307], ['fork-juggle', 81, 315], ['dish-hedgehog', 182, 354], ['cherry-scooter', 296, 366], ['kneeling-server', 516, 192], ['shy-napkin', 57, 288],
+    ['needle-thread', 483, 215], ['balloon-hedgehog', 308, 341], ['cupcake-mole', 359, 246], ['flag-wave', 228, 238], ['leaf-lens', 469, 191], ['reading-badger', 351, 130],
+    ['book-peek', 262, 250], ['cream-whisk', 332, 255], ['tart-pride', 560, 192], ['milk-pour', 292, 101], ['route-pointer', 460, 158], ['tea-fox', 492, 108],
+    ['wool-winder', 530, 171], ['clap-squirrels', 84, 297], ['crate-pusher', 324, 374], ['fiddler', 561, 107], ['cake-face', 373, 177], ['triangle-player', 121, 343],
+    ['bow-robin', 84, 288], ['back-stretch', 111, 333], ['ear-cup', 179, 310], ['audience-granny', 406, 159], ['twig-conductor', 295, 315], ['painter-watch', 266, 278],
+    ['page-turn', 222, 305], ['tea-fan', 509, 199], ['rose-postmouse', 310, 356], ['shoulder-ride', 157, 270], ['apron-yawn', 581, 135], ['sideways-book', 260, 119],
+    ['stage-bow', 75, 307], ['fork-juggle', 81, 315], ['dish-hedgehog', 182, 354], ['saucer-bow', 296, 366], ['kneeling-server', 516, 192], ['shy-napkin', 57, 288],
     ['horn-turtle', 198, 354], ['berry-spines', 215, 330], ['tray-balance', 247, 251], ['napkin-rabbit', 586, 118], ['tart-mouse', 162, 282], ['tea-sniffer', 456, 206],
-    ['sketching-owl', 378, 142], ['lemon-squeeze', 492, 181],
+    ['sketching-owl', 378, 142], ['spoon-cheer', 492, 181],
   ],
   locals: {
     'towel-turban': ['수건 두른 알파카', '수건을 둘렀더니 귀 하나만 나왔어요. 다른 귀는 수건 속에서 쉬는 중이에요.'],
@@ -91,7 +91,7 @@ registerStage({
       id: 'lodge-porch', name: '산장 현관',
       objects: [
         { art: 'animals/lodge-bear', x: 120, y: 290, size: 32 },
-        { art: 'animals/boot-stuck-fox', x: 170, y: 320, size: 33 },
+        { art: 'animals/boot-stuck-fox', x: 122, y: 308, size: 32.4 },
         { art: 'animals/broom-snow-rabbit', x: 215, y: 290, size: 32 },
         { art: 'props/firewood-pile', x: 55, y: 330, size: 18 },
       ],

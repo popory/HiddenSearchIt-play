@@ -23,7 +23,7 @@ registerStage({
   ],
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
-    ['route-pointer', 330, 155], ['bubble-blower', 460, 190], ['florist-otter', 180, 355], ['cream-whisk', 505, 183], ['kite-tangle', 263, 265], ['hamper-cat', 390, 215],
+    ['route-pointer', 330, 155], ['bubble-blower', 460, 190], ['florist-otter', 180, 355], ['cream-whisk', 505, 183], ['kite-tangle', 298, 252], ['hamper-cat', 390, 215],
     ['tart-mouse', 325, 273], ['strap-knot', 290, 355], ['encore-bouquet', 410, 200], ['mushroom-reader', 420, 215],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
@@ -41,10 +41,10 @@ registerStage({
   ],
   crowd: [
     ['scarf-dream', 219, 230], ['ribbon-tug', 193, 385], ['tablecloth-ghost', 195, 166], ['lemon-squeeze', 276, 225], ['tea-fan', 368, 339], ['rose-postmouse', 442, 295],
-    ['berry-spines', 428, 261], ['butterfly-paw', 528, 107], ['back-stretch', 292, 240], ['flag-wave', 430, 330], ['stage-bow', 357, 303], ['cherry-earrings', 380, 237],
-    ['audience-granny', 447, 185], ['pear-wobble', 315, 285], ['cake-face', 278, 361], ['orange-peel', 275, 330], ['bow-robin', 542, 179], ['clap-squirrels', 492, 193],
+    ['berry-spines', 470, 296], ['butterfly-paw', 528, 107], ['back-stretch', 292, 240], ['flag-wave', 430, 352], ['stage-bow', 357, 303], ['cherry-earrings', 380, 237],
+    ['audience-granny', 447, 185], ['pear-wobble', 315, 285], ['cake-face', 278, 361], ['orange-peel', 250, 336], ['bow-robin', 522, 156], ['clap-squirrels', 492, 193],
     ['fiddler', 443, 100], ['cup-catch', 338, 328], ['cupcake-mole', 342, 298], ['kerchief-giggle', 361, 316], ['kneeling-server', 178, 369], ['tea-fox', 219, 213],
-    ['shy-napkin', 382, 165], ['sideways-book', 575, 205], ['spoon-cheer', 290, 326], ['painter-watch', 207, 355], ['tea-sniffer', 557, 229], ['twig-conductor', 174, 336],
+    ['shy-napkin', 382, 165], ['sideways-book', 578, 136], ['spoon-cheer', 290, 326], ['painter-watch', 207, 355], ['tea-sniffer', 506, 300], ['twig-conductor', 174, 336],
     ['butterfly-kitten', 73, 310], ['fork-juggle', 570, 230], ['knitting-mouse', 247, 184], ['needle-thread', 464, 119], ['fruit-tally', 426, 189], ['sketching-owl', 153, 331],
     ['crate-pusher', 276, 250], ['milk-pour', 421, 234], ['page-turn', 520, 171], ['ear-cup', 270, 348], ['shoulder-ride', 453, 158], ['leaf-lens', 548, 129],
     ['napkin-rabbit', 579, 85], ['wool-loop', 246, 165], ['wool-winder', 264, 299], ['apple-bonk', 449, 307], ['juice-giggle', 233, 287], ['sugar-swim', 243, 277],
@@ -106,7 +106,7 @@ registerStage({
     {
       id: 'lantern-lane', name: '호박 등불 골목',
       objects: [
-        { art: 'animals/candy-granny-sheep', x: 290, y: 166, size: 26 },
+        { art: 'animals/candy-granny-sheep', x: 270, y: 172, size: 26.3 },
         { art: 'animals/pumpkin-mask-cub', x: 320, y: 232, size: 29 },
         { art: 'animals/bat-wing-squirrel', x: 420, y: 291, size: 25 },
         { art: 'props/candy-door', x: 420, y: 100, size: 20 },
@@ -220,7 +220,7 @@ addLocalScenes(stagePacks['pumpkin-night'].zones, stagePacks['pumpkin-night'].vo
   "costume-shop": [
     ["animals/thimble-knight", 123, 318, 28, "골무 기사 투구 생쥐", "골무 투구가 자꾸 기울어서 한쪽 귀로 받쳐요. 기사는 원래 귀가 튼튼해요."],
     ["animals/turnip-queen", 117, 327, 28.3, "순무 왕관 오리", "순무 왕관을 썼어요. 잎사귀 앞머리를 뒤로 넘기면 여왕님 완성이에요."],
-    ["animals/owl-cape", 222, 234, 25, "부엉이 망토 날개 여우", "부엉이 망토를 펼쳤는데 제 귀가 위로 삐죽 나왔어요. 부엉이도 귀깃이 있으니까요."],
+    ["animals/owl-cape", 226, 256, 25.9, "부엉이 망토 날개 여우", "부엉이 망토를 펼쳤는데 제 귀가 위로 삐죽 나왔어요. 부엉이도 귀깃이 있으니까요."],
     ["animals/pear-suit", 102, 351, 29, "배 의상 속 햄스터", "배 의상의 배꼽 자리를 눌렀더니 옆으로 기울어요. 다시 세워 주실래요?"],
     ["animals/brush-tail", 226, 322, 27.9, "다람쥐 분장 꼬리 사슴", "다람쥐 꼬리를 엉덩이 대신 뿔에 걸었나 봐요. 고개를 흔들면 꼬리가 흔들려요."],
     ["animals/moon-mask", 126, 309, 27.6, "초승달 가면 토끼", "초승달 가면을 돌리면 반은 웃는 얼굴, 반은 제 얼굴이에요. 오늘의 비밀 표정이에요."],
@@ -248,7 +248,7 @@ addLocalScenes(stagePacks['pumpkin-night'].zones, stagePacks['pumpkin-night'].vo
     ["animals/lantern-drummer", 490, 107, 20.6, "등불 북 의상 양", "등불 북을 두드렸는데 제 배가 둥 울렸어요. 웃음이 멈추질 않아요."],
     ["animals/pancake-stack", 441, 156, 22.3, "팬케이크 탑 모자 오리", "팬케이크 모자가 높아서 고개를 꼿꼿이 들고 걸어요. 한 장도 떨어뜨리면 안 돼요."],
     ["animals/kite-costume", 580, 125, 21.2, "연 분장 꼬리 장식 토끼", "연 꼬리 장식을 제 진짜 꼬리 옆에 나란히 붙였어요. 꼬리가 두 개예요."],
-    ["animals/paintbrush-parade", 576, 171, 22.8, "붓 의상 고슴도치", "붓 의상이라 가시를 한쪽으로 모아 세웠어요. 이대로 그림도 그릴 수 있어요."],
+    ["animals/paintbrush-parade", 562, 124, 20.8, "붓 의상 고슴도치", "붓 의상이라 가시를 한쪽으로 모아 세웠어요. 이대로 그림도 그릴 수 있어요."],
     ["animals/bell-cape", 478, 89, 20.0, "종 모양 망토 사슴", "종 망토를 흔들면 제 발이 종추처럼 달랑거려요. 소리는 제가 입으로 낼게요."],
     ["animals/paper-sun", 426, 105, 20.6, "종이 해님 분장 비버", "종이 햇살 하나가 눈을 가려서 후 불어 올리는 중이에요. 해님도 앞은 봐야죠."],
     ["animals/pillow-cloud", 508, 111, 20.8, "베개 구름 분장 족제비", "구름 베개를 안고 걸었더니 너무 폭신해서 하품이 나와요. 행진 중인데..."]

@@ -274,6 +274,10 @@ function sceneArtOwner(id, art) {
 }
 function sceneArtUrl(id, art) {
   const owner = sceneArtOwner(id, art);
+  if ((id === 'greenhouse' && art.startsWith('touch/umbrella-')) ||
+      (id === 'flower-market' && art === 'touch/hamper-closed')) {
+    return 'assets/scenes/' + owner + '/' + art + '.png?v=r54';
+  }
   const version = owner === 'picnic' && art.startsWith('ui/tray/') ? '?v=picnic2' : sceneImageVersions[owner] || '';
   return 'assets/scenes/' + owner + '/' + art + '.png' + version;
 }

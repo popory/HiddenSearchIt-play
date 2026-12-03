@@ -16,8 +16,8 @@ registerStage({
   celebrate: ['balloon-bob-a', 'balloon-bob-b'],
   /* 피크닉에서 놀러 온 구경꾼(그림은 피크닉 것을 같이 쓴다). 숨는 자리 사이 빈 땅에 둔다. */
   visitors: [
-    ['tart-mouse', 306, 208], ['scarecrow-pretend', 414, 283], ['horn-turtle', 30, 320], ['twig-conductor', 355, 228], ['cream-whisk', 400, 250], ['route-pointer', 430, 382],
-    ['bubble-blower', 575, 305], ['crate-pusher', 240, 250], ['fork-juggle', 266, 220],
+    ['tart-mouse', 390, 208], ['scarecrow-pretend', 414, 283], ['horn-turtle', 30, 320], ['twig-conductor', 355, 228], ['cream-whisk', 400, 250], ['route-pointer', 430, 382],
+    ['bubble-blower', 575, 305], ['crate-pusher', 240, 250], ['fork-juggle', 166, 240],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
@@ -34,18 +34,18 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['berry-spines', 270, 292], ['daisy-sniff', 590, 280], ['kite-tangle', 300, 300], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 500, 170], ['bow-robin', 459, 383], ['map-reader', 160, 206], ['icing-taste', 40, 180], ['applauding-beaver', 230, 350],
-    ['reading-badger', 417, 196], ['audience-granny', 470, 318], ['clap-squirrels', 379, 384], ['book-peek', 420, 174], ['lemon-squeeze', 242, 226], ['tea-fox', 126, 258],
+    ['berry-spines', 270, 292], ['daisy-sniff', 502, 292], ['kite-tangle', 300, 300], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 500, 170], ['bow-robin', 459, 383], ['map-reader', 160, 206], ['icing-taste', 40, 180], ['applauding-beaver', 230, 350],
+    ['reading-badger', 417, 196], ['audience-granny', 470, 318], ['clap-squirrels', 379, 384], ['book-peek', 470, 192], ['lemon-squeeze', 146, 220], ['tea-fox', 126, 258],
     ['saucer-bow', 110, 341], ['carrot-magician', 339, 366], ['sugar-swim', 428, 287], ['fiddler', 34, 350], ['daisy-sniff', 267, 197], ['butterfly-paw', 375, 255],
-    ['apron-yawn', 418, 389], ['pancake-chick', 126, 345], ['tablecloth-ghost', 541, 194], ['icing-taste', 446, 388], ['knitting-mouse', 446, 372], ['stage-bow', 15, 290],
-    ['kneeling-server', 263, 252], ['tea-fan', 18, 339], ['sideways-book', 249, 297], ['page-turn', 444, 172], ['melon-measure', 583, 271], ['mushroom-reader', 574, 212],
+    ['apron-yawn', 418, 389], ['pancake-chick', 126, 345], ['tablecloth-ghost', 498, 216], ['icing-taste', 446, 388], ['knitting-mouse', 446, 372], ['stage-bow', 30, 232],
+    ['kneeling-server', 263, 252], ['tea-fan', 18, 339], ['sideways-book', 249, 297], ['page-turn', 462, 212], ['melon-measure', 583, 271], ['mushroom-reader', 526, 268],
     ['cake-face', 37, 195], ['back-stretch', 237, 275], ['scarf-dream', 375, 203], ['hammock-nap', 574, 326], ['cup-catch', 124, 361], ['rose-postmouse', 408, 266],
     ['barrow-nap', 554, 300], ['sketching-owl', 178, 385], ['pear-polish', 151, 269], ['strap-knot', 367, 235], ['tea-sniffer', 236, 316], ['balloon-hedgehog', 60, 186],
     ['spoon-cheer', 552, 316], ['jam-salute', 166, 191], ['tray-balance', 432, 201], ['milk-pour', 400, 287], ['florist-otter', 314, 222], ['shoulder-ride', 430, 307],
     ['leaf-lens', 269, 268], ['napkin-rabbit', 582, 195], ['flower-nap', 571, 343], ['encore-bouquet', 155, 364], ['painter-watch', 286, 210], ['apple-dance', 427, 251],
     ['needle-thread', 225, 247], ['dough-knead', 554, 340], ['tart-pride', 150, 249], ['apple-bonk', 414, 376], ['wool-loop', 263, 316], ['cherry-scooter', 101, 370],
     ['berry-offer', 321, 366], ['fruit-tally', 432, 273], ['hamper-cat', 32, 305], ['dish-hedgehog', 242, 363], ['pear-wobble', 219, 340], ['cupcake-mole', 156, 380],
-    ['shy-napkin', 497, 314], ['ear-cup', 287, 225],
+    ['shy-napkin', 514, 308], ['ear-cup', 282, 308],
   ],
   locals: {
     'seed-snacker': ['씨 까먹는 햄스터', '해바라기씨 하나 까먹고, 하나는 볼에 저금하고. 볼 저금통이 거의 다 찼어요.'],
@@ -104,7 +104,7 @@ registerStage({
       id: 'field', name: '해바라기 미로 밭',
       objects: [
         { art: 'animals/farmer-mole', x: 360, y: 270, size: 31 },
-        { art: 'animals/sunflower-hamster', x: 300, y: 242, size: 28 },
+        { art: 'animals/sunflower-hamster', x: 310, y: 320, size: 31.6 },
         { art: 'animals/height-bear', x: 446, y: 346, size: 35 },
         { art: 'props/seed-sacks', x: 270, y: 332, size: 18 },
         { art: 'props/maze-sign', x: 522, y: 284, size: 18 },
@@ -225,25 +225,25 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
     ["animals/sand-funnel", 168, 300, 27.2, "모래 깔때기 햄스터", "모래 깔때기를 뒤집으면 확성기가 돼요. 출발합니다아!"]
   ],
   "field": [
-    ["animals/maze-compass", 513, 388, 30.2, "나침반 바늘 여우", "나침반 바늘을 따라 돌았더니 꼬리까지 꼬였어요. 북쪽은 어디였죠?"],
+    ["animals/maze-compass", 438, 356, 28.9, "나침반 바늘 여우", "나침반 바늘을 따라 돌았더니 꼬리까지 꼬였어요. 북쪽은 어디였죠?"],
     ["animals/sun-spectacles", 478, 211, 24.2, "해바라기 모양 안경 거북", "해바라기 안경을 쓰니 저도 해를 따라 고개가 돌아가요. 저도 꽃인가 봐요."],
     ["animals/pollen-apron", 353, 319, 27.8, "앞치마 다람쥐", "앞치마를 털었더니 꽃가루로 동그란 배 무늬가 생겼어요. 해바라기 같죠?"],
     ["animals/stalk-tape", 491, 273, 26.3, "줄기 굵기 수달", "줄기 굵기를 재는데 제 손목까지 같이 감겼어요. 굵기가 비슷하네요."],
     ["animals/seed-mill", 389, 343, 28.7, "작은 씨앗 분쇄기 손잡이 아기 곰", "씨앗 분쇄기 손잡이가 무거워서 턱으로 돌려요. 끄응, 한 바퀴!"],
     ["animals/bloom-hammock", 560, 386, 30.1, "큰 꽃잎 한 장 들쥐", "꽃잎 한 장이면 해먹이 돼요. 가장자리를 당기면 이불도 되고요."],
-    ["animals/field-visor", 488, 358, 29.2, "밀짚 차양 당나귀", "밀짚 차양을 꾹 눌러 써도 귀 그림자는 밖으로 나가요. 귀가 너무 길어서요."],
+    ["animals/field-visor", 418, 328, 28, "밀짚 차양 당나귀", "밀짚 차양을 꾹 눌러 써도 귀 그림자는 밖으로 나가요. 귀가 너무 길어서요."],
     ["animals/sunflower-sieve", 513, 206, 24.0, "씨앗 체 참새", "씨앗 체를 흔들다가 제 발가락이 구멍에 딱 끼었어요. 크기가 꼭 맞아요."],
-    ["animals/leaf-fold", 319, 277, 26.4, "넓은 잎 생쥐", "넓은 잎으로 도시락을 쌌어요. 끝은 꼬리에 매 뒀으니 잃어버릴 일 없어요."],
+    ["animals/leaf-fold", 290, 324, 28.3, "넓은 잎 생쥐", "넓은 잎으로 도시락을 쌌어요. 끝은 꼬리에 매 뒀으니 잃어버릴 일 없어요."],
     ["animals/maze-marker", 450, 228, 24.8, "화살표 모양 잎 개구리", "이쪽이 길이에요! 어, 잎 끝이 말려서 저를 가리키고 있네요."]
   ],
   "sky": [
     ["animals/airmail-wing", 188, 77, 18, "공중 우편 봉투 제비", "공중 우편이에요. 봉인 무늬가 제 가슴이랑 똑같아서 바로 알아보시겠죠?"],
-    ["animals/sky-goggles", 308, 161, 17, "비행 고글 너구리", "비행 고글을 올렸더니 눈가에 동그란 자국이 생겼어요. 원래 무늬랑 겹쳤어요."],
+    ["animals/sky-goggles", 362, 204, 18.4, "비행 고글 너구리", "비행 고글을 올렸더니 눈가에 동그란 자국이 생겼어요. 원래 무늬랑 겹쳤어요."],
     ["animals/basket-peep", 393, 119, 14, "바구니 틈 작은 수달", "바구니 틈으로 내다봤더니 바람이 제 수염을 한쪽으로 몰아가요."],
     ["animals/cloud-net", 268, 48, 11, "구름 오리", "구름을 뜰채로 떴는데 다 빠져나갔어요. 눈에 김만 서렸어요."],
     ["animals/altitude-scarf", 350, 178, 18, "비행 목도리 기린", "목도리를 둘둘 감았더니 마지막 끝은 턱받이가 됐어요. 간식 먹을 때 좋겠어요."],
     ["animals/sky-sketch", 131, 154, 16, "구름 양", "구름을 그렸는데 제 머리랑 비교해 보니 저를 그린 것 같아요."],
-    ["animals/drift-feather", 239, 172, 17, "바람 방향 펭귄", "바람 방향을 보려고 솜털을 놓았는데 제 콧등으로 돌아왔어요. 바람이 저를 좋아하나 봐요."],
+    ["animals/drift-feather", 146, 172, 17, "바람 방향 펭귄", "바람 방향을 보려고 솜털을 놓았는데 제 콧등으로 돌아왔어요. 바람이 저를 좋아하나 봐요."],
     ["animals/balloon-cup", 530, 105, 13, "바구니 손잡이 찻잔 사슴", "찻잔을 들었더니 잔 속 해바라기씨가 코에 붙었어요. 간식은 이따가 먹을게요."],
     ["animals/sky-mittens", 179, 183, 18, "커다란 비행 벙어리장갑 두 햄스터", "벙어리장갑 두 짝을 날개처럼 펴고 균형을 잡아요. 저 지금 나는 중이에요."],
     ["animals/basket-tassel", 442, 168, 17, "바구니 장식 술 족제비", "장식 술을 빗는 김에 제 꼬리도 같은 방향으로 가지런히 놓았어요."]
