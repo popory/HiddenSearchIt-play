@@ -34,14 +34,14 @@ registerStage({
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
-    ['berry-spines', 268, 296], ['daisy-sniff', 506, 282], ['kite-tangle', 262, 336], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 558, 214], ['bow-robin', 462, 378], ['map-reader', 166, 176], ['hammock-stand-nap', 68, 150], ['applauding-beaver', 230, 350],
+    ['berry-spines', 268, 296], ['daisy-sniff', 506, 282], ['kite-tangle', 262, 336], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 558, 214], ['bow-robin', 85, 315], ['map-reader', 166, 176], ['hammock-stand-nap', 68, 150], ['applauding-beaver', 230, 350],
     ['reading-badger', 372, 200], ['audience-granny', 475, 340], ['clap-squirrels', 404, 394], ['book-peek', 498, 252], ['lemon-squeeze', 106, 168], ['tea-fox', 126, 258],
     ['saucer-bow', 110, 341], ['carrot-magician', 230, 378], ['sugar-swim', 426, 314], ['fiddler', 34, 350], ['daisy-sniff', 267, 197], ['butterfly-paw', 375, 255],
     ['apron-yawn', 418, 389], ['pancake-chick', 126, 345], ['tablecloth-ghost', 494, 268], ['icing-taste', 446, 388], ['knitting-mouse', 55, 370], ['stage-bow', 58, 204],
     ['kneeling-server', 202, 312], ['tea-fan', 18, 339], ['sideways-book', 249, 297], ['page-turn', 442, 194], ['melon-measure', 508, 310], ['mushroom-reader', 528, 292],
-    ['cake-face', 37, 195], ['back-stretch', 237, 275], ['scarf-dream', 380, 220], ['flag-wave', 516, 336], ['cup-catch', 124, 361], ['rose-postmouse', 408, 302],
+    ['cake-face', 37, 195], ['back-stretch', 237, 275], ['scarf-dream', 380, 220], ['flag-wave', 310, 355], ['cup-catch', 124, 361], ['rose-postmouse', 408, 302],
     ['barrow-nap', 532, 310], ['sketching-owl', 178, 385], ['pear-polish', 151, 269], ['strap-knot', 372, 264], ['tea-sniffer', 236, 316], ['balloon-hedgehog', 60, 186],
-    ['spoon-cheer', 480, 358], ['jam-salute', 100, 154], ['tray-balance', 394, 230], ['milk-pour', 406, 292], ['florist-otter', 246, 310], ['shoulder-ride', 458, 334],
+    ['spoon-cheer', 80, 275], ['jam-salute', 100, 154], ['tray-balance', 394, 230], ['milk-pour', 406, 292], ['florist-otter', 246, 310], ['shoulder-ride', 465, 205],
     ['leaf-lens', 194, 338], ['napkin-rabbit', 566, 202], ['flower-nap', 85, 391], ['encore-bouquet', 155, 364], ['painter-watch', 218, 252], ['apple-dance', 412, 378],
     ['needle-thread', 148, 262], ['dough-knead', 472, 344], ['tart-pride', 150, 249], ['apple-bonk', 448, 382], ['wool-loop', 263, 316], ['cherry-scooter', 101, 370],
     ['berry-offer', 204, 354], ['fruit-tally', 282, 334], ['hamper-cat', 32, 305], ['dish-hedgehog', 242, 363], ['pear-wobble', 219, 340], ['cupcake-mole', 156, 380],
@@ -235,7 +235,7 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
     ["animals/sand-funnel", 168, 300, 27.2, "모래 깔때기 햄스터", "모래 깔때기를 뒤집으면 확성기가 돼요. 출발합니다아!"]
   ],
   "field": [
-    ["animals/maze-compass", 466, 362, 28.9, "나침반 바늘 여우", "나침반 바늘을 따라 돌았더니 꼬리까지 꼬였어요. 북쪽은 어디였죠?"],
+    ["animals/maze-compass", 410, 260, 25, "나침반 바늘 여우", "나침반 바늘을 따라 돌았더니 꼬리까지 꼬였어요. 북쪽은 어디였죠?"],
     ["animals/sun-spectacles", 488, 242, 24.2, "해바라기 모양 안경 거북", "해바라기 안경을 쓰니 저도 해를 따라 고개가 돌아가요. 저도 꽃인가 봐요."],
     ["animals/pollen-apron", 348, 258, 27.8, "앞치마 다람쥐", "앞치마를 털었더니 꽃가루로 동그란 배 무늬가 생겼어요. 해바라기 같죠?"],
     ["animals/stalk-tape", 510, 290, 26.3, "줄기 굵기 수달", "줄기 굵기를 재는데 제 손목까지 같이 감겼어요. 굵기가 비슷하네요."],

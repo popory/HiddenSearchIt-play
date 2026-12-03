@@ -268,34 +268,34 @@ addLocalScenes(stagePacks['pumpkin-night'].zones, stagePacks['pumpkin-night'].vo
 
 replaceStageVisitors(stagePacks['pumpkin-night'], {
   'costume-shop': [
-    ["costume-shop", "florist-otter", 180, 355, "tail-hatch", 54, 376, 28, "꼬리 문 로봇 라쿤", "상자 로봇 옷 뒤의 작은 문이 열려 줄무늬 꼬리가 삐져나옵니다."],
-    ["costume-shop", "kneeling-server", 178, 369, "crown-slip", 101, 325, 28, "왕관을 받치는 개구리", "종이 왕관이 자꾸 눈까지 내려와 앞발로 한쪽을 들어 올립니다."],
-    ["costume-shop", "ribbon-tug", 193, 385, "snail-backpack", 122, 338, 29, "달팽이 집을 들여다보는 강아지", "달팽이 등껍질 배낭 뒤로 사탕이 굴러가자 그 구멍을 들여다봅니다."],
-    ["costume-shop", "painter-watch", 207, 355, "paper-beak", 145, 314, 28, "부리가 꼬인 종이새 고슴도치", "종이 부리의 휘어진 끝이 제 코에 닿아 한쪽 눈을 찡긋 감습니다."],
-    ["costume-shop", "orange-peel", 250, 336, "stocking-antler", 184, 345, 29, "양말 장갑 순록", "몸에 맞는 장갑을 찾는 동안 한 짝은 이미 자기 뿔에 걸려 있습니다."],
-    ["lantern-lane", "wool-winder", 264, 299, "spool-stilts", 187, 316, 28, "실패 신발을 신은 햄스터", "짝짝이 실패 신발을 신고 커 보이려고 몸을 한쪽으로 기울입니다."],
-    ["costume-shop", "ear-cup", 270, 348, "heart-patch", 87, 375, 30, "하트 볼을 붙인 흰담비", "허수아비 옷에 붙일 하트 조각을 제 볼에 붙이고 빈 하트 테두리를 들어 보입니다."],
-    ["lantern-lane", "strap-knot", 290, 355, "bell-whiskers", 165, 380, 31, "방울 콧수염 아기 염소", "가면의 수염 양끝에 달린 방울이 고개를 들 때마다 찰랑거립니다."]
+    ["costume-shop", "florist-otter", 180, 355, "tail-hatch", 54, 376, 28, "꼬리 문 로봇 라쿤", "삐빅, 저는 상자 로봇이에요. 뒤로 나온 줄무늬 꼬리는… 부품이에요."],
+    ["costume-shop", "kneeling-server", 178, 369, "crown-slip", 101, 325, 28, "왕관을 받치는 개구리", "오늘 저는 왕자님이에요. 왕관이 자꾸 눈을 가려서 한 손으로 들고 다녀요."],
+    ["costume-shop", "ribbon-tug", 193, 385, "snail-backpack", 122, 338, 29, "달팽이 집을 들여다보는 강아지", "달팽이 배낭 뒤로 사탕이 굴러갔어요. 이 구멍 안에 있을까요?"],
+    ["costume-shop", "painter-watch", 207, 355, "paper-beak", 145, 314, 28, "부리가 꼬인 종이새 고슴도치", "종이새로 변신했어요. 부리 끝이 휘어서 자꾸 제 코를 콕콕 찔러요."],
+    ["costume-shop", "orange-peel", 250, 336, "stocking-antler", 184, 345, 29, "양말 장갑 순록", "양말 장갑 한 짝을 찾고 있어요. …뿔에 걸려 있다고요? 어쩐지 머리가 따뜻하더라고요."],
+    ["lantern-lane", "wool-winder", 264, 299, "spool-stilts", 187, 316, 28, "실패 신발을 신은 햄스터", "실패 신발을 신으니 키가 컸지요? 한쪽만 커서 자꾸 기울어요."],
+    ["costume-shop", "ear-cup", 270, 348, "heart-patch", 87, 375, 30, "하트 볼을 붙인 흰담비", "허수아비 옷에 붙일 하트였는데 제 볼에 붙여 버렸어요. 잘 어울려요?"],
+    ["lantern-lane", "strap-knot", 290, 355, "bell-whiskers", 165, 380, 31, "방울 콧수염 아기 염소", "고개만 들면 수염 방울이 찰랑찰랑해요. 몰래 다가가기는 틀렸어요."]
   ],
   'lantern-lane': [
-    ["lantern-lane", "tablecloth-ghost", 227, 195, "basket-cuff", 205, 202, 23, "사탕 바구니 팔찌 오리", "작은 바구니가 날개에 끼어 사탕을 받으려고 날개째 내밉니다."],
-    ["lantern-lane", "wool-loop", 246, 165, "candy-telescope", 247, 168, 22, "사탕 망원경 수달", "통을 망원경처럼 들었는데 저편 구멍을 사탕 하나가 막고 있습니다."],
-    ["lantern-lane", "back-stretch", 292, 240, "bat-umbrella", 284, 185, 23, "우산 날개 펭귄", "박쥐 날개 우산이 뒤집혀 작은 그릇처럼 사탕을 받습니다."],
-    ["lantern-lane", "route-pointer", 330, 155, "striped-sweet", 314, 202, 22, "줄무늬 꼬리 족제비", "꼬리 끝을 포장 사탕으로 착각해 종이 리본을 묶어 버렸습니다."],
-    ["lantern-lane", "shy-napkin", 382, 165, "lantern-shadow", 365, 177, 23, "손가락 그림자 너구리", "등불 앞에 손으로 토끼 귀를 만들고 자기 귀도 쫑긋 세웁니다."],
-    ["lantern-lane", "encore-bouquet", 410, 200, "pocket-overflow", 377, 161, 21, "사탕 주머니 도롱뇽", "주머니에 사탕을 가득 넣고 단추 하나로 간신히 막고 있습니다."],
-    ["lantern-lane", "kite-tangle", 298, 252, "owl-peek", 297, 212, 24, "구멍을 엿보는 부엉이", "여우 가면을 반쪽만 대고 가면 속 눈과 맨눈을 서로 마주 보게 굴립니다."],
-    ["lantern-lane", "crate-pusher", 276, 250, "wrapper-bonnet", 283, 259, 25, "사탕 모자를 쓴 생쥐", "사탕 포장지로 만든 모자가 커서 양쪽 끝을 귀로 받칩니다."],
-    ["costume-shop", "tea-fox", 219, 213, "pumpkin-spout", 259, 216, 24, "호박 주전자 코끼리", "주전자 분장에 가짜 주둥이를 달았더니 진짜 코와 나란히 두 개입니다."]
+    ["lantern-lane", "tablecloth-ghost", 227, 195, "basket-cuff", 205, 202, 23, "사탕 바구니 팔찌 오리", "사탕 바구니가 날개에 끼었어요. 그래도 사탕은 받을 수 있어요. 여기요, 여기!"],
+    ["lantern-lane", "wool-loop", 246, 165, "candy-telescope", 247, 168, 22, "사탕 망원경 수달", "사탕 망원경으로 보는데 아무것도 안 보여요. 저쪽 구멍에 사탕이 꽉 끼었네요."],
+    ["lantern-lane", "back-stretch", 292, 240, "bat-umbrella", 284, 185, 23, "우산 날개 펭귄", "박쥐 날개 우산이 바람에 뒤집혔어요. 덕분에 사탕 그릇이 됐어요."],
+    ["lantern-lane", "route-pointer", 330, 155, "striped-sweet", 314, 202, 22, "줄무늬 꼬리 족제비", "줄무늬 사탕인 줄 알고 리본을 묶었는데… 제 꼬리였어요."],
+    ["lantern-lane", "shy-napkin", 382, 165, "lantern-shadow", 365, 177, 23, "손가락 그림자 너구리", "등불 앞에서 토끼 그림자를 만들었어요. 제 귀도 따라서 쫑긋해요."],
+    ["lantern-lane", "encore-bouquet", 410, 200, "pocket-overflow", 377, 161, 21, "사탕 주머니 도롱뇽", "주머니에 사탕이 꽉 찼어요. 단추 하나가 버티는 중이니 건드리지 마세요."],
+    ["lantern-lane", "kite-tangle", 298, 252, "owl-peek", 297, 212, 24, "구멍을 엿보는 부엉이", "여우 가면을 반만 썼어요. 가면 눈이랑 제 눈이 서로 쳐다보고 있어요."],
+    ["lantern-lane", "crate-pusher", 276, 250, "wrapper-bonnet", 283, 259, 25, "사탕 모자를 쓴 생쥐", "사탕 포장지로 모자를 만들었는데 너무 커서 귀로 받치고 있어요."],
+    ["costume-shop", "tea-fox", 219, 213, "pumpkin-spout", 259, 216, 24, "호박 주전자 코끼리", "호박 주전자로 변장했어요. 주둥이를 달았더니 코가 두 개가 됐어요."]
   ],
   'parade-square': [
-    ["parade-square", "fiddler", 443, 100, "leaf-train", 422, 113, 20, "낙엽 망토 호저", "망토 뒤에 붙은 낙엽 행렬을 보려고 빙 돌아봅니다."],
-    ["parade-square", "needle-thread", 464, 119, "windup-waddle", 448, 137, 21, "태엽을 감는 오리너구리", "등에 단 종이 태엽 열쇠를 감으려다 제 꼬리만 잡았습니다."],
-    ["parade-square", "butterfly-paw", 486, 76, "licorice-baton", 444, 167, 20, "막대사탕 지휘자 친칠라", "지휘봉을 한입 먹어 끝이 반달 모양으로 패였습니다."],
-    ["parade-square", "bow-robin", 522, 156, "accordion-sleeve", 511, 143, 21, "주름 소매 사슴", "종이 아코디언을 펼치자 옷소매도 똑같이 주름져 늘어납니다."],
-    ["parade-square", "page-turn", 520, 171, "pretzel-horns", 525, 163, 22, "꼬인 뿔 송아지", "프레첼 뿔 한쪽을 살짝 베어 먹어 짝짝이가 됐습니다."],
-    ["parade-square", "sideways-book", 578, 136, "paper-fanfare", 520, 123, 21, "종이 나팔 기니피그", "종이 나팔을 불자 끝이 활짝 핀 꽃처럼 벌어집니다."],
-    ["parade-square", "napkin-rabbit", 579, 85, "spider-mittens", 580, 117, 20, "거미 장갑 아기 곰", "가짜 거미 다리마다 벙어리장갑을 하나씩 끼우느라 바쁩니다."],
-    ["parade-square", "fork-juggle", 537, 168, "ribbon-comet", 556, 169, 22, "꼬마 혜성 날다람쥐", "혜성 꼬리 리본이 제 꼬리에 감겨 한 바퀴를 돌고 있습니다."]
+    ["parade-square", "fiddler", 443, 100, "leaf-train", 422, 113, 20, "낙엽 망토 호저", "망토 뒤에 낙엽이 줄줄이 따라와요. 보려고 돌면 같이 돌아요."],
+    ["parade-square", "needle-thread", 464, 119, "windup-waddle", 448, 137, 21, "태엽을 감는 오리너구리", "등에 태엽을 감으면 움직여요. 그런데 손에 잡히는 건 제 꼬리뿐이에요."],
+    ["parade-square", "butterfly-paw", 486, 76, "licorice-baton", 444, 167, 20, "막대사탕 지휘자 친칠라", "지휘봉을 딱 한 입 먹었어요. 그래서 음악도 반달만큼만 나와요."],
+    ["parade-square", "bow-robin", 522, 156, "accordion-sleeve", 511, 143, 21, "주름 소매 사슴", "아코디언을 펼쳤더니 제 소매도 같이 늘어났어요. 연주는 소매로 할게요."],
+    ["parade-square", "page-turn", 520, 171, "pretzel-horns", 525, 163, 22, "꼬인 뿔 송아지", "프레첼 뿔을 한 입 먹었더니 짝짝이가 됐어요. 반대쪽도 먹으면 맞을까요?"],
+    ["parade-square", "sideways-book", 578, 136, "paper-fanfare", 520, 123, 21, "종이 나팔 기니피그", "빠라밤! 종이 나팔을 불었더니 끝이 꽃처럼 활짝 피었어요."],
+    ["parade-square", "napkin-rabbit", 579, 85, "spider-mittens", 580, 117, 20, "거미 장갑 아기 곰", "거미 다리마다 장갑을 끼워 주고 있어요. 다리가 여덟 개라 바빠요."],
+    ["parade-square", "fork-juggle", 537, 168, "ribbon-comet", 556, 169, 22, "꼬마 혜성 날다람쥐", "꼬마 혜성이에요! 혜성 꼬리 리본이 제 꼬리에 감겨서 빙글 돌고 있어요."]
   ]
 });
