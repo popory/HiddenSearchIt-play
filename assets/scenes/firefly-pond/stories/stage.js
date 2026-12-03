@@ -25,16 +25,28 @@ registerStage({
     ['jam-salute', 95, 208], ['florist-otter', 150, 338], ['melon-measure', 545, 273], ['napkin-rabbit', 88, 230], ['milk-pour', 75, 190], ['tea-sniffer', 333, 108],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
+  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  props: [
+    ['honey-jars', 553, 18, 8.2, 1, 'picnic'], ['lantern-string', 99, 137, 15.3, 1], ['melon-lantern', 585, 258, 13.3], ['reading-cushions', 329, 98, 9.9, 1, 'picnic'],
+    ['tea-set', 288, 392, 15, 0, 'picnic'], ['picnic-lantern', 103, 242, 14.8, 1, 'lighthouse'], ['stargaze-mat', 580, 334, 14.9], ['lily-cushion', 467, 277, 11.8],
+    ['melon-stall', 440, 41, 13.6], ['firefly-jar', 593, 105, 8.6, 1], ['picture-books', 208, 260, 12.4, 0, 'picnic'], ['stump-seats', 105, 315, 15.6, 1, 'picnic'],
+    ['firefly-jar', 155, 203, 10.4], ['lily-cushion', 281, 344, 13], ['tea-set', 103, 365, 14.5, 0, 'picnic'], ['lantern-string', 413, 105, 14.4, 1],
+    ['melon-stall', 585, 54, 14.1, 1], ['picnic-lantern', 497, 22, 9.4, 1, 'lighthouse'], ['honey-jars', 515, 314, 14.5, 0, 'picnic'], ['reading-cushions', 434, 320, 14.6, 0, 'picnic'],
+    ['stargaze-mat', 508, 85, 9.6, 1], ['melon-lantern', 230, 376, 15.8, 1], ['picture-books', 538, 357, 14.3, 0, 'picnic'], ['stump-seats', 383, 69, 9.9, 0, 'picnic'],
+    ['tea-set', 592, 28, 7.8, 0, 'picnic'], ['firefly-jar', 587, 300, 12.2, 1], ['stargaze-mat', 239, 299, 14.2, 1], ['stump-seats', 539, 130, 11.3, 1, 'picnic'],
+  ],
   crowd: [
+    /* 바닥 위치 점검(2026-12-03)으로 벽에서 내려온 친구 자리를 채운다 */
+    ['reading-badger', 470, 340], ['map-reader', 560, 300], ['tea-warmer', 150, 380],
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
     ['tart-mouse', 250, 205], ['strap-knot', 345, 100], ['dough-knead', 395, 90], ['pancake-chick', 55, 145], ['kneeling-server', 80, 215],
     ['twig-conductor', 128, 205], ['shoulder-ride', 105, 227], ['hamper-cat', 553, 287], ['scarecrow-pretend', 495, 76], ['cherry-scooter', 109, 257], ['berry-offer', 421, 175],
     ['page-turn', 499, 57], ['knitting-mouse', 389, 100], ['kerchief-giggle', 473, 56], ['pear-polish', 523, 149], ['painter-watch', 417, 90], ['needle-thread', 318, 170],
-    ['apron-yawn', 361, 176], ['pancake-chick', 236, 201], ['wool-winder', 46, 297], ['berry-spines', 451, 163], ['cupcake-mole', 504, 122], ['audience-granny', 83, 170],
-    ['leaf-lens', 585, 117], ['orange-peel', 89, 260], ['triangle-player', 44, 311], ['barrow-nap', 170, 327], ['bow-robin', 121, 193], ['tea-fox', 36, 153],
-    ['tart-mouse', 49, 155], ['tablecloth-ghost', 410, 139], ['sideways-book', 524, 121], ['apple-bonk', 360, 111], ['cake-face', 436, 130], ['wool-loop', 168, 311],
+    ['apron-yawn', 361, 176], ['pancake-chick', 236, 201], ['wool-winder', 99, 291], ['berry-spines', 451, 163], ['cupcake-mole', 504, 122], ['audience-granny', 83, 170],
+    ['leaf-lens', 585, 117], ['orange-peel', 89, 260], ['triangle-player', 102, 321], ['barrow-nap', 170, 327], ['bow-robin', 121, 193], ['tea-fox', 63, 153],
+    ['tart-mouse', 49, 155], ['tablecloth-ghost', 414, 120], ['sideways-book', 524, 121], ['apple-bonk', 360, 111], ['cake-face', 436, 130], ['wool-loop', 168, 311],
     ['sugar-swim', 147, 263], ['lemon-squeeze', 121, 275], ['hammock-nap', 550, 108], ['clap-squirrels', 195, 381], ['balloon-hedgehog', 578, 129], ['tart-pride', 538, 289],
-    ['flag-wave', 74, 242], ['apple-dance', 515, 279], ['pear-wobble', 565, 280], ['scarf-dream', 342, 157], ['spoon-cheer', 473, 325],
+    ['flag-wave', 102, 234], ['apple-dance', 515, 279], ['pear-wobble', 565, 280], ['scarf-dream', 342, 157], ['spoon-cheer', 473, 325],
   ],
   locals: {
     'melon-grin': ['수박 먹는 곰', '수박을 크게 한 입 먹었더니 입가에 초승달이 떴어요. 오늘 밤 달은 두 개예요.'],
@@ -117,9 +129,9 @@ registerStage({
     },
   ],
   hides: [
-    [110, 200], [125, 260], [150, 320], [180, 380], [150, 355], [60, 300], [95, 245],
-    [340, 172], [400, 170], [320, 115], [480, 65], [515, 135], [470, 155],
-    [570, 115], [430, 145], [530, 280], [560, 265], [500, 335], [520, 320], [470, 340], [300, 265], [420, 262],
+    [110, 200], [125, 260], [150, 320], [180, 380], [150, 355], [95, 245],
+    [340, 172], [400, 170], [480, 65], [515, 135], 
+    [570, 115], [530, 280], [560, 265], [500, 335], [520, 320], [470, 340], [300, 265], [420, 262],
     [70, 165], [140, 240], [390, 160],
   ],
   mySpot: {
@@ -209,11 +221,11 @@ addLocalScenes(stagePacks['firefly-pond'].zones, stagePacks['firefly-pond'].voic
     ["animals/lantern-tongs", 239, 239, 25.1, "등잔 심지 집게로 자기 펭귄", "심지 집게로 삐죽 선 깃털 하나를 집었어요. 등불 손질하는 김에 몸단장도 했어요."],
     ["animals/juice-tap", 224, 316, 27.7, "수박즙 통 꼭지 비버", "수박즙 꼭지를 살짝 돌리면 딱 한 방울이 나와요. 혀끝으로 받는 게 비법이에요."],
     ["animals/seed-tweezers", 133, 387, 30.2, "핀셋 들쥐", "핀셋으로 수박씨를 집으려다 제 까만 코를 집을 뻔했어요. 색이 너무 비슷해요."],
-    ["animals/paper-shade", 20, 281, 26.6, "종이 등갓 오리", "종이 등갓을 썼더니 앞이 안 보여요. 부리로 밀어서 창을 만들었어요."],
+    ["animals/paper-shade", 96, 300, 27.3, "종이 등갓 오리", "종이 등갓을 썼더니 앞이 안 보여요. 부리로 밀어서 창을 만들었어요."],
     ["animals/wedge-measure", 171, 278, 26.5, "수박 조각 너구리", "수박 조각을 얼굴에 대니 웃는 입이랑 모양이 똑같아요. 히죽!"],
     ["animals/juice-apron", 165, 238, 25.1, "앞치마 아기 곰", "앞치마에 수박즙이 묻었는데 수박 모양으로 접으니 무늬 같죠? 비밀이에요."],
-    ["animals/lantern-hook", 49, 341, 28.6, "등불 걸이 왜가리", "등불 걸이랑 제 부리, 누가 더 길까요? 대 보니 제가 조금 더 길어요."],
-    ["animals/skewer-seeds", 63, 276, 26.4, "과일 꼬치 고슴도치", "과일 꼬치를 등에 잠깐 꽂아 놨더니 어디 뒀는지 까먹었어요. 빈손만 보여요."]
+    ["animals/lantern-hook", 102, 339, 28.5, "등불 걸이 왜가리", "등불 걸이랑 제 부리, 누가 더 길까요? 대 보니 제가 조금 더 길어요."],
+    ["animals/skewer-seeds", 102, 273, 26.3, "과일 꼬치 고슴도치", "과일 꼬치를 등에 잠깐 꽂아 놨더니 어디 뒀는지 까먹었어요. 빈손만 보여요."]
   ],
   "pond": [
     ["animals/pad-parasol", 335, 221, 24.5, "연잎 거북", "연잎을 우산처럼 기울였더니 고인 물이 전부 제 발로 쏟아졌어요."],

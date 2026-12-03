@@ -26,13 +26,23 @@ registerStage({
     ['cherry-earrings', 390, 155],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
+  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  props: [
+    ['snowman', 273, 330, 23.3, 1, 'first-snow-bakery'], ['reading-cushions', 285, 83, 9.6, 0, 'picnic'], ['mini-sled', 386, 383, 16, 1, 'first-snow-bakery'], ['rocking-chair', 552, 253, 18.9],
+    ['orange-basket', 369, 286, 13.9], ['yarn-basket', 452, 245, 13, 1, 'picnic'], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
+    ['boot-row', 377, 334, 14.9, 0, 'greenhouse'], ['tea-set', 174, 344, 14.1, 1, 'picnic'], ['lamp-post-snow', 263, 264, 26.9, 0, 'first-snow-bakery'], ['firewood-pile', 445, 364, 20, 1],
+    ['snowman', 428, 286, 21.8, 1, 'first-snow-bakery'], ['reading-cushions', 503, 274, 13.7, 1, 'picnic'], ['boot-row', 509, 187, 11.8, 1, 'greenhouse'], ['towel-rack', 362, 140, 13.9, 1],
+    ['rocking-chair', 314, 285, 19.8, 1], ['mini-sled', 97, 284, 13.9, 1, 'first-snow-bakery'], ['firewood-pile', 218, 309, 18.5, 1], ['lamp-post-snow', 463, 272, 27.2, 0, 'first-snow-bakery'],
+    ['orange-basket', 494, 340, 15.1, 1], ['yarn-basket', 314, 375, 15.8, 0, 'picnic'], ['tea-set', 397, 357, 14.3, 0, 'picnic'], ['cocoa-pot', 396, 307, 12.3],
+    ['towel-rack', 418, 376, 20.4, 1], ['rocking-chair', 120, 328, 21.1], ['boot-row', 217, 266, 13.5, 1, 'greenhouse'], ['tea-set', 518, 257, 12.3, 1, 'picnic'],
+  ],
   crowd: [
     ['needle-thread', 483, 215], ['balloon-hedgehog', 308, 341], ['cupcake-mole', 359, 246], ['flag-wave', 228, 238], ['leaf-lens', 469, 191], ['apple-bonk', 351, 130],
     ['apple-dance', 262, 250], ['cream-whisk', 332, 255], ['tart-pride', 560, 192], ['daisy-sniff', 292, 101], ['route-pointer', 460, 158], ['tea-fox', 492, 108],
     ['wool-winder', 530, 171], ['clap-squirrels', 84, 297], ['crate-pusher', 324, 374], ['scarecrow-pretend', 561, 107], ['cake-face', 373, 177], ['pear-polish', 121, 343],
-    ['bow-robin', 85, 265], ['back-stretch', 96, 347], ['ear-cup', 179, 310], ['audience-granny', 406, 159], ['twig-conductor', 295, 315], ['bubble-blower', 266, 278],
+    ['bow-robin', 84, 288], ['back-stretch', 111, 333], ['ear-cup', 179, 310], ['audience-granny', 406, 159], ['twig-conductor', 295, 315], ['bubble-blower', 266, 278],
     ['butterfly-paw', 222, 305], ['tea-fan', 509, 199], ['berry-offer', 310, 356], ['shoulder-ride', 157, 270], ['juice-giggle', 581, 135], ['sideways-book', 260, 119],
-    ['hamper-cat', 75, 307], ['fork-juggle', 39, 302], ['dish-hedgehog', 182, 354], ['cherry-scooter', 296, 366], ['kneeling-server', 547, 194], ['shy-napkin', 57, 288],
+    ['hamper-cat', 75, 307], ['fork-juggle', 81, 315], ['dish-hedgehog', 182, 354], ['cherry-scooter', 296, 366], ['kneeling-server', 516, 192], ['shy-napkin', 57, 288],
     ['horn-turtle', 198, 354], ['berry-spines', 215, 330], ['tray-balance', 247, 251], ['napkin-rabbit', 586, 118], ['tart-mouse', 162, 282], ['tea-sniffer', 456, 206],
     ['sketching-owl', 378, 142], ['lemon-squeeze', 492, 181],
   ],
@@ -117,10 +127,10 @@ registerStage({
     },
   ],
   hides: [
-    [80, 280], [140, 280], [190, 340], [110, 350], [60, 305], [220, 320], [240, 125], [300, 110], [345, 115],
-    [385, 170], [345, 250], [300, 245], [440, 165], [470, 210], [500, 190], [540, 185], [255, 265], [270, 330],
-    [310, 370], [290, 300], [555, 290], [520, 330], [480, 115], [540, 112], [160, 135], [115, 205], [395, 140],
-    [575, 125], [250, 240], [200, 305],
+    [80, 280], [140, 280], [190, 340], [220, 320], [240, 125], [300, 110], [345, 115],
+    [385, 170], [440, 165], [470, 210], [500, 190], [255, 265], [270, 330],
+    [310, 370], [290, 300], [555, 290], [520, 330], [480, 115], [540, 112], [395, 140],
+    [575, 125], [200, 305],
   ],
   mySpot: {
     blanket: { art: 'props/picnic-blanket', x: 480, y: 315, size: 26 },
@@ -204,16 +214,16 @@ registerStage({
 
 addLocalScenes(stagePacks['snow-lodge-spa'].zones, stagePacks['snow-lodge-spa'].voices, stagePacks['snow-lodge-spa'].labels, {
   "lodge-porch": [
-    ["animals/porch-key", 120, 247, 25.4, "산장 열쇠 고리 들쥐", "산장 열쇠는 제가 지켜요. 어깨에 걸고 가슴을 펴면 문지기 같죠?"],
-    ["animals/snow-broom", 100, 381, 30.0, "작은 눈비 거위", "눈비를 날개 밑에 끼우니 꼬리깃이랑 나란해요. 같이 털면 두 배로 깨끗해요."],
+    ["animals/porch-key", 126, 276, 26.5, "산장 열쇠 고리 들쥐", "산장 열쇠는 제가 지켜요. 어깨에 걸고 가슴을 펴면 문지기 같죠?"],
+    ["animals/snow-broom", 123, 336, 28.4, "작은 눈비 거위", "눈비를 날개 밑에 끼우니 꼬리깃이랑 나란해요. 같이 털면 두 배로 깨끗해요."],
     ["animals/wood-wedge", 137, 316, 27.7, "장작 쐐기 비버", "장작 쐐기를 앞니 옆에 세워 각도를 맞추는 중이에요. 제 이가 기준이에요."],
-    ["animals/shoe-tree", 225, 367, 29.5, "장화 모양 잡는 나무틀 토끼", "이거 장화 아니었어요? 발을 넣으려는데 나무가 꽉 차 있어요."],
+    ["animals/shoe-tree", 225, 351, 28.9, "장화 모양 잡는 나무틀 토끼", "이거 장화 아니었어요? 발을 넣으려는데 나무가 꽉 차 있어요."],
     ["animals/mat-roll", 188, 273, 26.3, "현관 매트 오소리", "현관 매트를 말았더니 위에 올려놨던 제 발도 같이 말려 올라갔어요."],
     ["animals/coat-hook", 105, 316, 27.7, "옷걸이 고리 기린", "옷걸이 고리를 목에 걸고 똑바로 섰어요. 외투 걸어 두실 분 계세요?"],
-    ["animals/drying-peg", 100, 238, 25.1, "젖은 털 양", "젖은 털을 집게로 집었더니 양갈래 머리가 됐어요. 마를 때까지 이대로 있을래요."],
+    ["animals/drying-peg", 108, 279, 26.6, "젖은 털 양", "젖은 털을 집게로 집었더니 양갈래 머리가 됐어요. 마를 때까지 이대로 있을래요."],
     ["animals/porch-lamp", 157, 343, 28.7, "현관 등 햄스터", "현관 등을 닦는데 둥근 유리에 제 볼이 엄청 크게 비쳐요. 원래 이만하진 않아요."],
     ["animals/boot-jack", 188, 297, 27.1, "장화 벗기 판 강아지", "장화 벗기 판에 발을 걸고 온몸으로 당기는 중이에요. 장화랑 너무 정들었나 봐요."],
-    ["animals/log-cradle", 34, 330, 28.2, "장작 천 가방 다람쥐", "장작 가방이 흔들침대 같아서 안고 흔들어 줬어요. 장작도 잘 자요."]
+    ["animals/log-cradle", 93, 321, 27.9, "장작 천 가방 다람쥐", "장작 가방이 흔들침대 같아서 안고 흔들어 줬어요. 장작도 잘 자요."]
   ],
   "hot-spring": [
     ["animals/cedar-bucket", 304, 182, 23.2, "나무 목욕통 너구리", "목욕통을 뒤집어 물을 털었는데 마지막 한 방울이 제 머리로 떨어졌어요."],

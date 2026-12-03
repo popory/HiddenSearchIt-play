@@ -1891,6 +1891,7 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
         const ent = addImageLayer(sc, obj.art, obj.x * sc.W / 600, obj.y * sc.H / 400, obj.size * sc.H / 400);
         if (ent) {
           ent.editObject = obj; ent.zone = zone; ent.isShadowProp = obj.art.startsWith('props/');
+          if (obj.flip) ent.flip = true;
           if (theme.id === 'lighthouse' && obj.art === 'props/blue-napkin') sc.windNapkin = ent;
           if (theme.id === 'lighthouse' && obj.art === 'props/laundry-line' && layerImages['lighthouse/props/laundry-line-b']) ent.frames = [ent.art, layerImages['lighthouse/props/laundry-line-b']];
           if (theme.id === 'greenhouse' && obj.art === 'props/catch-bowls') sc.catchBowls = ent;

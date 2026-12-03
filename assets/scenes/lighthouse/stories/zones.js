@@ -80,7 +80,7 @@ const lighthouseVisitors = [
   ['postyard', 'bow-robin', 181, 186], ['postyard', 'tea-fan', 307, 174],
   ['hill', 'spoon-cheer', 372, 273], ['hill', 'berry-offer', 293, 259],
   ['hill', 'cup-catch', 318, 263], ['hill', 'kneeling-server', 399, 319],
-  ['hill', 'cake-face', 424, 324], ['hill', 'flower-nap', 536, 288],
+  ['hill', 'cake-face', 424, 324], ['hill', 'flower-nap', 513, 279],
   // 밀도 보강 (2026-12-01): 빈 잔디와 언덕에 무리를 만들어 숨는 손님이 혼자 서 있지 않게 한다.
   // 앞마당: 초대장을 읽고 손질하는 친구들
   ['postyard', 'sideways-book', 262, 120], ['postyard', 'ear-cup', 240, 100],

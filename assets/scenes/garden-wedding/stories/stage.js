@@ -22,19 +22,29 @@ registerStage({
     ['crate-pusher', 95, 297], ['bow-robin', 65, 312], ['apple-dance', 410, 327], ['sideways-book', 420, 342], ['pear-wobble', 575, 175],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
+  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  props: [
+    ['petal-basket', 132, 314, 14.5, 1], ['veil-stand', 315, 148, 15.7], ['guest-chair', 21, 119, 13.3], ['wedding-cake', 222, 390, 20.7],
+    ['gift-table', 588, 155, 15.9, 1], ['tea-set', 15, 232, 11.8, 1, 'picnic'], ['flower-arch', 410, 155, 27], ['gift-strawberry-cake', 354, 391, 16.2, 1, 'picnic'],
+    ['flower-buckets', 473, 298, 18.2, 1, 'flower-market'], ['ribbon-basket', 249, 337, 13.9, 1, 'flower-market'], ['flower-basket', 222, 148, 11.7, 1, 'picnic'], ['tea-tray-tower', 545, 211, 15.8, 1, 'picnic'],
+    ['petal-basket', 109, 126, 10.5], ['tea-set', 497, 140, 10, 0, 'picnic'], ['ribbon-basket', 71, 273, 12.7, 0, 'flower-market'], ['flower-buckets', 60, 195, 15.4, 1, 'flower-market'],
+    ['flower-arch', 95, 168, 27.7], ['gift-strawberry-cake', 365, 179, 11.6, 0, 'picnic'], ['tea-tray-tower', 404, 343, 19.5, 0, 'picnic'], ['flower-basket', 378, 299, 15.2, 0, 'picnic'],
+    ['gift-table', 190, 328, 21.2, 1], ['wedding-cake', 470, 176, 14.9], ['guest-chair', 250, 390, 20.7], ['veil-stand', 540, 144, 15.6],
+    ['tea-set', 357, 358, 14.3, 1, 'picnic'], ['flower-buckets', 582, 189, 15.2, 1, 'flower-market'], ['guest-chair', 518, 180, 15, 1],
+  ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
     ['icing-taste', 365, 242], ['flower-nap', 560, 160], ['kite-tangle', 470, 262], ['cup-catch', 150, 202],
-    ['audience-granny', 495, 225], ['tea-sniffer', 163, 248], ['horn-turtle', 79, 316], ['clap-squirrels', 515, 320], ['balloon-hedgehog', 22, 217], ['tea-fan', 46, 161],
-    ['pancake-chick', 207, 317], ['spoon-cheer', 172, 205], ['book-peek', 51, 315], ['twig-conductor', 153, 323], ['kerchief-giggle', 387, 307], ['apple-bonk', 187, 297],
-    ['route-pointer', 101, 191], ['carrot-magician', 380, 346], ['napkin-rabbit', 477, 253], ['berry-spines', 416, 118], ['kite-tangle', 87, 243], ['butterfly-paw', 386, 237],
+    ['audience-granny', 495, 225], ['tea-sniffer', 163, 248], ['horn-turtle', 79, 316], ['clap-squirrels', 483, 318], ['balloon-hedgehog', 22, 217], ['tea-fan', 46, 161],
+    ['pancake-chick', 207, 317], ['spoon-cheer', 172, 205], ['book-peek', 72, 303], ['twig-conductor', 153, 323], ['kerchief-giggle', 387, 307], ['apple-bonk', 187, 297],
+    ['route-pointer', 101, 191], ['carrot-magician', 380, 346], ['napkin-rabbit', 477, 253], ['berry-spines', 393, 144], ['kite-tangle', 87, 243], ['butterfly-paw', 386, 237],
     ['pear-polish', 487, 244], ['cherry-scooter', 426, 287], ['orange-peel', 193, 233], ['needle-thread', 445, 318], ['shoulder-ride', 142, 217], ['triangle-player', 451, 127],
-    ['tea-fox', 552, 208], ['map-reader', 523, 215], ['flag-wave', 458, 196], ['cream-whisk', 68, 341], ['knitting-mouse', 117, 317], ['kneeling-server', 80, 286],
+    ['tea-fox', 552, 208], ['map-reader', 523, 215], ['flag-wave', 458, 196], ['cream-whisk', 93, 324], ['knitting-mouse', 117, 317], ['kneeling-server', 80, 286],
     ['florist-otter', 461, 170], ['fork-juggle', 26, 173], ['reading-badger', 434, 166], ['cup-catch', 113, 293], ['apron-yawn', 399, 175], ['juice-giggle', 533, 170],
     ['encore-bouquet', 205, 292], ['page-turn', 244, 186], ['fruit-tally', 411, 288], ['cherry-earrings', 351, 206], ['painter-watch', 51, 189], ['tart-mouse', 24, 186],
     ['hammock-nap', 450, 255], ['shy-napkin', 546, 196], ['scarecrow-pretend', 577, 196], ['barrow-nap', 139, 294], ['ear-cup', 61, 172], ['mushroom-reader', 175, 343],
     ['applauding-beaver', 194, 162], ['bubble-blower', 132, 331], ['cupcake-mole', 576, 149], ['rose-postmouse', 449, 340], ['back-stretch', 389, 359], ['daisy-sniff', 454, 328],
-    ['cake-face', 194, 313], ['melon-measure', 345, 337], ['sketching-owl', 543, 316], ['tart-pride', 168, 324], ['scarf-dream', 413, 131], ['stage-bow', 339, 235],
+    ['cake-face', 194, 313], ['melon-measure', 345, 337], ['sketching-owl', 486, 309], ['tart-pride', 168, 324], ['scarf-dream', 413, 131], ['stage-bow', 339, 235],
   ],
   locals: {
     'hat-salute': ['모자 인사 당나귀', '축하드려요! 모자를 벗었더니 눌려 있던 귀가 퐁 튀어나왔어요. 귀도 같이 인사하는 거예요.'],
@@ -116,10 +126,10 @@ registerStage({
     },
   ],
   hides: [
-    [40, 176], [100, 206], [130, 192], [20, 232], [95, 252], [120, 302], [175, 242], [200, 302],
+    [100, 206], [130, 192], [20, 232], [95, 252], [120, 302], [175, 242], [200, 302],
     [70, 292], [245, 200], [330, 200], [335, 342], [420, 302], [475, 218], [420, 170],
-    [590, 190], [470, 190], [530, 206], [430, 122], [215, 166], [530, 322], [400, 352], [380, 322],
-    [60, 332], [160, 332], [440, 332],
+    [590, 190], [470, 190], [530, 206], [215, 166], [400, 352], [380, 322],
+    [160, 332], [440, 332],
   ],
   mySpot: {
     blanket: { art: 'props/picnic-blanket', x: 480, y: 362, size: 26 },
@@ -205,11 +215,11 @@ addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].
   "tent": [
     ["animals/veil-comb", 93, 142, 21.8, "베일 빗 양", "베일 빗을 뺐는데 제 곱슬털만 한 움큼 딸려 나와요. 베일은 어디 갔죠?"],
     ["animals/rose-lapel", 162, 140, 21.8, "단춧구멍 장미 향 비버", "단춧구멍 장미 향을 맡고 싶은데 턱을 아무리 당겨도 코가 안 닿아요."],
-    ["animals/button-cushion", 24, 278, 26.5, "하트 핀쿠션 햄스터", "하트 핀쿠션은 뒤쪽이 폭신해요. 바늘 없는 쪽만 골라 기대고 있어요."],
+    ["animals/button-cushion", 42, 267, 26.1, "하트 핀쿠션 햄스터", "하트 핀쿠션은 뒤쪽이 폭신해요. 바늘 없는 쪽만 골라 기대고 있어요."],
     ["animals/silk-sash", 134, 143, 21.9, "허리띠 거위", "허리띠를 리본으로 묶었더니 제 짧은 꼬리만 쏙 나와요. 이것도 장식이에요."],
     ["animals/powder-puff", 66, 143, 21.9, "분첩 토끼", "분첩을 톡톡 두드렸는데 한쪽 귀만 하얘졌어요. 반대쪽도 해 주실래요?"],
     ["animals/shoehorn-cane", 211, 359, 29.2, "긴 구둣주걱 두더지", "긴 구둣주걱을 짚으니 신사 지팡이 같죠? 예복이랑 아주 잘 어울려요."],
-    ["animals/blush-brush", 31, 359, 29.2, "볼터치 붓 고양이", "볼터치 붓을 코 아래에 대면 수염이 하나 더 생겨요. 오늘만 멋 부려요."],
+    ["animals/blush-brush", 105, 333, 28.3, "볼터치 붓 고양이", "볼터치 붓을 코 아래에 대면 수염이 하나 더 생겨요. 오늘만 멋 부려요."],
     ["animals/tie-pleat", 53, 263, 25.9, "접힌 넥타이 거북", "넥타이를 당겼더니 나비 모양이 시무룩하게 처졌어요. 저보다 더 긴장했나 봐요."],
     ["animals/mirror-fan", 24, 140, 21.8, "접이 거울 오리", "접이 거울을 펴니 제가 둘이에요. 둘 다한테 인사했어요. 안녕, 안녕!"],
     ["animals/shawl-clip", 117, 233, 24.9, "어깨 숄 알파카", "숄을 집게로 고정했는데 털에 다 묻혀서 집게만 동동 떠 보여요."]
@@ -217,9 +227,9 @@ addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].
   "aisle": [
     ["animals/usher-cushion", 280, 124, 21.2, "안내원이 하객 방석 생쥐", "하객 방석을 나르는 중이에요. 머리에 이었더니 눈만 겨우 나와요."],
     ["animals/aisle-fan", 279, 298, 27.1, "장미 부채 사슴", "장미 부채 뒤에 숨었는데 꽃 사이로 제 코가 튀어나왔어요. 안 보이는 거 맞죠?"],
-    ["animals/program-fold", 227, 120, 21.1, "그림 순서지 비버", "순서지를 접어 목에 대니 나비넥타이가 됐어요. 순서는 나중에 읽을게요."],
+    ["animals/program-fold", 231, 144, 22, "그림 순서지 비버", "순서지를 접어 목에 대니 나비넥타이가 됐어요. 순서는 나중에 읽을게요."],
     ["animals/petal-sachet", 319, 125, 21.2, "꽃잎 주머니 오소리", "꽃잎 주머니를 꼭 쥐었더니 머리 위로 꽃잎이 퐁 솟았어요. 미리 축하해요!"],
-    ["animals/arch-bow", 361, 120, 21.1, "꽃아치 리본 수달", "꽃아치 리본을 묶어 주려고 까치발을 들었어요. 뒷발이 꼬여도 괜찮아요."],
+    ["animals/arch-bow", 360, 138, 21.8, "꽃아치 리본 수달", "꽃아치 리본을 묶어 주려고 까치발을 들었어요. 뒷발이 꼬여도 괜찮아요."],
     ["animals/ring-glove", 293, 172, 22.8, "장갑 낀 발 기니피그", "반지 받침이 비어 있길래 제 발도장을 올려 뒀어요. 반지는 곧 와요."],
     ["animals/satin-seat", 254, 149, 22.1, "매끈한 의자 커버 위 고슴도치", "의자 커버가 너무 매끈해서 자꾸 미끄러져요. 등을 꼿꼿이 세우고 버티는 중이에요."],
     ["animals/rose-chain", 382, 145, 21.9, "장미 장식 줄 강아지", "장미가 몇 송이인지 세다 보니 마지막 한 송이가 제 꼬리에 걸려 있었어요."],
@@ -227,15 +237,15 @@ addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].
     ["animals/guest-pin", 283, 256, 25.7, "가슴 작은 홍학", "좌석 꽃핀이 제 깃털이랑 같은 색이라 어디 달았는지 저도 못 찾겠어요."]
   ],
   "party": [
-    ["animals/cake-paddle", 504, 61, 19.1, "케이크 서버 곰", "케이크 서버에 비친 제 입가에 크림이 묻었어요. 냠, 해결했어요."],
-    ["animals/meringue-cloud", 569, 60, 19.0, "하얀 머랭 양", "머랭을 머리 옆에 대 보니 제 곱슬머리랑 똑같아요. 어느 쪽이 머랭일까요?"],
-    ["animals/flute-berry", 454, 62, 19.1, "긴 잔 바닥 딸기 햄스터", "잔 바닥 딸기를 꺼내려다 코에 동그란 자국만 생겼어요. 딸기는 아직 저 아래 있어요."],
-    ["animals/waltz-card", 413, 61, 19.1, "그림 춤 순서표 토끼", "춤 순서표를 거꾸로 들고 있었나 봐요. 그래서 자꾸 뒤로 가는 거였어요."],
-    ["animals/tambourine-sleeve", 536, 64, 19.2, "탬버린 여우", "탬버린을 팔찌처럼 끼우면 어깨만 들썩여도 찰랑찰랑 소리가 나요."],
-    ["animals/cake-doily", 479, 89, 20.0, "레이스 받침 다람쥐", "레이스 받침 너머로 보면 세상이 다 꽃무늬예요. 제 얼굴도요."],
-    ["animals/dessert-spoon", 579, 97, 20.3, "작은 디저트 숟가락 두더지", "숟가락은 작고 푸딩은 커요. 그래도 오늘 안에 다 먹을 거예요."],
-    ["animals/macaron-ear", 509, 99, 20.4, "마카롱 생쥐", "마카롱이 제 귀보다 조금 커요. 한입만 먹으면 똑같아지겠죠?"],
-    ["animals/icing-whisk", 573, 283, 26.6, "거품기 오리", "거품기를 들었더니 크림이 뾰족하게 늘어나요. 부리가 하나 더 생겼어요."],
-    ["animals/ribbon-toes", 447, 93, 20.2, "춤 신발 리본 사슴", "춤 신발 리본이 너무 길어서요. 방금 제 발로 밟았는데 못 본 척해 주세요."]
+    ["animals/cake-paddle", 504, 138, 22, "케이크 서버 곰", "케이크 서버에 비친 제 입가에 크림이 묻었어요. 냠, 해결했어요."],
+    ["animals/meringue-cloud", 531, 138, 21.9, "하얀 머랭 양", "머랭을 머리 옆에 대 보니 제 곱슬머리랑 똑같아요. 어느 쪽이 머랭일까요?"],
+    ["animals/flute-berry", 480, 138, 22, "긴 잔 바닥 딸기 햄스터", "잔 바닥 딸기를 꺼내려다 코에 동그란 자국만 생겼어요. 딸기는 아직 저 아래 있어요."],
+    ["animals/waltz-card", 429, 141, 22.1, "그림 춤 순서표 토끼", "춤 순서표를 거꾸로 들고 있었나 봐요. 그래서 자꾸 뒤로 가는 거였어요."],
+    ["animals/tambourine-sleeve", 519, 138, 22, "탬버린 여우", "탬버린을 팔찌처럼 끼우면 어깨만 들썩여도 찰랑찰랑 소리가 나요."],
+    ["animals/cake-doily", 468, 141, 21.9, "레이스 받침 다람쥐", "레이스 받침 너머로 보면 세상이 다 꽃무늬예요. 제 얼굴도요."],
+    ["animals/dessert-spoon", 561, 144, 22.1, "작은 디저트 숟가락 두더지", "숟가락은 작고 푸딩은 커요. 그래도 오늘 안에 다 먹을 거예요."],
+    ["animals/macaron-ear", 522, 147, 22.2, "마카롱 생쥐", "마카롱이 제 귀보다 조금 커요. 한입만 먹으면 똑같아지겠죠?"],
+    ["animals/icing-whisk", 537, 240, 25, "거품기 오리", "거품기를 들었더니 크림이 뾰족하게 늘어나요. 부리가 하나 더 생겼어요."],
+    ["animals/ribbon-toes", 447, 141, 22, "춤 신발 리본 사슴", "춤 신발 리본이 너무 길어서요. 방금 제 발로 밟았는데 못 본 척해 주세요."]
   ]
 });

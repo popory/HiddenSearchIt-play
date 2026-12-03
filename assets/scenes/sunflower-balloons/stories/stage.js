@@ -20,6 +20,16 @@ registerStage({
     ['bubble-blower', 575, 305], ['crate-pusher', 240, 250], ['fork-juggle', 266, 220],
   ],
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
+  /* 배경 소품 채우기(2026-12-03): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
+  props: [
+    ['trail-sign', 362, 204, 19.1, 1, 'picnic'], ['apple-pear-basket', 116, 393, 17.4, 1, 'picnic'], ['fruit-crates', 426, 389, 18.4, 1, 'picnic'], ['lemonade', 12, 138, 11.5, 1, 'picnic'],
+    ['gift-pinwheel', 180, 274, 17.6, 1, 'picnic'], ['mini-balloon', 487, 193, 15.3], ['seed-sacks', 400, 306, 18.4], ['sunflower-pot', 11, 223, 16.2, 1],
+    ['maze-sign', 223, 393, 20.8, 1], ['straw-basket', 13, 370, 15.7], ['balloon-fabric', 327, 390, 23], ['wildflower-pot', 97, 137, 11.5, 0, 'picnic'],
+    ['trail-sign', 125, 326, 23.2, 1, 'picnic'], ['maze-sign', 160, 168, 14.7, 1], ['straw-basket', 482, 245, 13], ['seed-sacks', 188, 349, 19.6],
+    ['fruit-crates', 153, 230, 14.5, 0, 'picnic'], ['mini-balloon', 55, 144, 14], ['lemonade', 329, 337, 16.1, 0, 'picnic'], ['wildflower-pot', 257, 270, 14.5, 1, 'picnic'],
+    ['balloon-fabric', 75, 249, 18.7, 1], ['gift-pinwheel', 413, 257, 17.1, 1, 'picnic'], ['sunflower-pot', 71, 362, 20, 1], ['apple-pear-basket', 62, 218, 13.4, 1, 'picnic'],
+    ['seed-sacks', 35, 333, 19.2, 1], ['fruit-crates', 277, 370, 18, 0, 'picnic'], ['sunflower-pot', 421, 347, 19.6, 1], ['balloon-fabric', 396, 229, 18.1, 1],
+  ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
     ['berry-spines', 270, 292], ['daisy-sniff', 590, 280], ['kite-tangle', 300, 300], ['race-fawn', 370, 218], ['kerchief-giggle', 230, 260], ['flower-nap', 500, 170], ['bow-robin', 459, 383], ['map-reader', 160, 206], ['icing-taste', 40, 180], ['applauding-beaver', 230, 350],
