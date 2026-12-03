@@ -272,8 +272,66 @@ function sceneArtOwner(id, art) {
   if (stagePacks[id]) return stagePacks[id].sharedArt.get(art) || id;
   return id;
 }
-// 같은 경로로 교체한 소품은 이전 그림을 캐시한 브라우저에서도 새 원화를 읽는다.
-const updatedPropVersions = {
+// 같은 경로로 교체한 그림은 이전 그림을 캐시한 브라우저에서도 새 원화를 읽는다.
+const updatedArtVersions = {
+  'blossom-river/stories/duck-convoy': '?v=9d96b6bccb',
+  'blossom-river/stories/blossom-crown': '?v=e2e4d2e0d4',
+  'blossom-river/stories/bridge-fishing': '?v=8ca31ac28f',
+  'blossom-river/stories/nap-boat': '?v=c1430050b2',
+  'blossom-river/stories/petal-catch': '?v=eff28e81ea',
+  'blossom-river/stories/rope-tangle': '?v=53734c5e66',
+  'blossom-river/stories/splash-photo': '?v=afeaedef46',
+  'flower-market/stories/bouquet-tower': '?v=45104b9b74',
+  'flower-market/stories/ribbon-jumprope': '?v=cb3fe215fe',
+  'flower-market/stories/sneeze-chain': '?v=2ce1fda059',
+  'garden-wedding/stories/band-mixup': '?v=38427358bd',
+  'garden-wedding/stories/cake-sneak': '?v=ba8a82df2b',
+  'garden-wedding/stories/petal-rain': '?v=d764def7f4',
+  'garden-wedding/stories/ring-dig': '?v=ef3db7442f',
+  'garden-wedding/stories/veil-kite': '?v=7159371d60',
+  'greenhouse/stories/shake-chain': '?v=b0f0afbe05',
+  'station-departure/stories/bench-pile': '?v=e8ed96888a',
+  'station-departure/stories/bento-swap': '?v=523ec84d3b',
+  'station-departure/stories/goodbye-hankies': '?v=071560613b',
+  'station-departure/stories/luggage-nap': '?v=ac31f8a1f3',
+  'station-departure/stories/ticket-hat': '?v=be569bf7f2',
+  'station-departure/stories/whistle-surprise': '?v=6651f8e1ef',
+  'sunflower-balloons/stories/basket-picnic': '?v=344733c242',
+  'sunflower-balloons/stories/binocular-wave': '?v=457b12355d',
+  'sunflower-balloons/stories/fabric-tent': '?v=f60c4be2d7',
+  'sunflower-balloons/stories/hat-parade': '?v=1c1a8f1cbf',
+  'sunflower-balloons/stories/maze-meet': '?v=1561facf0e',
+  'sunflower-balloons/stories/scarecrow-ride': '?v=9b26a6e9dc',
+  'sunflower-balloons/stories/seed-shower': '?v=bb8477a613',
+  'sunflower-balloons/stories/cloud-portrait': '?v=e97bedad89',
+  'sunflower-balloons/stories/valve-whistle': '?v=0a4a6935df',
+  'sunflower-balloons/stories/basket-lining': '?v=9325a9d90d',
+  'sunflower-balloons/stories/cloud-spoon': '?v=494c13c9b1',
+  'sunflower-balloons/stories/basket-knock': '?v=42ee6e84de',
+  'sunflower-balloons/stories/patch-pockets': '?v=f93234ff71',
+  'sunflower-balloons/stories/picnic-post': '?v=19ca452261',
+  'sunflower-balloons/stories/leaf-door': '?v=9b94ab5921',
+  'sunflower-balloons/stories/tall-short': '?v=c32bfccd5e',
+  'station-departure/stories/window-chin': '?v=371f28abdf',
+  'station-departure/stories/sleeper-pocket': '?v=df1eabc3be',
+  'station-departure/stories/rack-sandwich': '?v=1cfbd2b744',
+  'first-snow-bakery/stories/bread-steam': '?v=e9728e8630',
+  'first-snow-bakery/animals/runner-oil': '?v=67fec729c5',
+  'snow-lodge-spa/stories/ladle-cloud': '?v=1f08a79ce0',
+  'snow-lodge-spa/stories/steam-glasses': '?v=89c0cc93dc',
+  'snow-lodge-spa/stories/tub-ducks': '?v=a6b9abe874',
+  'blossom-river/stories/bubble-porthole': '?v=21aa78a68a',
+  'blossom-river/stories/mirror-carp': '?v=eb2a9062ae',
+  'picnic/stories/year-squirrel': '?v=46a830eac3',
+  'harvest-fair/animals/stage-curtain': '?v=945d01d4a1',
+  'greenhouse/animals/gutter-elbow': '?v=e8717f2e33',
+  'firefly-pond/stories/melon-sieve': '?v=5108ae5e0a',
+  'garden-wedding/stories/mirror-pose': '?v=1f6635d497',
+  'lighthouse/stories/bread-binocular': '?v=e73caba833',
+  'flower-market/stories/bell-duet': '?v=591d5dc526',
+  'flower-market/stories/basket-puppy': '?v=51ddd71d12',
+  'flower-market/stories/stamp-paws': '?v=25764ec5c0',
+  'pumpkin-night/stories/mask-eyes': '?v=be09ea596c',
   'picnic/props/teacup-planter': '?v=r59',
   'pumpkin-night/props/potion-shelf': '?v=r59',
   'snow-lodge-spa/props/bath-pail-stack': '?v=r59',
@@ -285,7 +343,7 @@ function sceneArtUrl(id, art) {
     return 'assets/scenes/' + owner + '/' + art + '.png?v=r54';
   }
   const version = owner === 'picnic' && art.startsWith('ui/tray/') ? '?v=picnic2' : sceneImageVersions[owner] || '';
-  return 'assets/scenes/' + owner + '/' + art + '.png' + (updatedPropVersions[owner + '/' + art] || version);
+  return 'assets/scenes/' + owner + '/' + art + '.png' + (updatedArtVersions[owner + '/' + art] || version);
 }
 /* 여러 스테이지가 같이 쓰는 원화(피크닉 구경꾼, 숨는 손님)는 주소마다 한 번만 내려받는다. */
 const pictureCache = new Map();
