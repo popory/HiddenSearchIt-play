@@ -143,14 +143,15 @@
     } else {
       /* 확대해서 볼 때 장면 전체를 다시 그리는 일이 가장 무겁다(특히 모바일). 카메라가 그대로이고 배경 움직임만 바뀌었으면
          먼저 그려 둔 화면(viewBuf)을 다시 쓰고, 그 위에 하늘·바람 효과만 새로 그린다.
-         장면 속 그림이 바뀌는 움직임(빨래, 흔들리는 그림)은 새 스테이지는 0.7초마다, 피크닉·등대·온실은 0.12초마다 새로 그린다 */
+         장면 속 그림이 바뀌는 움직임(숨쉬기, 빨래, 흔들리는 그림)은 모든 스테이지에서 0.12초마다 새로 그린다.
+         (새 스테이지를 0.7초로 늦췄더니 확대했을 때 숨쉬기·몸짓이 뚝뚝 끊겼다. 2026-12-03 재 보니 새 스테이지 한 장 그리기가 2~7ms로 피크닉 3~15ms보다 가볍다) */
       const view = { x0: -ox / z, y0: -oy / z, x1: (vw - ox) / z, y1: (vh - oy) / z };
       if (pokes.length) scene.paint(ctx, view, currentAirFrame);
       else {
         if (!viewBuf || viewBuf.width !== canvas.width || viewBuf.height !== canvas.height) {
           viewBuf = document.createElement('canvas'); viewBuf.width = canvas.width; viewBuf.height = canvas.height; viewKey = '';
         }
-        const step = currentAirFrame < 0 ? -1 : Math.floor(currentAirFrame / (stagePacks[scene.theme.id] ? 18 : 3));
+        const step = currentAirFrame < 0 ? -1 : Math.floor(currentAirFrame / 3);
         const key = [sceneSeq, cam.x, cam.y, z, dpr, step].join(',');
         if (key !== viewKey) {
           const b = viewBuf.getContext('2d');
