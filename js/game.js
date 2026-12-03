@@ -168,6 +168,7 @@
     if (mode === 'play') {
       drawPicnicAir(ctx, scene, currentAirFrame);
       if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
+      drawTouchPlaces(now);
       drawOverlays(now, z);
       if (lens && mouse.inside) drawLens();
     }
@@ -287,6 +288,7 @@
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz }, currentAirFrame);
     drawPicnicAir(ctx, scene, currentAirFrame);
+    drawTouchPlaces(performance.now());
     if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
     ctx.restore();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -443,6 +445,7 @@
     const tray = $('#tray'); tray.innerHTML = '';
     for (const t of scene.targets) {
       const card = el(st.request ? 'button' : 'div', 'card'); card.dataset.id = t.id; card.title = t.desc;
+      if (t.touchPlace) card.appendChild(el('small', 'hide-tag', '소품 속'));
       if (t.bystander) card.classList.add('request-friend');
       const face = portrait(t.def, 'tray', 68, t.tray || localArt(scene.theme, 'ui/tray/' + t.id));
       if (t.bystander) cropOnLoad(face);
@@ -451,7 +454,7 @@
       if (st.request) {
         card.type = 'button';
         card.setAttribute('aria-label', t.name + ' · 생김새 보기');
-        card.addEventListener('click', () => openNote(t.name, t.desc, t.ent.art?.src || card.querySelector('img').src));
+        card.addEventListener('click', () => t.found && yearReady(t) ? showYearEnding(t) : openNote(t.name, t.desc, t.touchPlace?.inside.src || t.ent.art?.src || card.querySelector('img').src));
       }
       tray.appendChild(card);
     }
@@ -548,6 +551,119 @@
     else url.searchParams.delete('stage');
     if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
+  function prepareTouchPlaces(sc, req) {
+    if (!req || !touchPlaces[sc.theme.id]) return;
+    const unit = sc.H / 400;
+    const occupied = sc.ents.filter(e => e.art && !e.paintedInBackdrop);
+    sc.touchables = [];
+    for (const [key, px, py, size, line] of touchPlaces[sc.theme.id]) {
+      const path = sc.theme.id + '/touch/' + key;
+      const closed = layerImages[path + '-closed'], open = layerImages[path + '-open'];
+      if (!closed || !open) continue;
+      const h = size * unit, w = Math.min(h * closed.naturalWidth / closed.naturalHeight, 36 * unit);
+      const height = w * closed.naturalHeight / closed.naturalWidth;
+      // 원래 구역 안에서 다른 친구의 얼굴과 겹치는 면적이 가장 작은 자리를 찾는다.
+      let best = null, cost = Infinity;
+      for (let dy = -8; dy <= 8; dy += 4) for (let dx = -10; dx <= 10; dx += 5) {
+        const x = (px + dx) * sc.W / 600, y = (py + dy) * unit;
+        const spot = { x, y, bx0: x - w / 2, bx1: x + w / 2, by0: y - height, by1: y };
+        let overlap = .03 * (dx * dx + dy * dy);
+        for (const e of occupied) {
+          const area = Math.max(0, Math.min(spot.bx1, e.bx1) - Math.max(spot.bx0, e.bx0)) *
+            Math.max(0, Math.min(y, e.by1) - Math.max(spot.by0, e.by0)) / (unit * unit);
+          overlap += area * (e.isTarget || e.isStory ? 8 : 1);
+        }
+        if (overlap < cost) { best = spot; cost = overlap; }
+      }
+      const place = Object.assign(best, { key, closed, open, art: closed, line, until: 0 });
+      occupied.push(place);
+      sc.touchables.push(place);
+    }
+    if (!sc.touchables.length) return;
+    const shuffled = shuffledCast(sc.rng, sc.touchables);
+    const guests = sc.targets.filter(t => !t.bystander && t.ent.art);
+    if (guests.length && sc.rng.chance(.75)) {
+      const t = sc.rng.pick(guests), original = t.ent, place = shuffled[0];
+      sc.paintOrder = sc.paintOrder.filter(e => e !== original);
+      sc.ents = sc.ents.filter(e => e !== original);
+      place.target = t;
+      place.inside = original.art;
+      t.touchPlace = place;
+      t.ent = place;
+      t.desc += ' 어딘가 속에 숨어 있어요. 소품을 눌러 보세요.';
+    }
+    const neighbors = shuffledCast(sc.rng, sc.ents.filter(e => !e.isTarget && e.editObject?.art?.startsWith('animals/') &&
+      sceneArtOwner(sc.theme.id, e.editObject.art) === sc.theme.id));
+    shuffled.slice(1, 4).forEach((place, i) => {
+      const e = neighbors[i];
+      if (!e) return;
+      place.inside = e.art;
+      const id = e.editObject.art.slice(8);
+      place.line = stages[sc.theme.id].voices[id] || '쉿, 여기가 제 비밀 쉼터예요!';
+    });
+    /* 소품은 장면 위에 따로 그리므로, 소품보다 앞(발이 아래)에 선 그림을 기억해 두었다가 소품 위에 다시 그린다.
+       그래야 앞에 선 친구·찾을 대상이 소품에 가려지지 않고, 그 친구를 누르면 소품 대신 그 친구가 눌린다 */
+    for (const place of sc.touchables) {
+      const top = place.by1 - (place.by1 - place.by0) * 1.25;
+      place.front = (sc.paintOrder || sc.ents).filter(e => e.art && !e.paintedInBackdrop && !e.path && !e.visitor &&
+        e.by1 > place.by1 + 1 && e.bx1 > place.bx0 && e.bx0 < place.bx1 && e.by1 > top && e.by0 < place.by1);
+    }
+    sc.touchGuideUntil = store.get('touch.tried', false) ? 0 : performance.now() + 17000;
+  }
+
+  function drawTouchPlaces(now) {
+    for (const place of scene.touchables || []) {
+      const w = place.bx1 - place.bx0, h = place.by1 - place.by0;
+      const open = now < place.until;
+      place.art = open ? place.open : place.closed;
+      ctx.save();
+      ctx.translate(place.x, place.y);
+      if (open && !reduceMotion) {
+        const age = now - place.openedAt;
+        if (age < 600) ctx.rotate(.085 * Math.sin(age / 48) * (1 - age / 600));
+      }
+      ctx.drawImage(place.art, -w / 2, -h, w, h);
+      if (open && place.inside) {
+        const ph = h * .87, pw = ph * place.inside.naturalWidth / place.inside.naturalHeight;
+        ctx.drawImage(place.inside, -pw / 2, -h * 1.23, pw, ph);
+      }
+      if (scene.touchGuideUntil > now && place === scene.touchables[0]) {
+        ctx.fillStyle = '#fff2ae'; ctx.font = 'bold ' + Math.round(h * .5) + 'px serif';
+        ctx.globalAlpha = reduceMotion ? 1 : .7 + .3 * Math.sin(now / 260);
+        ctx.fillText('✦', w * .22, -h * .78);
+      }
+      ctx.restore();
+      const fg = foregroundCutout(scene);
+      if (place.front?.length || fg) {
+        const top = place.by1 - h * 1.25;
+        ctx.save(); ctx.beginPath(); ctx.rect(place.bx0 - w * .1, top, w * 1.2, place.by1 - top + 2); ctx.clip();
+        for (const e of place.front || []) drawEnt(ctx, e, currentAirFrame);
+        if (fg) ctx.drawImage(fg, 0, 0, scene.W, scene.H);
+        ctx.restore();
+      }
+      if (open) dirty = true;
+    }
+  }
+
+  function tryTouchPlace(p, sx, sy) {
+    const now = performance.now();
+    const place = scene.touchables?.findLast(e => {
+      // 열자마자 생긴 빈 공간이나 튀어나온 친구를 다시 눌러도 같은 소품 반응으로 처리한다.
+      if (now < e.until) return p.x >= e.bx0 && p.x <= e.bx1 &&
+        p.y >= e.by0 - (e.inside ? .23 * (e.by1 - e.by0) : 0) && p.y <= e.by1;
+      return opaqueAt({ ...e, art: e.closed }, p.x, p.y) && !e.front?.some(f => opaqueAt(f, p.x, p.y));
+    });
+    if (!place) return false;
+    if (now < place.until) return true;
+    scene.touchGuideUntil = 0;
+    store.set('touch.tried', true);
+    place.openedAt = now; place.until = now + 2500; dirty = true;
+    if (place.target && !place.target.found) found(place.target, sx, sy);
+    else if (place.target && yearReady(place.target)) showYearEnding(place.target);
+    else { sfx.story(); say(place, place.target ? targetLine(place.target) : place.line, 2600, '들춰 보니…'); }
+    return true;
+  }
+
   function startLevel(th, fresh, reqId) {
     if (!playableThemes.includes(th)) return;
     // 스테이지 그림은 처음 고를 때 불러온다. 다 읽으면 같은 인자로 다시 연다.
@@ -592,6 +708,7 @@
       }
       const sig = sceneSig(sc), stale = !!save && save.sig !== sig;
       if (stale) save = null;
+      prepareTouchPlaces(sc, req);
       st.sparkle = req ? placeSparkle(sc, th, save?.sparkle) : null;
       if (req) store.set('request.' + th.id, req.id);
       st.request = req;
@@ -706,6 +823,11 @@
     const special = level && stage.friendLines?.[t.id]?.[level - 1];
     return special || (t.bystander ? stage.voices : stage.guests)[t.id] || '';
   };
+  // 장소별 기존 만남 기록을 그대로 읽으므로 이전에 찾은 손님도 이어진다.
+  const yearReady = t => !t.bystander && !!yearEndings[t.id] && playableThemes.every(th => growth(th).met[t.id] > 0);
+  function showYearEnding(t) {
+    openNote(t.name + ' · 한 해의 마지막 장', yearEndings[t.id], sceneArtUrl('picnic', 'stories/year-' + t.id));
+  }
   const friendTitle = t => t.name + ['', ' · 친해졌어요', ' · 단짝이 됐어요'][friendStage(t.id)];
   /* 단짝 사연 장면(R8): 피크닉 고정 친구가 단짝이 되는 순간(여섯 번째 만남) 사연 그림을 펼쳐 보인다. 다시 누르면 또 볼 수 있다 */
   const FRIEND_STORIES = { picnic: ['tuba-otter', 'walnut-drummer', 'accordion-frog', 'jam-lick', 'cream-whiskers', 'honey-run', 'apple-squirrel', 'harvest-rabbit', 'plum-catch'] };
@@ -761,12 +883,14 @@
     if (mode !== 'play' || (st.done && !st.browse)) return;
     const p = s2w(sx, sy);
     if (p.x < 0 || p.y < 0 || p.x > scene.W || p.y > scene.H) return;
+    if (tryTouchPlace(p, sx, sy)) return;
     if (outOfAcorns()) return;
     const tol = 5 + 9 / cam.z; let best = null, bd = 1e9, onFound = false, again = null;
     /* 다른 그림의 보이는 픽셀을 누르면 그 그림을 누른 것으로 본다. 찾을 대상 둘레의 여유 판정은 빈 곳을 눌렀을 때만 쓴다 */
     const blocker = scene.ents.find(o => !o.isTarget && !o.paintedInBackdrop && opaqueAt(o, p.x, p.y));
     for (const t of scene.targets) {
       const e = t.ent;
+      if (t.touchPlace) continue;
       if (p.x < e.bx0 - tol || p.x > e.bx1 + tol || p.y < e.by0 - tol || p.y > e.by1 + tol) continue;
       if (behindScenery(scene, e.depth, p.x, p.y)) continue;
       if (blocker && !opaqueAt(e, p.x, p.y)) continue;
@@ -781,6 +905,7 @@
     if (sp && !st.sparkle?.taken && (opaqueAt(sp, p.x, p.y) || Math.hypot(p.x - (sp.bx0 + sp.bx1) / 2, p.y - (sp.by0 + sp.by1) / 2) < tol + (sp.bx1 - sp.bx0) / 2)) { takeSparkle(sx, sy); return; }
     // 단짝 친구의 보이는 부분을 다시 누르면 겹친 구경꾼보다 먼저 사연 그림을 펼친다
     if (again && friendStory(again) && opaqueAt(again.ent, p.x, p.y)) { poke(again.ent); emote(again.ent, 'heart'); openNote(friendTitle(again), targetLine(again), friendStory(again)); return; }
+    if (again && yearReady(again) && opaqueAt(again.ent, p.x, p.y)) { showYearEnding(again); return; }
     spendAcorn();
     const stories = scene.stories || [];
     const underPointer = stories.filter(({ ent: e }) =>
@@ -824,17 +949,22 @@
     const card = document.querySelector('#tray .card[data-id="' + t.id + '"]'); if (card) card.classList.add('found');
     const left = scene.targets.filter(q => !q.found).length;
     updateHud();
+    const firstHere = st.request && !t.bystander && !growth().met[t.id];
     let bond = false;
     if (st.request) { const g = growth(); g.met[t.id] = (g.met[t.id] || 0) + 1; bond = g.met[t.id] === FRIEND_STEPS[1]; saveGrowth(g); }
     // 꼭꼭 숨는 친구가 들켰을 때의 한마디를 원래 대사 앞에 붙인다
     const quip = !t.bystander && HIDE_QUIPS[st.hide?.[t.id] || 0];
-    const line = (quip ? quip + ' ' : '') + targetLine(t);
+    const line = (quip ? quip + ' ' : '') + ((firstHere && stages[st.theme.id].guests[t.id]) || targetLine(t));
     poke(t.ent, 1.5); emote(t.ent, friendStage(t.id) ? 'heart' : 'spark');
     const story = bond && friendStory(t);
     if (story) openNote(t.name + ' · 단짝이 됐어요', line, story);
     if (!left) cleared(line);
     else if (line) { startReading(TARGET_MS); say(t.ent, line, TARGET_MS, friendTitle(t) + ' · 앞으로 ' + left + '가지'); }
     else toast(t.name + ' 발견! 앞으로 ' + left + '가지 남았어요');
+    if (yearReady(t) && !store.get('year.shown.' + t.id, false)) {
+      store.set('year.shown.' + t.id, true);
+      showYearEnding(t);
+    }
     dirty = true; saveProgress();
   }
   function useHint() {

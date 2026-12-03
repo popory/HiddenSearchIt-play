@@ -301,6 +301,10 @@ function loadStage(theme, base = '') {
     const backdrop = await loadSceneBackdrop(id, base);
     if (!backdrop.width) { delete stageLoads[id]; return false; }
     const names = new Set((sceneLayers[id] || []).map(([name]) => name));
+    for (const [key] of touchPlaces[id] || []) {
+      names.add('touch/' + key + '-closed');
+      names.add('touch/' + key + '-open');
+    }
     if (flyingGuests[id]) for (const pose of ['a', 'b']) names.add('ambient/' + flyingGuests[id] + '-' + pose);
     if (id === 'picnic') {
       names.add('animals/rose-postmouse');

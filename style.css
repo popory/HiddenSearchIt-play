@@ -394,3 +394,4 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
 .postcards figure { margin: 0; }
 .postcards img { display: block; width: 100%; height: auto; }
 .postcards figcaption, #resPostcard figcaption { margin-top: 4px; font-size: .85rem; }
+.card .hide-tag { position: absolute; z-index: 1; right: 0; top: 0; padding: 1px 4px; border-radius: 5px; color: #49361e; background: #ffe8ad; font-size: 10px; }
