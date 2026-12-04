@@ -252,3 +252,38 @@ addLocalScenes(lighthouseStoryZones, lighthousePropLines, lighthouseLabels, {
     ['props/deck-chair', 420, 235, 18, '접이 의자', '의자 줄무늬가 파도 모양이에요. 오래 앉아 있으면 살짝 뱃멀미가 난대요.'],
   ],
 });
+
+// R70: 등대 언덕에 남은 피크닉 빌림 얼굴 25명을 등대 고유 구경꾼으로 바꾼다(발 위치는 GPT 미리보기 검수값). 등대는 stagePacks가 아니라 같은 모양의 묶음을 넘기고, 빌린 그림 기록(lighthouseSharedArt)은 Set이라 버릴 Map을 넘긴다.
+replaceStageVisitors({ id: 'lighthouse', zones: lighthouseStoryZones, labels: lighthouseLabels, voices: lighthouseBystanderLines, sharedArt: new Map() }, {
+  'dock': [
+    ["dock", "route-pointer", 59, 235, "brioche-bollard", 52, 220, 22, "브리오슈 계류 기둥 비버", "배가 떠내려가지 않게 브리오슈에 줄을 감았어요. 배고프면 기둥부터 먹을 거예요."],
+    ["postyard", "bow-robin", 181, 186, "gull-bargain", 76, 223, 23, "갈매기 흥정 강아지", "갈매기님, 빵 한 조각이면 오늘 저녁 내 도시락은 봐주실 거죠?"],
+    ["dock", "crate-pusher", 142, 326, "tidal-slipper", 103, 303, 26, "조개 태운 나막신 오리", "파도가 조개를 데려가려 해서 제 나막신에 태워 줬어요. 저는 한 발로 서 있어요."],
+    ["hill", "accordion-frog", 245, 302, "butter-beacon", 130, 212, 22, "버터 등대 햄스터", "버터 탑 꼭대기에 당근 등불을 켰어요. 녹기 전에 배가 돌아와야 해요."],
+    ["postyard", "pancake-chick", 169, 126, "sardine-sandwich", 64, 253, 24, "생선 빵 고양이", "이 빵이 헤엄쳐 바다로 갈까 봐 꼭 잡고 있어요. 생선 모양이라 마음이 놓이질 않아요."],
+    ["hill", "apple-dance", 250, 345, "rope-croissant", 146, 315, 26, "밧줄 크루아상 양", "밧줄이랑 크루아상, 꼬인 모양이 똑같죠? 묶을 땐 밧줄, 먹을 땐 크루아상이에요."],
+    ["hill", "fiddler", 265, 290, "picnic-porthole", 187, 321, 26, "도시락 창문 펭귄", "도시락 뚜껑 창문으로 인사해요. 안녕하세요, 이쪽은 김밥 선실이에요."],
+    ["postyard", "sketching-owl", 205, 160, "bread-fender", 93, 257, 24, "빵 완충재 너구리", "도시락이 부딪힐까 봐 양옆에 빵을 달았어요. 쿵 해도 폭신해요."]
+  ],
+  'postyard': [
+    ["postyard", "ear-cup", 240, 100, "shell-postmark", 181, 128, 19, "조개 도장 볼 토끼", "편지에 찍으려던 조개 도장이 제 볼에 찍혔어요. 저도 부칠 수 있나요?"],
+    ["postyard", "sideways-book", 262, 120, "drying-mail", 176, 178, 20, "젖은 편지 말리는 수달", "파도가 먼저 읽어 버린 편지예요. 마르면 제가 다시 읽어 드릴게요."],
+    ["postyard", "shy-napkin", 288, 132, "button-postbox", 259, 117, 18, "단추 우편함 두더지", "단추를 편지처럼 넣어요. 받는 친구는 셔츠에 달면 답장 끝이에요."],
+    ["postyard", "tea-fan", 307, 174, "shrimp-ribbon", 351, 160, 20, "새우 리본 판다", "소포 리본을 새우 모양으로 묶었어요. 받는 친구가 배고프면 안 되는데요."],
+    ["postyard", "painter-watch", 338, 100, "ink-sleeve", 338, 107, 18, "잉크 소매 사슴", "잉크병을 닫았는데 소매에 동그라미 도장이 찍혔어요. 우체국 직원 같죠?"],
+    ["hill", "jam-lick", 300, 230, "letter-sandwich", 154, 145, 19, "치즈 답장 생쥐", "답장 대신 치즈 한 장을 넣었어요. 말보다 마음이 잘 전해질 거예요."],
+    ["postyard", "knitting-mouse", 352, 182, "clam-clasp", 267, 134, 19, "조개 잠금쇠 염소", "조개 두 짝이 딱 맞았어요. 이제 우편가방은 바다처럼 꽉 닫혀요."],
+    ["hill", "berry-offer", 293, 259, "parcel-cradle", 250, 183, 21, "달걀 소포 하마", "깨지기 쉬움이라고 쓰여 있어서 아기처럼 안고 가요. 쉿, 자고 있어요."]
+  ],
+  'hill': [
+    ["hill", "milk-pour", 440, 140, "sunset-fan", 447, 144, 19, "노을 부채 알파카", "노을 때문에 볼이 빨개졌어요. 부끄러워서 그런 거 절대 아니에요."],
+    ["hill", "saucer-bow", 520, 130, "beacon-waltz", 513, 147, 19, "등대 왈츠 곰", "작은 등대를 빙글 돌리면 저도 빙글. 불빛이 한 바퀴 돌 때마다 한 바퀴예요."],
+    ["hill", "dish-hedgehog", 470, 215, "lantern-supper", 455, 217, 22, "랜턴 완두콩 여우", "랜턴 창으로 보면 완두콩이 초록 보석 같아요. 보석은 먹어도 되나요?"],
+    ["hill", "kneeling-server", 399, 319, "napkin-kite", 391, 327, 27, "냅킨 연 고슴도치", "바람이 냅킨을 연으로 만들었어요. 바구니까지 날아가기 전에 꼭 잡아야 해요."],
+    ["hill", "cherry-scooter", 340, 300, "windward-spoon", 341, 307, 27, "숟가락 털모자 코알라", "바닷바람에 수프가 식을까 봐 숟가락에 털모자를 씌워 줬어요."],
+    ["hill", "twig-conductor", 287, 306, "conch-yawn", 254, 284, 25, "하품하는 소라 원숭이", "소라에 귀를 댔더니 소라가 먼저 하품했어요. 하아암… 옮았나 봐요."],
+    ["hill", "cup-catch", 318, 263, "sailor-hem", 310, 247, 24, "바짓단 집게 당나귀", "저녁 바람이 바짓단을 자꾸 들춰요. 집게로 꼭 여며 두었어요."],
+    ["hill", "juice-giggle", 395, 350, "dusk-toast", 386, 354, 28, "노을 토스트 미어캣", "살구잼 토스트를 높이 들면 해가 두 개예요. 하나는 제가 먹을 거예요."],
+    ["hill", "berry-spines", 495, 270, "teacup-tide", 473, 274, 25, "찻잔 물결 카피바라", "찻잔에도 밀물이 들어와요. 찻잎 배가 둥실둥실 떠다녀요."]
+  ]
+});
