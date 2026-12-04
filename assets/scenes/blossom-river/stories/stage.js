@@ -268,10 +268,10 @@ replaceStageVisitors(stagePacks['blossom-river'], {
     ["dock", "daisy-sniff", 128, 203, "petal-beard", 130, 212, 24, "꽃잎 수염 물범", "한 장만 더 붙이면 선장님 수염이랑 똑같겠죠?"],
     ["dock", "tablecloth-ghost", 145, 258, "mat-roll", 141, 255, 25, "돌돌 돗자리 양", "분명히 펴고 있었는데 왜 제 발부터 싸이는 걸까요?"],
     ["dock", "kerchief-giggle", 172, 207, "reed-straw", 163, 237, 25, "갈대 빨대 기린", "목이랑 빨대 중에 어느 쪽이 더 긴지 재고 있어요."],
-    ["dock", "cake-face", 65, 305, "knot-tail", 72, 314, 28, "꼬리 매듭 원숭이", "배는 아직 안 묶었는데 제 꼬리는 단단히 묶였어요."],
+    ["dock", "cake-face", 65, 305, "knot-tail", 75, 319, 26, "꼬리 매듭 원숭이", "배는 아직 안 묶었는데 제 꼬리는 단단히 묶였어요."],
     ["dock", "jam-salute", 140, 191, "lunch-lid", 169, 198, 24, "도시락 배 비버", "도시락 뚜껑 배에 반찬부터 태울까요?"],
     ["river", "scarf-dream", 208, 157, "cherry-earring", 194, 196, 23, "체리 귀걸이 염소", "고개를 돌릴 때마다 귀에서 간식 냄새가 나요."],
-    ["dock", "scarecrow-pretend", 136, 319, "ripple-hoop", 136, 314, 28, "물결 지휘자 펭귄", "물결이 이렇게 동그랬어요. 제 날개 끝을 보세요!"]
+    ["dock", "scarecrow-pretend", 136, 319, "ripple-hoop", 141, 316, 26, "물결 지휘자 펭귄", "물결이 이렇게 동그랬어요. 제 날개 끝을 보세요!"]
   ],
   'river': [
     ["river", "saucer-bow", 254, 145, "pocket-paddle", 209, 170, 22, "주머니 노 돼지", "큰 노를 놓고 와도 괜찮아요. 주머니에 한 자루 더 있어요."],
@@ -290,7 +290,7 @@ replaceStageVisitors(stagePacks['blossom-river'], {
     ["hill", "encore-bouquet", 523, 308, "spring-flag", 457, 318, 28, "손수건 깃발 당나귀", "노에 손수건을 달았더니 바람이 먼저 인사해요."],
     ["hill", "dough-knead", 531, 339, "snack-compass", 478, 370, 30, "과자 나침반 말", "과자 나침반이 자꾸 도시락 쪽을 가리켜요."],
     ["hill", "knitting-mouse", 539, 357, "basket-latch", 510, 341, 29, "바구니 걸쇠 병아리", "바구니한테 인사했더니 제 소매도 따라왔어요."],
-    ["hill", "cream-whisk", 545, 342, "sakura-fan", 540, 354, 29, "꽃잎 부채 코끼리", "귀 하나 부치는 데 꽃잎 한 장이면 충분할까요?"],
+    ["hill", "cream-whisk", 545, 342, "sakura-fan", 535, 352, 27, "꽃잎 부채 코끼리", "귀 하나 부치는 데 꽃잎 한 장이면 충분할까요?"],
     ["hill", "cupcake-mole", 566, 348, "ribbon-wave", 575, 327, 28, "물결 리본 카피바라", "강물 따라 리본도 살랑살랑, 저도 살랑살랑해요."]
   ]
 });

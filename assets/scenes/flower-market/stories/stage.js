@@ -288,12 +288,12 @@ replaceStageVisitors(stagePacks['flower-market'], {
   ],
   'ribbon-shop': [
     ["ribbon-shop", "horn-turtle", 238, 319, "spade-mirror", 214, 300, 27, "모종삽 거울 비버", "모종삽에 앞니가 두 개 다 비쳐요. 잘 닦였네요."],
-    ["ribbon-shop", "encore-bouquet", 261, 324, "petal-slipper", 255, 322, 29, "꽃잎 덧신 당나귀", "발에 꽃잎을 신었더니 걷는 곳마다 꽃길이에요."],
+    ["ribbon-shop", "encore-bouquet", 261, 324, "petal-slipper", 375, 236, 23, "꽃잎 덧신 당나귀", "발에 꽃잎을 신었더니 걷는 곳마다 꽃길이에요."],
     ["ribbon-shop", "cream-whisk", 255, 284, "raffia-mane", 287, 283, 27, "라피아 갈기 말", "어디까지가 갈기고 어디부터가 포장끈일까요?"],
     ["ribbon-shop", "apple-dance", 288, 255, "sprout-pocket", 328, 284, 26, "주머니 새싹 웜뱃", "주머니에 뭘 넣었는지 싹이 먼저 알려 주네요."],
     ["ribbon-shop", "lemon-squeeze", 335, 349, "posy-scale", 284, 359, 29, "꽃다발 저울 원숭이", "오른손 한 송이, 왼손 한 송이. 이제 저울이 맞나요?"],
     ["ribbon-shop", "tea-sniffer", 371, 293, "cone-vase", 379, 303, 27, "종이 꽃병 펭귄", "손가락을 잠깐 빼면 꽃병이 또 누워 버려요."],
-    ["ribbon-shop", "twig-conductor", 390, 284, "pinwheel-petal", 399, 295, 26, "꽃잎 바람개비 강아지", "꽃 한 송이가 제 입김을 타고 빙글 돌아요."],
+    ["ribbon-shop", "twig-conductor", 390, 284, "pinwheel-petal", 432, 241, 23, "꽃잎 바람개비 강아지", "꽃 한 송이가 제 입김을 타고 빙글 돌아요."],
     ["ribbon-shop", "scarf-dream", 421, 271, "bloom-buttons", 408, 242, 25, "꽃단추 고슴도치", "단추를 하나씩 채웠더니 배에 꽃길이 생겼어요."]
   ]
 });

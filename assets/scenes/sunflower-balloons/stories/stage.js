@@ -279,7 +279,7 @@ replaceStageVisitors(stagePacks['sunflower-balloons'], {
     ["launch", "encore-bouquet", 155, 364, "sun-sip", 137, 362, 30, "커다란 음료 병아리", "컵이 커서 한 모금 마시면 제 부리가 안 보여요."],
     ["launch", "cake-face", 37, 195, "bandana-sail", 38, 202, 23, "손수건 돛 강아지", "손수건 귀퉁이를 잡으니까 저도 작은 돛이 생겼어요."],
     ["launch", "stage-bow", 58, 204, "dew-lens", 62, 197, 23, "이슬 돋보기 레서판다", "이슬 한 방울 속에 해바라기가 한 송이 더 있어요."],
-    ["launch", "balloon-hedgehog", 60, 186, "petal-propeller", 82, 191, 23, "꽃잎 프로펠러 토끼", "귀를 살짝 움직이면 모자 위 꽃잎이 돌아가요."],
+    ["launch", "balloon-hedgehog", 60, 186, "petal-propeller", 85, 188, 21, "꽃잎 프로펠러 토끼", "귀를 살짝 움직이면 모자 위 꽃잎이 돌아가요."],
     ["launch", "fork-juggle", 142, 204, "rope-eight", 116, 213, 24, "매듭 안경 말", "매듭 연습하다가 제 눈에 꼭 맞는 안경이 생겼어요."],
     ["launch", "shy-napkin", 70, 163, "field-postcard", 113, 159, 19, "꽃 엽서 알파카", "엽서 가운데로 얼굴을 쏙! 오늘은 제가 해바라기예요."],
     ["launch", "lemon-squeeze", 106, 168, "shade-toes", 102, 177, 22, "발끝 그늘 물개", "잎 한 장으로 발가락 그늘은 충분해요."],
