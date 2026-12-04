@@ -293,3 +293,38 @@ replaceStageVisitors(stagePacks['harvest-fair'], {
     ["weigh-stage", "book-peek", 514, 180, "leaf-cheer", 506, 177, 22, "낙엽 응원 깃발 펭귄", "양손의 낙엽 깃발을 번쩍 들었더니 더 작은 낙엽 한 장이 이마에 붙어요."]
   ]
 });
+
+// R69: 과일 좌판·저울 무대에 남은 피크닉 빌림 얼굴 25명을 수확 장터 고유 구경꾼으로 바꾼다(발 위치는 GPT 미리보기 검수값).
+replaceStageVisitors(stagePacks['harvest-fair'], {
+  'chestnut-woods': [
+    ["chestnut-woods", "triangle-player", 112, 120, "peel-reflection", 157, 114, 18, "사과 거울 수달", "사과를 너무 반짝이게 닦았더니 제 코가 비쳐요. 코도 닦아 줬어요."],
+    ["chestnut-woods", "cherry-earrings", 170, 304, "silk-moustache", 134, 214, 23, "옥수수 수염 오리", "옥수수 수염으로 콧수염을 달았어요. 꼬면 꼴수록 멋있어져요."],
+    ["chestnut-woods", "fruit-tally", 50, 240, "leaf-payment", 83, 204, 22, "단풍잎 값 햄스터", "도토리 한 알 주세요. 값은 이 커다란 단풍잎으로 낼게요. 안 될까요?"],
+    ["chestnut-woods", "fork-juggle", 156, 162, "grape-necklace", 135, 186, 21, "포도 목걸이 염소", "포도송이 목걸이예요. 한 알씩 맛보다 보면 목걸이가 짧아져요."],
+    ["chestnut-woods", "spoon-cheer", 130, 300, "basket-tug", 57, 225, 22, "바구니에 끌려가는 강아지", "제가 바구니를 드는 게 아니라 바구니가 저를 데려가요."],
+    ["chestnut-woods", "icing-taste", 86, 252, "radish-quill", 95, 189, 21, "무 깃펜 여우", "잎 달린 무로 장 볼 목록을 써요. 첫 줄은 무예요."],
+    ["chestnut-woods", "florist-otter", 69, 212, "berry-thimbles", 111, 146, 19, "딸기 골무 비버", "딸기 꼭지를 손가락마다 씌웠어요. 바느질은 못 해도 향기는 좋아요."]
+  ],
+  'market-row': [
+    ["market-row", "sugar-swim", 450, 340, "pear-dance", 450, 340, 28, "배와 왈츠 판다", "배랑 왈츠를 춰요. 하나, 둘, 셋… 배가 리드를 잘해요."],
+    ["market-row", "bubble-blower", 381, 164, "leek-ribbon", 381, 152, 20, "대파 리본 고양이", "앞치마 리본을 대파로 묶었어요. 장 보러 온 티가 팍팍 나죠?"],
+    ["market-row", "juice-giggle", 265, 381, "acorn-beret", 279, 378, 30, "도토리 모자 겹쳐 쓴 생쥐", "베레모 위에 도토리 모자를 하나 더 썼어요. 가을엔 두 겹이 유행이에요."],
+    ["market-row", "page-turn", 406, 252, "fig-wallet", 442, 207, 22, "무화과 지갑 고슴도치", "무화과를 열었더니 동전 대신 씨가 잔뜩이에요. 부자가 된 기분이에요."],
+    ["market-row", "back-stretch", 306, 134, "turnip-twins", 282, 126, 19, "쌍둥이 순무 토끼", "쌍둥이 순무 중에 누가 더 무거울까요? 둘 다 데려가면 고민 끝이에요."],
+    ["market-row", "saucer-bow", 218, 190, "cob-flute", 224, 145, 19, "옥수수 피리 당나귀", "옥수수 한 줄을 먹었더니 피리가 됐어요. 소리는 아직 고소한 냄새뿐이에요."],
+    ["market-row", "balloon-hedgehog", 192, 361, "plum-monocle", 267, 352, 28, "자두 외알 안경 사슴", "자두 씨 구멍으로 장터를 보면 온통 보랏빛이에요."],
+    ["market-row", "napkin-rabbit", 396, 355, "pumpkin-slipper", 390, 337, 27, "호박 실내화 양", "미니 호박을 한 발에 신어 봤어요. 다른 발 호박은 아직 고르는 중이에요."],
+    ["market-row", "shoulder-ride", 310, 182, "hazelnut-dial", 304, 182, 21, "헤이즐넛 시계 두더지", "헤이즐넛 줄무늬를 읽어 보니 지금은 간식 시간이래요."],
+    ["market-row", "flower-nap", 410, 300, "husk-boat", 410, 318, 27, "옥수수 껍질 배 라쿤", "콩 손님 여러분, 옥수수 배가 출발합니다. 흔들려도 꼭 붙잡으세요."],
+    ["market-row", "flag-wave", 219, 390, "yam-cradle", 285, 348, 28, "고구마 포대기 하마", "고구마가 졸려 해서 포대기에 쌌어요. 다 자면 군고구마 될 거예요."],
+    ["market-row", "kite-tangle", 339, 155, "chard-fan", 291, 143, 19, "근대 잎 부채 펭귄", "군밤을 식히려고 부쳤는데 제 앞머리만 휘날려요."],
+    ["market-row", "milk-pour", 419, 332, "gourd-canteen", 440, 368, 29, "표주박 물통 곰", "물을 마시려고 기울였더니 씨 한 알만 톡 나왔어요."]
+  ],
+  'weigh-stage': [
+    ["weigh-stage", "butterfly-kitten", 576, 350, "melon-drum", 579, 387, 29, "멜론 북 코끼리", "익었나 두드려 봤는데 소리가 좋아서 장단까지 쳐 버렸어요."],
+    ["weigh-stage", "sketching-owl", 514, 284, "pepper-parade", 499, 338, 28, "고추 행진 원숭이", "빨강, 노랑, 초록 고추 행진이에요. 맵게, 더 맵게, 앞으로!"],
+    ["weigh-stage", "tea-fan", 450, 206, "cornwheel-cart", 456, 197, 21, "옥수수 바퀴 수레 코알라", "당근 수레에 옥수수 바퀴를 달았어요. 굴러갈수록 배가 고파져요."],
+    ["weigh-stage", "apple-bonk", 526, 340, "apple-candle", 532, 388, 30, "사과 촛불 미어캣", "사과에 단풍잎 촛불을 꽂았어요. 후 불면 가을이 한 살 더 먹어요."],
+    ["weigh-stage", "clap-squirrels", 474, 290, "walnut-earphone", 429, 338, 28, "호두 귀마개 말", "호두를 귀에 대면 가을 소리가 들려요. 바스락바스락."]
+  ]
+});

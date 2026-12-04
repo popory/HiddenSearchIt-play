@@ -291,3 +291,38 @@ addLocalScenes(stagePacks['first-snow-bakery'].zones, stagePacks['first-snow-bak
     ["animals/runner-bell", 546, 120, 20.9, "썰매 방울 수달", "썰매 방울을 꼭 쥐었더니 소리가 안 나요. 귀를 대면 들릴까요?"]
   ]
 });
+
+// R69: 빵집 앞·눈길에 남은 피크닉 빌림 얼굴 25명을 첫눈 빵집 고유 구경꾼으로 바꾼다(발 위치는 GPT 미리보기 검수값).
+replaceStageVisitors(stagePacks['first-snow-bakery'], {
+  'sled-hill': [
+    ["sled-hill", "cream-whisk", 463, 57, "coin-mittens", 460, 57, 15, "털장갑 동전 비버", "털장갑으로는 동전이 자꾸 미끄러져요. 코로 막는 데는 자신 있어요."],
+    ["sled-hill", "horn-turtle", 539, 322, "bun-binoculars", 515, 358, 28, "베이글 쌍안경 토끼", "베이글 쌍안경으로 보면 눈 오는 길이 동그랗게 보여요. 고소한 냄새도 나요."],
+    ["sled-hill", "applauding-beaver", 574, 83, "scone-scarf", 547, 83, 17, "스콘 목도리 강아지", "갓 구운 스콘이 식을까 봐 목도리를 나눠 둘렀어요. 저는 목이 조금 시려요."],
+    ["sled-hill", "pancake-chick", 440, 162, "toast-compass", 440, 162, 20, "식빵 지도 고양이", "구운 자국을 따라가면 빵집이 나온대요. 아, 여기가 빵집이네요."],
+    ["sled-hill", "tart-mouse", 504, 142, "crumb-freckles", 495, 148, 19, "빵가루 주근깨 햄스터", "볼에 주근깨가 하나, 둘… 떼어 먹으면 줄어드는 주근깨예요."],
+    ["sled-hill", "reading-badger", 411, 104, "wafer-shovel", 429, 113, 18, "웨이퍼 삽 오리", "장화 앞코에 쌓인 눈은 웨이퍼로 퍼요. 삽은 바삭바삭 부서지지만요."],
+    ["sled-hill", "twig-conductor", 508, 63, "butter-sled", 508, 72, 16, "버터 썰매 두더지", "버터가 크래커 썰매를 타요. 언덕 끝까지 가면 녹아 있을 거예요."]
+  ],
+  'snow-lane': [
+    ["snow-lane", "tray-balance", 310, 248, "raisin-buttons", 310, 248, 24, "건포도 단추 라쿤", "단추가 떨어진 자리에 건포도를 대 봤어요. 하나는 벌써 먹었지만요."],
+    ["snow-lane", "sketching-owl", 404, 331, "crust-crown", 404, 313, 26, "식빵 테두리 왕관 판다", "식빵 테두리를 털모자 위에 얹었어요. 오늘은 제가 빵의 왕이에요."],
+    ["snow-lane", "race-fawn", 312, 113, "cookie-compartment", 333, 104, 17, "장갑 속 쿠키 생쥐", "장갑 엄지에 별 쿠키를 숨겼어요. 손이 따뜻하면 쿠키도 따뜻해요."],
+    ["snow-lane", "cream-whisk", 278, 181, "jam-thumb", 278, 181, 21, "잼 하트 도장 양", "엄지장갑에 잼이 묻어서 하트를 찍었어요. 눈 위에 찍으면 딸기 눈이에요."],
+    ["snow-lane", "page-turn", 380, 258, "breadclip-bow", 380, 255, 24, "빵 집게 넥타이 펭귄", "빵 봉지 집게로 나비넥타이를 했어요. 빵집에선 이게 정장이에요."],
+    ["snow-lane", "dough-knead", 336, 196, "puff-parcel", 342, 196, 21, "슈크림 선물 수달", "선물처럼 리본을 묶었더니 크림이 먼저 인사하러 나왔어요."],
+    ["snow-lane", "sideways-book", 425, 272, "milk-bell", 419, 263, 24, "우유병 종 여우", "딸랑딸랑 우유 종을 흔들다가 마지막 한 방울을 코로 받았어요."],
+    ["snow-lane", "tart-pride", 502, 348, "sourdough-smile", 496, 345, 28, "웃는 빵 하마", "빵껍질이 웃으면서 갈라졌어요. 저도 따라 웃는 중이에요."],
+    ["snow-lane", "kneeling-server", 413, 197, "tart-snowcap", 413, 197, 21, "타르트 양산 코알라", "베리 타르트에 눈송이가 내려앉았어요. 녹기 전에 양산부터 펴 줬어요."],
+    ["snow-lane", "spoon-cheer", 442, 313, "apron-snowprint", 442, 313, 26, "손난로 도장 돼지", "빵 모양 손난로를 꾹 눌렀더니 앞치마에 빵이 하나 더 생겼어요."]
+  ],
+  'bakery': [
+    ["bakery", "painter-watch", 47, 327, "biscotti-chopsticks", 95, 360, 28, "비스코티 젓가락 고슴도치", "비스코티 젓가락으로 설탕 한 알을 집는 중이에요. 집중, 집중…"],
+    ["bakery", "tablecloth-ghost", 182, 344, "marshmallow-scarf", 176, 341, 28, "마시멜로 목도리 사슴", "목도리 술인 줄 알았는데 마시멜로 꼬치였어요. 어쩐지 달콤하더라니."],
+    ["bakery", "saucer-bow", 223, 252, "loaf-ear", 277, 303, 26, "빵 소리 듣는 코끼리", "빵에 귀를 대면 바삭바삭 소리가 나요. 갓 구웠다는 신호예요."],
+    ["bakery", "back-stretch", 128, 277, "tongs-handshake", 125, 289, 25, "집게 악수 원숭이", "집게 둘이 처음 만났대요. 반갑게 악수하는 중이에요."],
+    ["bakery", "clap-squirrels", 267, 311, "cocoa-crescent", 258, 344, 28, "초승달 쿠키 당나귀", "코코아 잔에 초승달이 걸렸어요. 한 모금 마실 때마다 달이 기울어요."],
+    ["bakery", "wool-winder", 130, 368, "crumb-pocketwatch", 105, 335, 27, "비스킷 시계 말", "몇 시인지 보려고 꺼냈는데 비스킷이었어요. 아무튼 간식 시간이네요."],
+    ["bakery", "book-peek", 198, 312, "slice-book", 279, 351, 28, "빵 책 미어캣", "얇은 빵 두 장을 펼쳐 읽어요. 줄거리는 고소하고 결말은 한 입이에요."],
+    ["bakery", "apron-yawn", 163, 381, "poppy-print", 157, 333, 27, "양귀비씨 별자리 웜뱃", "손바닥에 붙은 씨가 별자리 같아요. 이건 빵집자리예요."]
+  ]
+});
