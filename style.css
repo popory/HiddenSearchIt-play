@@ -334,11 +334,19 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
   .picnic-play .hud .zoom, .picnic-play .hud .spacer { display: none; }
   .picnic-play .hud .btn, .picnic-play .hud .chip { padding-inline: 5px; gap: 2px; font-size: 14px; }
   .picnic-play .toast { top: 56px; }
+  /* 부탁 하나에 찾을 것 6개: 좁은 휴대폰에서도 옆으로 밀지 않고 한 줄에 다 보이게 */
+  .picnic-play .card { width: calc((100vw - 52px) / 6); max-width: 70px; }
+  .picnic-play .card .portrait { width: min(50px, calc((100vw - 60px) / 6)) !important; height: min(50px, calc((100vw - 60px) / 6)) !important; }
+  .picnic-play .card .nm { font-size: 10.5px; letter-spacing: -.02em; word-break: keep-all; }
 }
 @media (max-width: 380px) {
   .picnic-play .hud { gap: 2px; }
   .picnic-play .hud .btn, .picnic-play .hud .chip { padding-inline: 3px; }
   .picnic-play #timeChip > span { display: none; }
+}
+/* 아주 좁은 휴대폰(360px 미만)에서는 돋보기·소리 단추가 밀려나지 않게 시계를 숨긴다. 시간은 결과 화면에 그대로 나온다 */
+@media (max-width: 359px) {
+  .picnic-play #timeChip { display: none; }
 }
 
 /* 동물 옆에 뜨는 말풍선 (game.js 의 say 가 자리를 잡는다) */
@@ -420,3 +428,23 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
   .card.found::after { left: auto; right: 0; top: 32px; width: 22px; height: 22px; margin: 0; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .card.unveil .portrait, .clue { animation: none; } }
+/* 키가 낮은 휴대폰에서 결과 창이 스크롤 없이 다 들어오게 간격을 줄인다 */
+@media (max-width: 560px) and (max-height: 760px) {
+  #result .win { font-size: 27px !important; }
+  #result .stars { margin-top: 0; font-size: 38px; }
+  #result .stats { gap: 6px; margin-top: 8px; }
+  #result .stats div { padding: 5px 4px; }
+  #result .stats dd { font-size: 19px; }
+  #result .bestline, #result .giftline, #result .fine { margin-block: 6px; }
+  #result .actions { gap: 6px; margin-top: 10px; }
+  #result .btn.big { min-height: 40px; height: auto; padding-block: 6px; }
+  #result #btnAgain, #result #btnHome { flex: 1 1 40%; }
+}
+/* 꾸미기 창이 화면보다 길어지면 아래 단추 줄을 바닥에 붙여 둔다(휴대폰에서 스크롤해야 다음 부탁이 보이던 문제) */
+@media (max-width: 560px) {
+  #decor .actions { position: sticky; bottom: -12px; z-index: 1; margin: 10px -12px -12px; padding: 10px 12px 12px; gap: 6px;
+    background: linear-gradient(#fffaf000, #fffaf0 22%); border-radius: 0 0 16px 16px; }
+  #decor .actions .btn.big { flex: 1 1 40%; min-height: 42px; height: auto; padding: 6px 10px; font-size: 15px; }
+}
+/* 꾸미기의 "이 자리로 다음 부탁": 초록 바탕에 skin.css의 짙은 글자가 겹쳐 안 읽히던 것을 결과 창 "다음 부탁" 단추와 같은 모양으로 */
+#decorGo { background: transparent; border-color: transparent; border-image: url("assets/ui/buttons/next.svg") 11 fill / 11px / 0 stretch; color: #62464a; }
