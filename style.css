@@ -448,3 +448,31 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
 }
 /* 꾸미기의 "이 자리로 다음 부탁": 초록 바탕에 skin.css의 짙은 글자가 겹쳐 안 읽히던 것을 결과 창 "다음 부탁" 단추와 같은 모양으로 */
 #decorGo { background: transparent; border-color: transparent; border-image: url("assets/ui/buttons/next.svg") 11 fill / 11px / 0 stretch; color: #62464a; }
+/* 제목 화면: 선물을 받은 스테이지의 내 자리 꾸미기로 바로 가기 */
+.spot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; margin-top: 10px; }
+.spot-row-label { color: #365a45; font-size: 14px; }
+#spotLinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.spot-link { height: auto; min-height: 34px; padding: 4px 12px; font-size: 14px; background: #edf4e8; }
+/* 가로로 눕힌 휴대폰(키 520px 이하): 목록이 아래를 차지하면 그림이 손바닥만 해진다. 넓은 화면처럼 목록을 오른쪽 세로 칸으로 */
+@media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  .picnic-play { --list-width: 196px; }
+  .picnic-play #view { right: auto; width: calc(100% - var(--list-width)); }
+  .picnic-play #tray {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start;
+    width: calc(var(--list-width) - 12px); box-sizing: border-box; top: 60px; right: 8px;
+    bottom: auto; max-height: calc(100% - 68px); left: auto; transform: none;
+    overflow: auto; gap: 6px 2px; padding: 8px 4px 6px; mask-image: none; -webkit-mask-image: none;
+  }
+  .picnic-play .card { width: 100%; max-width: none; }
+  .picnic-play .card .portrait { width: 50px !important; height: 50px !important; }
+  .picnic-play .card .nm { font-size: 10.5px; letter-spacing: -.02em; word-break: keep-all; }
+  .picnic-play .card.found::after { top: 32px; width: 22px; height: 22px; font-size: 13px; }
+  .picnic-play .clue.side { font-size: 12px; padding: 5px 8px; }
+  .picnic-play .toast { top: 56px; }
+  /* 휴대폰은 두 손가락으로 확대하므로, 위 줄이 넘치지 않게 확대·축소 단추는 뺀다 */
+  .picnic-play .hud .zoom { display: none; }
+}
+/* 1024px 언저리(가로 태블릿·작은 노트북)에서 위 줄 맨 끝 확대 단추가 잘리던 것: 단추 글자는 빼고 그림만 */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .picnic-play .hud .lbl { display: none; }
+}

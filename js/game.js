@@ -583,7 +583,7 @@
     const g = store.get('growth.' + theme.id, null) || {};
     return { done: g.done || {}, gifts: g.gifts || [], guests: g.guests || [], met: g.met || {}, place: { props: g.place?.props || [], guests: g.place?.guests || [] } };
   };
-  const saveGrowth = g => store.set('growth.' + st.theme.id, g);
+  const saveGrowth = (g, theme = st.theme) => store.set('growth.' + theme.id, g);
   function spotDecor(place, spot) {
     if (!spot) return [];
     const b = spot.blanket, list = [{ art: b.art, x: b.x, y: b.y, size: b.size }];
@@ -1277,8 +1277,9 @@
   });
   $('#btnDone').addEventListener('click', showResult);
   /* 내 피크닉 자리 꾸미기: 받은 선물과 초대한 친구를 골라 돗자리 둘레의 자리에 놓는다 */
+  let decorTheme = null, decorFrom = 'result'; // 꾸미기를 연 스테이지와 연 곳(결과 창 / 제목 화면)
   function renderDecor(note) {
-    const g = growth(), stage = stages[st.theme.id], spot = stage.spot;
+    const th = decorTheme || st.theme, g = growth(th), stage = stages[th.id], spot = stage.spot;
     const item = (src, name, on, order, toggle) => {
       const b = el('button', 'decor-item' + (on ? ' on' : '')); b.type = 'button'; b.dataset.order = order;
       const img = el('img'); img.src = src; img.alt = ''; b.append(img, el('span', null, name));
@@ -1294,7 +1295,7 @@
     const placed = spotDecor(g.place, spot);
     preview.replaceChildren(...placed.sort((a,b) => a.y - b.y).map(d => {
       const img = el('img');
-      img.src = localArt(st.theme, d.art);
+      img.src = localArt(th, d.art);
       img.alt = '';
       img.style.left = (d.x - spot.blanket.x + 50) + '%';
       img.style.bottom = (spot.blanket.y + 12 - d.y) / 65 * 100 + '%';
@@ -1305,15 +1306,31 @@
     const P = spot.propSlots.length, G = spot.guestSlots.length;
     $('#decorPropN').textContent = g.place.props.length + ' / ' + P;
     $('#decorGuestN').textContent = g.place.guests.length + ' / ' + G;
-    $('#decorProps').replaceChildren(...g.gifts.map(art => item(localArt(st.theme, art), stage.label(art),
-      g.place.props.includes(art), g.place.props.indexOf(art) + 1, () => { const msg = toggleIn(g.place.props, art, P); saveGrowth(g); renderDecor(msg); })));
-    $('#decorGuests').replaceChildren(...g.guests.map(id => item(localArt(st.theme, 'ui/tray/' + id), castName(id),
-      g.place.guests.includes(id), g.place.guests.indexOf(id) + 1, () => { const msg = toggleIn(g.place.guests, id, G); saveGrowth(g); renderDecor(msg); })));
+    $('#decorProps').replaceChildren(...g.gifts.map(art => item(localArt(th, art), stage.label(art),
+      g.place.props.includes(art), g.place.props.indexOf(art) + 1, () => { const msg = toggleIn(g.place.props, art, P); saveGrowth(g, th); renderDecor(msg); })));
+    $('#decorGuests').replaceChildren(...g.guests.map(id => item(localArt(th, 'ui/tray/' + id), castName(id),
+      g.place.guests.includes(id), g.place.guests.indexOf(id) + 1, () => { const msg = toggleIn(g.place.guests, id, G); saveGrowth(g, th); renderDecor(msg); })));
     $('#decorHint').textContent = note || '고른 순서대로 돗자리 둘레에 놓여요. 다음 판부터 그림에 나오고, 숨는 손님이 그 사이에 숨기도 해요. 자리에 앉은 친구는 그 판에 숨지 않아요.';
   }
-  $('#btnDecor').addEventListener('click', () => { $('#result').classList.add('hidden'); $('#decor').classList.remove('hidden'); renderDecor(); });
-  $('#decorBack').addEventListener('click', () => { $('#decor').classList.add('hidden'); $('#result').classList.remove('hidden'); });
-  $('#decorGo').addEventListener('click', () => { $('#decor').classList.add('hidden'); startLevel(st.theme, true, nextRequest()?.id); });
+  /* 결과 창에서 열면 방금 판의 스테이지, 제목 화면에서 열면 고른 스테이지의 자리를 꾸민다 */
+  function openDecor(th, from) {
+    decorTheme = th; decorFrom = from;
+    $('#decorTitle').textContent = from === 'title' ? th.name + ' · 내 자리' : '내 피크닉 자리';
+    $('#decorGo').textContent = from === 'title' ? '이 자리로 소풍 가기' : '이 자리로 다음 부탁';
+    $('#decorBack').textContent = from === 'title' ? '메뉴로 돌아가기' : '결과로 돌아가기';
+    $('#result').classList.add('hidden'); $('#decor').classList.remove('hidden'); renderDecor();
+  }
+  $('#btnDecor').addEventListener('click', () => openDecor(st.theme, 'result'));
+  $('#decorBack').addEventListener('click', () => {
+    $('#decor').classList.add('hidden');
+    if (decorFrom === 'title') { decorTheme = null; refreshBest(); } else $('#result').classList.remove('hidden');
+  });
+  $('#decorGo').addEventListener('click', () => {
+    const th = decorTheme || st.theme, from = decorFrom; decorTheme = null;
+    $('#decor').classList.add('hidden');
+    if (from === 'title') startLevel(th); // 하던 판이 있으면 이어 하고, 없으면 다음 부탁으로
+    else startLevel(th, true, nextRequest(th)?.id);
+  });
   document.addEventListener('visibilitychange', () => {
     syncMusic();
     if (document.hidden) { stopReading(); saveProgress(); }
@@ -1441,6 +1458,16 @@
       const s = loadSave(th);
       if (s) { const tag = el('span', 'resume-tag'); tag.textContent = '이어하기 · ' + saveText(s, th); e.append(tag); }
     }
+    /* 선물이나 초대한 친구가 있는 스테이지는 제목 화면에서 바로 내 자리를 꾸미러 갈 수 있다 */
+    const spots = playableThemes.filter(th => { if (!stages[th.id]?.spot) return false; const g = growth(th); return g.gifts.length || g.guests.length; });
+    $('#spotRow').classList.toggle('hidden', !spots.length);
+    $('#spotLinks').replaceChildren(...spots.map(th => {
+      const g = growth(th), b = el('button', 'btn spot-link'); b.type = 'button';
+      b.textContent = th.name; b.title = '선물 ' + g.gifts.length + ' · 친구 ' + g.guests.length;
+      b.setAttribute('aria-label', th.name + ' 내 자리 꾸미기 (' + b.title + ')');
+      b.addEventListener('click', () => openDecor(th, 'title'));
+      return b;
+    }));
     const last = lastSaved(), s = last && loadSave(last);
     $('#resumeRow').classList.toggle('hidden', !s);
     if (s) $('#btnResume').textContent = (s.done ? '구경 이어 하기: ' : '이어하기: ') + last.name + ' (' + saveText(s, last) + ')';
