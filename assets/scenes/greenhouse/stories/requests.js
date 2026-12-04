@@ -218,3 +218,38 @@ addLocalScenes(greenhouseStoryZones, greenhousePropLines, greenhouseLabels, {
     ['props/lemon-tub', 520, 330, 24, '레몬 나무 통', '레몬 하나가 잎 우산을 썼어요. 온실 안인데도 비가 샐까 봐요.'],
   ],
 });
+
+// R68: 온실에 남은 피크닉 빌림 얼굴 25명을 온실 고유 구경꾼으로 바꾼다(발 위치는 GPT 미리보기 검수값). 온실은 stagePacks가 아니라 같은 모양의 묶음을 넘긴다.
+replaceStageVisitors({ id: 'greenhouse', zones: greenhouseStoryZones, labels: greenhouseLabels, voices: greenhouseBystanderLines, sharedArt: greenhouseSharedArt }, {
+  'drips': [
+    ["drips", "butterfly-paw", 453, 149, "cactus-mitten", 414, 173, 20, "선인장 악수 비버", "장갑을 한쪽만 꼈어요. 악수는 하고 싶은데 조금 무서워서요."],
+    ["drips", "fiddler", 417, 377, "fern-curl", 357, 347, 28, "고사리 곱슬 양", "고사리 새순이랑 제 앞머리, 누가 더 동그랗게 말렸나요?"],
+    ["drips", "sketching-owl", 516, 299, "moss-muff", 510, 293, 26, "이끼 목도리 햄스터", "비 오는 날엔 이끼도 추울 것 같아서 목도리를 둘러 줬어요."],
+    ["drips", "spoon-cheer", 426, 284, "drip-pipette", 417, 281, 25, "스포이트 물방울 수달", "물 한 방울도 아까워요. 스포이트로 하나하나 받아요."],
+    ["drips", "bubble-blower", 477, 263, "leaf-pillow", 384, 286, 25, "잎 베개 고양이", "넓은 잎이 피곤해 보여서 베개를 대 줬어요. 빗소리 들으며 쉬래요."],
+    ["drips", "florist-otter", 420, 185, "boot-bouquet", 474, 185, 21, "장화 새싹 강아지", "장화에서 새싹이 났어요! 경례! 이제 이 장화는 못 신겠네요."],
+    ["drips", "twig-conductor", 453, 344, "teacup-fog", 453, 344, 28, "김 서린 안경 판다", "찻잔 김에 안경 한쪽만 뿌예졌어요. 세상이 반만 보여요."],
+    ["drips", "leaf-lens", 483, 182, "petal-poncho", 555, 158, 20, "꽃잎 단추 비옷 오리", "비옷 단추가 떨어져서 꽃잎을 꿰맸어요. 물은 조금 새지만 예뻐요."]
+  ],
+  'teatable': [
+    ["teatable", "dough-knead", 207, 317, "vine-earmuff", 204, 365, 29, "덩굴 귀마개 당나귀", "빗소리가 너무 커서 덩굴로 귀마개를 했어요. 그래도 다 들려요."],
+    ["teatable", "berry-spines", 276, 170, "rainbow-loupe", 234, 206, 22, "물방울 돋보기 두더지", "돋보기 물방울 안에 작은 무지개가 있어요. 손바닥에 옮겨 볼게요."],
+    ["teatable", "sugar-swim", 300, 332, "sprout-ruler", 315, 377, 29, "손가락 자 여우", "새싹이 손가락 두 마디만큼 자랐어요. 어제는 한 마디였는데요."],
+    ["teatable", "milk-pour", 279, 251, "clover-coaster", 219, 227, 23, "클로버 받침 생쥐", "받침이 찻잔보다 커요. 그래도 행운은 넉넉하게 받쳐 줘요."],
+    ["teatable", "tart-pride", 369, 323, "rain-hairbrush", 375, 323, 27, "부스스 빗질 알파카", "비 오는 날엔 빗을수록 부풀어요. 이러다 구름이 되겠어요."],
+    ["teatable", "cupcake-mole", 363, 155, "seedling-sling", 360, 194, 21, "모종 포대기 코알라", "쉿, 모종이 자고 있어요. 다 크면 저를 엄마라고 부를까요?"],
+    ["teatable", "tea-fox", 222, 224, "orchid-fan", 231, 185, 21, "난초 부채 원숭이", "뜨거운 차는 난초 잎으로 부쳐요. 향기도 같이 들어가요."],
+    ["teatable", "cream-whisk", 258, 365, "pot-stethoscope", 267, 374, 29, "화분 청진기 토끼", "빈 화분 소리를 듣는 중이에요. 쿵쿵… 씨앗이 숨어 있나 봐요."],
+    ["teatable", "fruit-tally", 237, 176, "mint-pencil", 309, 203, 22, "민트 연필 곰", "연필인 줄 알고 귀에 꽂았는데 민트였어요. 머리가 시원해요."],
+    ["teatable", "pancake-chick", 399, 155, "dew-beads", 420, 227, 23, "이슬 구슬 라쿤", "이슬 같은 구슬을 꿰고 있어요. 진짜 이슬은 자꾸 도망가서요."]
+  ],
+  'porch': [
+    ["porch", "shy-napkin", 90, 272, "umbrella-pocket", 126, 284, 25, "주머니 우산 미어캣", "우산을 주머니에 거꾸로 꽂았어요. 펴면 주머니가 먼저 젖겠죠?"],
+    ["porch", "book-peek", 153, 239, "waterproof-sock", 192, 191, 21, "비닐 덧신 돼지", "양말에 비닐 덧신을 씌웠어요. 다른 쪽은… 이미 젖었어요."],
+    ["porch", "rose-postmouse", 198, 383, "snail-bell", 249, 350, 28, "달팽이 방울 사슴", "달팽이 방울은 흔들어도 천천히 울려요. 기다리는 중이에요."],
+    ["porch", "knitting-mouse", 135, 305, "steam-ring", 60, 275, 25, "도넛 김 고리 하마", "도넛 구멍으로 김을 통과시키면 따뜻한 도넛이 돼요. 과학이에요."],
+    ["porch", "kerchief-giggle", 234, 278, "rain-harp", 297, 329, 27, "빗방울 하프 고슴도치", "빗방울을 퉁기면 띵— 소리가 나요. 한 곡 들려드릴까요?"],
+    ["porch", "page-turn", 192, 194, "fern-fanmail", 195, 209, 22, "고사리 편지 펭귄", "편지에 고사리 한 잎을 넣었어요. 비 냄새도 같이 배달돼요."],
+    ["porch", "bow-robin", 207, 356, "apron-rainbow", 276, 290, 25, "무지개 실타래 다람쥐", "비 그치면 쓰려고 무지개를 감아 뒀어요. 한 가닥 빌려드릴까요?"]
+  ]
+});
