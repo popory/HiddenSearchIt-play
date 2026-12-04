@@ -297,3 +297,38 @@ replaceStageVisitors(stagePacks['flower-market'], {
     ["ribbon-shop", "scarf-dream", 421, 271, "bloom-buttons", 408, 242, 25, "꽃단추 고슴도치", "단추를 하나씩 채웠더니 배에 꽃길이 생겼어요."]
   ]
 });
+
+// R66: 꽃시장 골목에 남은 피크닉 빌림 얼굴 25명을 리본 꽃시장 고유 구경꾼으로 바꾼다(발 위치는 GPT 미리보기 검수값).
+replaceStageVisitors(stagePacks['flower-market'], {
+  'yard': [
+    ["yard", "wool-loop", 27, 309, "tag-earrings", 93, 346, 28, "가격표 귀걸이 염소", "예쁜 귀걸이죠? 그런데 꽃집 아저씨가 자꾸 제 귀 값을 물어봐요."],
+    ["yard", "butterfly-kitten", 197, 376, "dusty-nose", 207, 369, 29, "흙 점 강아지", "코를 닦았더니 흙 점이 두 개로 늘었어요. 귀엽다면 그냥 둘래요."],
+    ["yard", "cake-face", 160, 288, "drooping-fan", 117, 354, 28, "튤립 부채 기니피그", "튤립아, 힘내! …그런데 제 앞머리만 신나게 날리네요."],
+    ["yard", "cup-catch", 144, 351, "extra-stem", 150, 364, 29, "몰래 한 송이 비버", "쉿, 한 송이 더 넣는 거 못 본 걸로 해 주세요."],
+    ["yard", "apron-yawn", 207, 327, "can-drag", 164, 323, 27, "물뿌리개 끌기 펭귄", "물뿌리개가 저보다 커요. 꽃한테 가기 전에 제가 먼저 지치겠어요."],
+    ["yard", "needle-thread", 178, 344, "petal-palette", 131, 308, 26, "꽃잎 팔레트 아기 말", "떨어진 꽃잎으로 물감을 만들었어요. 그림은 아직 한 장도 못 그렸지만요."],
+    ["yard", "tea-fox", 166, 383, "florist-thimble", 164, 389, 30, "골무 뿔 사슴", "골무가 뿔에 쏙 맞았어요. 이제 바느질은 고개로 해야 해요."],
+    ["yard", "tea-fan", 157, 317, "stem-splint", 37, 367, 29, "막대사탕 부목 양", "꽃대가 고개를 숙여서 막대사탕으로 받쳐 줬어요. 달콤하게 낫겠죠?"]
+  ],
+  'ribbon-shop': [
+    ["ribbon-shop", "leaf-lens", 426, 384, "bloom-brooch", 426, 377, 29, "브로치 물주기 수달", "브로치 꽃도 목마를 것 같아서요. 딱 한 방울이면 된대요."],
+    ["ribbon-shop", "balloon-hedgehog", 305, 373, "burlap-boots", 312, 352, 28, "모종 자루 장화 오리", "자루 장화가 폭신해요. 걸을 때마다 흙냄새가 솔솔 나요."],
+    ["ribbon-shop", "kneeling-server", 274, 256, "spool-stool", 281, 260, 24, "리본 실패 판다", "리본 실패에 앉았는데 리본이 제 앞치마에서 나와요. 누가 감았죠?"],
+    ["ribbon-shop", "flower-nap", 360, 317, "basket-bell", 395, 336, 27, "방울 배달 고양이", "살금살금 배달 중이에요. 딸랑— 아, 방울아 조용히 좀 해!"],
+    ["ribbon-shop", "bow-robin", 367, 389, "pansy-portrait", 373, 394, 30, "팬지 닮은 너구리", "이 팬지 무늬, 제 눈가랑 똑같죠? 아무래도 먼 친척인가 봐요."],
+    ["ribbon-shop", "race-fawn", 260, 371, "leaf-receipt", 254, 381, 29, "잎사귀 영수증 코끼리", "영수증 여기 있어요. 끝까지 읽으면 저녁이 될 거예요."],
+    ["ribbon-shop", "sugar-swim", 362, 352, "twin-vases", 343, 341, 28, "꽃병 두 개 하마", "한 송이씩 공평하게 나눴어요. 그런데 이제 손이 없어요."],
+    ["ribbon-shop", "applauding-beaver", 233, 344, "daisy-collar", 266, 308, 26, "꽃잎 목깃 토끼", "목깃을 꽃잎처럼 접었는데 진짜 꽃잎이 하나 숨었어요. 찾아보세요!"]
+  ],
+  'delivery': [
+    ["delivery", "triangle-player", 539, 57, "box-window", 534, 75, 16, "상자 창문 햄스터", "꽃이 바깥 구경을 하고 싶대서 창문을 내 줬어요."],
+    ["delivery", "shoulder-ride", 439, 133, "watering-spoon", 435, 134, 19, "찻숟가락 물주기 당나귀", "선인장은 물을 조금만 먹는대요. 딱 한 숟가락이에요."],
+    ["delivery", "hammock-stand-nap", 507, 315, "bud-bonnet", 506, 320, 27, "꽃봉오리 모자 코알라", "봉오리가 추울까 봐 모자 위에 씌웠어요. 저보다 따뜻해 보여요."],
+    ["delivery", "route-pointer", 520, 90, "petal-swatch", 516, 87, 17, "장미 색 맞추기 알파카", "앞치마랑 똑같은 색 장미를 찾았어요. 이제 장미가 제 옷 같아요."],
+    ["delivery", "bubble-blower", 470, 125, "mint-sneeze", 461, 152, 20, "박하 재채기 두더지", "박하 냄새에 코가 뻥 뚫려요. 손수건은 미리 펴 뒀어요."],
+    ["delivery", "clap-squirrels", 550, 86, "pot-buckle", 551, 82, 17, "화분 허리띠 원숭이", "걸을 때마다 새싹이 인사해요. 오늘 벌써 백 번은 인사했어요."],
+    ["delivery", "florist-otter", 517, 60, "shears-bow", 509, 71, 16, "가위 리본 웜뱃", "가위에 리본을 달았더니 토끼 귀 같대요. 자르지는 않을게요."],
+    ["delivery", "milk-pour", 453, 129, "rain-boot-vase", 450, 179, 21, "장화 꽃병 미어캣", "짝 잃은 장화에 꽃을 꽂았어요. 이제 하나도 안 외롭대요."],
+    ["delivery", "berry-offer", 514, 73, "bouquet-sling", 504, 112, 18, "꽃다발 포대기 카피바라", "쉿, 꽃다발이 자고 있어요. 토닥토닥, 시들지 말고 푹 자렴."]
+  ]
+});
