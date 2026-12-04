@@ -2019,10 +2019,12 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
       const goal = skill === 2 ? 6 : skill === 1 ? 9 : 12;
       const score = v => v < 4 ? v - 100 : 12 - Math.abs(v - goal);
       const cover = skill ? sc.ents.filter(e => !e.paintedInBackdrop && !e.isTarget && !e.isStory) : solidProps;
+      // 단짝은 웅크린 그림(theme.crouch, R65)으로 숨는다. 몸이 낮아진 만큼 낮은 높이로 가려짐을 따져야 완전히 묻히지 않는다
+      const crouch = skill === 2 && def.kind === 'char' ? theme.crouch?.[def.id] : null;
       for (let n = 0; n < spots.length; n++) {
         const i = (start + n) % spots.length, [px, py] = spots[i];
         const foot = py * sc.H / 400, cx = px * sc.W / 600;
-        const height = (def.kind === 'char' ? figureHeight(py) : 9) * sc.H / 400;
+        const height = (def.kind === 'char' ? figureHeight(py) * (crouch ? crouch.ratio : 1) : 9) * sc.H / 400;
         let visible = 0;
         for (const part of [.35, .65, .8]) {
           const cy = foot - height * part;
@@ -2054,6 +2056,11 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
         ent.bx1 = ent.x + art.naturalWidth * ratio / 2;
         ent.by0 = ent.y - art.naturalHeight * ratio;
         ent.by1 = ent.y;
+        // 웅크린 그림은 서 있는 그림과 캔버스가 같아 상자는 그대로 두고 그림만 바꾼다. 찾으면 standArt 로 일어난다
+        if (crouch && ent.isTarget) {
+          ent.standArt = art; ent.art = crouch.art;
+          ent.hitTop = ent.by0 + crouch.top * (ent.by1 - ent.by0);
+        }
       }
       if (ent.isTarget) sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, found: false, foundAt: 0 });
     }

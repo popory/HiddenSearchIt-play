@@ -600,12 +600,12 @@
   const friendStage = id => { const n = growth().met[id] || 0; return n >= FRIEND_STEPS[1] ? 2 : n >= FRIEND_STEPS[0] ? 1 : 0; };
   /* 숨는 손님마다 숨는 솜씨: 1 친해짐(3번째 만남부터), 2 단짝(6번째부터). 솜씨가 좋을수록 소품 뒤에 반쯤 가려진 자리를 고른다 */
   const hideSkills = th => { const met = growth(th).met, out = {}; for (const def of th.cast || []) { const n = met[def.id] || 0; if (n >= FRIEND_STEPS[0]) out[def.id] = n >= FRIEND_STEPS[1] ? 2 : 1; } return out; };
-  function requestTheme(th, req, place, hide) {
+  function requestTheme(th, req, place, hide, crouch) {
     if (!req) return th;
     const seated = place.guests, spot = stages[th.id].spot;
     // 내 자리에 앉은 손님은 이번 판에 숨지 않는다. 같은 친구가 둘 보이면 헷갈리기 때문이다.
     return { ...th, searchCount: req.guests, items: [], cast: (th.cast || CAST_LIST).filter(d => !seated.includes(d.id)),
-      decor: spotDecor(place, spot), hides: spot?.hides || [], hideSkill: hide || {} };
+      decor: spotDecor(place, spot), hides: spot?.hides || [], hideSkill: hide || {}, crouch: crouch || {} };
   }
   function addRequestTargets(sc, req) {
     if (!req) return;
@@ -666,7 +666,7 @@
       sc.paintOrder = sc.paintOrder.filter(e => e !== original);
       sc.ents = sc.ents.filter(e => e !== original);
       place.target = t;
-      place.inside = original.art;
+      place.inside = original.standArt || original.art;
       // 이번 판에 숨은 한 손님의 놀란 모습만 미리 읽는다.
       cachedPicture(sceneArtUrl('picnic', 'targets/' + t.id + '-surprised')).then(image => {
         if (image.ok) { place.reaction = image; dirty = true; }
@@ -762,7 +762,7 @@
     }
     initAudio();
     $('#loading').classList.remove('hidden');
-    setTimeout(() => {
+    setTimeout(async () => {
       const picnic = th.id === 'picnic' ? picnicEditor.readProject() : null;
       let save = fresh ? null : loadSave(th);
       const seed = save ? save.seed : (Math.random() * 2147483647) | 0;
@@ -781,7 +781,9 @@
       const place = req ? save?.place || growth(th).place : undefined;
       // 꼭꼭 숨는 친구: 판을 열 때의 친해진 정도로 손님이 숨는 솜씨를 정한다. 이어하기는 그때 값을 쓴다.
       const hide = req ? save?.hide || hideSkills(th) : undefined;
-      const sc = buildScene(requestTheme(th, req, place, hide), seed, picnic?.zones, picnic?.look);
+      // 단짝 솜씨(R65)로 숨는 손님은 웅크린 그림으로 숨는다. 그림을 받은 뒤에 자리를 고른다
+      const crouch = hide ? await crouchArt(th, hide) : null;
+      const sc = buildScene(requestTheme(th, req, place, hide, crouch), seed, picnic?.zones, picnic?.look);
       if (finaleDone(th)) sc.aurora = true;
       addRequestTargets(sc, req);
       liftStories(sc, th);
@@ -805,7 +807,7 @@
       document.body.classList.add('picnic-play');
       Object.assign(st, { theme: th, t0: performance.now(), pausedMs: 0, hiddenAt: 0, penalty: 0, misses: 0, hints: HINTS, hintsUsed: 0, done: false, final: 0, readFrom: 0, readTo: 0, browse: false, seed, sig });
       if (save) {
-        for (const t of sc.targets) if (save.found.includes(t.id)) t.found = true;
+        for (const t of sc.targets) if (save.found.includes(t.id)) { t.found = true; standUp(t); }
         const done = !!save.done && sc.targets.every(t => t.found);
         if (done && th.id === 'greenhouse' && save.rainbow) sc.rainbow = true;
         Object.assign(st, { t0: performance.now() - (save.time || 0) * 1000, misses: save.misses || 0, hints: save.hints ?? HINTS, hintsUsed: save.hintsUsed || 0,
@@ -945,19 +947,30 @@
   function shakeAcorns() { const c = $('#acornChip'); c.classList.remove('penalty'); void c.offsetWidth; c.classList.add('penalty'); }
   /* 그림의 그 자리 픽셀이 불투명한지 본다. 그림마다 한 번만 픽셀을 읽어 둔다 */
   const alphaCache = new WeakMap();
-  function opaqueAt(e, x, y) {
-    if (!e.art || x < e.bx0 || x > e.bx1 || y < e.by0 || y > e.by1) return false;
-    const img = e.art;
+  function alphaOf(img) {
     let a = alphaCache.get(img);
     if (!a) {
       const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-      if (!w || !h) return true;
+      if (!w || !h) return null;
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d', { willReadFrequently: true });
       g.drawImage(img, 0, 0);
-      try { a = { w, h, d: g.getImageData(0, 0, w, h).data }; } catch (err) { return true; }
+      try { a = { w, h, d: g.getImageData(0, 0, w, h).data }; } catch (err) { return null; }
       alphaCache.set(img, a);
     }
+    return a;
+  }
+  /* 그림에서 처음으로 불투명한 줄이 캔버스 위에서 몇 할 아래에 있는지(0~1) */
+  function opaqueTop(img) {
+    const a = alphaOf(img);
+    if (!a) return 0;
+    for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) if (a.d[(y * a.w + x) * 4 + 3] > 40) return y / a.h;
+    return 0;
+  }
+  function opaqueAt(e, x, y) {
+    if (!e.art || x < e.bx0 || x > e.bx1 || y < e.by0 || y > e.by1) return false;
+    const a = alphaOf(e.art);
+    if (!a) return true;
     let u = (x - e.bx0) / (e.bx1 - e.bx0);
     if (e.flip) u = 1 - u;
     const px = Math.min(a.w - 1, Math.floor(u * a.w)), py = Math.min(a.h - 1, Math.floor((y - e.by0) / (e.by1 - e.by0) * a.h));
@@ -975,11 +988,13 @@
     for (const t of scene.targets) {
       const e = t.ent;
       if (t.touchPlace) continue;
-      if (p.x < e.bx0 - tol || p.x > e.bx1 + tol || p.y < e.by0 - tol || p.y > e.by1 + tol) continue;
+      // 웅크린 단짝은 캔버스 위쪽이 비어 있으므로, 몸이 있는 높이(hitTop)부터만 누른 것으로 본다
+      const top = e.hitTop ?? e.by0;
+      if (p.x < e.bx0 - tol || p.x > e.bx1 + tol || p.y < top - tol || p.y > e.by1 + tol) continue;
       if (behindScenery(scene, e.depth, p.x, p.y)) continue;
       if (blocker && !opaqueAt(e, p.x, p.y)) continue;
       if (t.found) { onFound = true; again = t; continue; }
-      const d = Math.hypot(p.x - (e.bx0 + e.bx1) / 2, p.y - (e.by0 + e.by1) / 2);
+      const d = Math.hypot(p.x - (e.bx0 + e.bx1) / 2, p.y - (top + e.by1) / 2);
       if (d < bd) { bd = d; best = t; }
     }
     if (best) { found(best, sx, sy); return; }
@@ -1025,6 +1040,33 @@
       sfx.miss(); updateHud(); dirty = true;
     }
   }
+  /* 웅크려 숨은 단짝(R65)이 들키면 깜짝 놀란 얼굴로 벌떡 일어났다가, 잠시 뒤 원래 서 있는 그림으로 돌아온다 */
+  function standUp(t, surprised) {
+    const e = t.ent;
+    if (!e.standArt || e.art === e.standArt) return;
+    e.art = e.standArt; delete e.hitTop; dirty = true;
+    if (!surprised) return;
+    cachedPicture(sceneArtUrl('picnic', 'targets/' + t.id + '-surprised')).then(image => {
+      if (!image.ok || e.art !== e.standArt) return;
+      e.art = image; dirty = true;
+      setTimeout(() => { if (e.art === image) { e.art = e.standArt; dirty = true; } }, 2600);
+    });
+  }
+  /* 단짝 솜씨로 숨는 손님의 웅크린 그림을 판을 열기 전에 받아 둔다. 서 있는 그림과 캔버스 크기·발 위치가 같다.
+     ratio: 서 있을 때보다 몸이 몇 할 높이인지(숨기 자리 고를 때 가려짐 계산에 쓴다), top: 캔버스에서 몸이 시작하는 높이 */
+  async function crouchArt(th, hide) {
+    const out = {};
+    await Promise.all(Object.keys(hide || {}).filter(id => hide[id] === 2).map(async id => {
+      const stand = layerImages[th.id + '/targets/' + id];
+      // 스테이지 전용 손님 그림(호박 밤의 분장 등)은 웅크린 그림이 없어 서 있는 그대로 숨는다
+      if (!stand || sceneArtOwner(th.id, 'targets/' + id) !== 'picnic') return;
+      const art = await cachedPicture(sceneArtUrl('picnic', 'targets/' + id + '-crouch'));
+      if (!art.ok) return;
+      const top = opaqueTop(art);
+      out[id] = { art, top, ratio: (1 - top) / Math.max(.2, 1 - opaqueTop(stand)) };
+    }));
+    return out;
+  }
   const HIDE_QUIPS = ['', '앗, 꽤 잘 숨었는데 들켰네요!', '이번엔 진짜 잘 숨었는데! 역시 단짝은 다르네요.'];
   function found(t, sx, sy) {
     t.found = true; t.foundAt = performance.now();
@@ -1040,6 +1082,7 @@
     // 꼭꼭 숨는 친구가 들켰을 때의 한마디를 원래 대사 앞에 붙인다
     const quip = !t.bystander && HIDE_QUIPS[st.hide?.[t.id] || 0];
     const line = (quip ? quip + ' ' : '') + ((firstHere && stages[st.theme.id].guests[t.id]) || targetLine(t));
+    standUp(t, true);
     poke(t.ent, 1.5); emote(t.ent, friendStage(t.id) ? 'heart' : 'spark');
     const story = bond && friendStory(t);
     if (story) openNote(t.name + ' · 단짝이 됐어요', line, story);
