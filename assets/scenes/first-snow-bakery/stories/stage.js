@@ -26,7 +26,7 @@ registerStage({
     ['snowman', 531, 385, 25.2, 1], ['mitten-line', 459, 300, 15, 1], ['ski-rack', 588, 102, 15], ['bread-case', 319, 153, 15.8, 1],
     ['bread-cart', 466, 221, 19.7, 1], ['snow-bunnies', 440, 124, 10], ['snowman', 237, 242, 20.4, 1], ['lamp-post-snow', 480, 323, 31.5, 1],
     ['bread-case', 538, 78, 13.5], ['mini-sled', 489, 375, 15.8], ['bread-shelf', 510, 164, 16.1, 1], ['biscuit-box-stack', 323, 218, 15.1, 1],
-    ['runner-sled', 144, 265, 12.5, 1], ['frosted-crate', 378, 343, 15.1], ['loaf-hamper', 396, 175, 11.6, 1], ['snowy-planter', 419, 381, 15.9, 1],
+    ['runner-sled', 120, 297, 12.5, 1], ['frosted-crate', 378, 343, 15.1], ['loaf-hamper', 396, 175, 11.6, 1], ['snowy-planter', 419, 381, 15.9, 1],
     ['flour-sacks', 101, 355, 13], ['cocoa-trolley', 344, 304, 20.4], ['snowy-bench', 522, 356, 19], ['pretzel-stand', 100, 303, 17, 1],
     ['runner-sled', 457, 384, 14.9], ['snowy-planter', 247, 181, 11.7, 1], ['frosted-crate', 216, 297, 14.1], ['bread-shelf', 283, 349, 21.8, 1],
     ['snow-shovel', 370, 139, 11], ['biscuit-box-stack', 500, 111, 12.4, 1], ['hearth-logs', 444, 361, 13.3], ['cooling-rack', 172, 381, 16, 1],

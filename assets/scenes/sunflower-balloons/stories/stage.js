@@ -25,7 +25,7 @@ registerStage({
     ['mini-balloon', 487, 193, 15.3], ['sunflower-cart', 400, 306, 17], ['sunflower-pot', 11, 223, 16.2, 1], ['maze-sign', 223, 393, 20.8, 1],
     ['straw-basket', 13, 370, 15.7], ['balloon-fabric', 327, 390, 23], ['maze-sign', 160, 168, 14.7, 1], ['straw-basket', 482, 245, 13],
     ['seed-sacks', 188, 349, 19.6], ['mini-balloon', 55, 144, 14], ['wind-sock', 75, 249, 26, 1], ['sunflower-pot', 71, 362, 20, 1],
-    ['sandbag-pile', 35, 333, 13, 1], ['bee-box', 421, 347, 19, 1], ['balloon-fabric', 396, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
+    ['sandbag-pile', 10, 345, 13, 1], ['bee-box', 421, 347, 19, 1], ['balloon-fabric', 396, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
     ['sunseed-sack', 143, 292, 15], ['straw-hat-tree', 222, 288, 21.9, 1], ['field-sign', 13, 140, 13.9, 1], ['field-hay', 133, 391, 17.3],
     ['field-sprinkler', 331, 338, 10.7, 1], ['fruit-hamper', 398, 392, 16.2], ['balloon-tether', 109, 136, 18.4], ['rope-spool', 284, 369, 14],
     ['straw-hat-tree', 59, 217, 19.5], ['field-sprinkler', 133, 225, 9], ['field-sign', 384, 271, 17.5, 1], ['balloon-tether', 13, 262, 23, 1],

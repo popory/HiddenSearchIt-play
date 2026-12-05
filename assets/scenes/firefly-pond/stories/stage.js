@@ -38,7 +38,7 @@ registerStage({
   ],
   crowd: [
     /* 바닥 위치 점검(2026-12-03)으로 벽에서 내려온 친구 자리를 채운다 */
-    ['reading-badger', 470, 340], ['map-reader', 560, 300], ['tea-warmer', 150, 380],
+    ['reading-badger', 440, 356], ['map-reader', 560, 300], ['tea-warmer', 150, 380],
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
     ['tart-mouse', 250, 205], ['strap-knot', 345, 100], ['dough-knead', 395, 90], ['pancake-chick', 55, 145], ['kneeling-server', 80, 215],
     ['twig-conductor', 127, 215], ['shoulder-ride', 105, 227], ['hamper-cat', 553, 287], ['scarecrow-pretend', 495, 76], ['cherry-scooter', 109, 257], ['berry-offer', 382, 144],

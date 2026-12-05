@@ -2007,6 +2007,10 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
     const targets = cast.slice(0, theme.searchCount ?? SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
     const visitors = cast.filter(def => !targets.includes(def)).slice(0, 6);
     for (const def of targets.concat(visitors)) {
+      // 책에 묻히던 찻잔 자리만 돌바닥으로 옮긴다. 다른 손님은 기존 후보를 쓴다.
+      const candidates = theme.id === 'picnic' && def.id === 'teacup'
+        ? spots.map(([x, y]) => x === 155 && y === 178 ? [185, 158] : [x, y])
+        : spots;
       const start = Math.floor(sc.rng() * spots.length);
       let pick = start, best = -1e9;
       // 얼굴이나 물건 중심이 전경에 완전히 묻히지 않는 빈자리를 먼저 쓴다.
@@ -2022,7 +2026,7 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
       // 단짝은 웅크린 그림(theme.crouch, R65)으로 숨는다. 몸이 낮아진 만큼 낮은 높이로 가려짐을 따져야 완전히 묻히지 않는다
       const crouch = skill === 2 && def.kind === 'char' ? theme.crouch?.[def.id] : null;
       for (let n = 0; n < spots.length; n++) {
-        const i = (start + n) % spots.length, [px, py] = spots[i];
+        const i = (start + n) % spots.length, [px, py] = candidates[i];
         const foot = py * sc.H / 400, cx = px * sc.W / 600;
         const height = (def.kind === 'char' ? figureHeight(py) * (crouch ? crouch.ratio : 1) : 9) * sc.H / 400;
         let visible = 0;
@@ -2036,7 +2040,8 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
         if (score(visible) > best) { best = score(visible); pick = i; }
         if (visible === goal) break;
       }
-      const [[x, y]] = spots.splice(pick, 1);
+      const [x, y] = candidates[pick];
+      spots.splice(pick, 1);
       // 고른 자리 바로 옆 후보(구경꾼 뒤 두 자리, 가까운 숨는 자리)는 빼서 찾을 손님 둘이 한 자리에 겹치지 않게 한다.
       const nearSpots = spots.filter(([sx, sy]) => Math.hypot(sx - x, (sy - y) * 1.4) < 26);
       if (spots.length - nearSpots.length >= 12) for (const s of nearSpots) spots.splice(spots.indexOf(s), 1);
