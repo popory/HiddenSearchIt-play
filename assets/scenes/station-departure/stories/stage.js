@@ -23,8 +23,8 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['ticket-booth', 454, 329, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 40, 347, 21.7], ['luggage-cart', 347, 291, 20],
-    ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 279, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 18, 391, 13.9],
+    ['ticket-booth', 454, 329, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 22, 391, 21.7], ['luggage-cart', 347, 291, 20],
+    ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 279, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 82, 395, 13.9],
     ['bike-rack', 215, 390, 16, 1], ['tea-urn-cart', 370, 250, 17, 1], ['parcel-stack', 327, 334, 17], ['ticket-booth', 330, 169, 19.6],
     ['bento-cart', 214, 273, 19.5, 1], ['water-pump', 78, 383, 22, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
     ['porter-trolley', 209, 198, 12, 1], ['planter-seat', 588, 164, 13.7], ['platform-clock', 349, 375, 33.9, 1], ['letter-sack', 408, 356, 16.5],

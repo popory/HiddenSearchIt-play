@@ -28,7 +28,7 @@ registerStage({
     ['bouquet-stand', 496, 392, 22], ['flower-buckets', 475, 326, 21.1, 1], ['pot-cart', 454, 392, 25.4, 1], ['ribbon-rack', 207, 322, 23.1, 1],
     ['wreath-easel', 341, 279, 22], ['wrap-table', 544, 364, 24.5, 1], ['delivery-bike', 36, 328, 23.3], ['posy-trolley', 120, 373, 16.9, 1],
     ['paired-pails', 588, 301, 14.2, 1], ['wrapping-hamper', 385, 346, 15.2, 1], ['ribbon-timber', 216, 393, 15], ['petal-chalkboard', 586, 339, 19.3],
-    ['apron-hook', 204, 264, 19, 1], ['stair-planter', 498, 110, 13], ['seed-gallery', 329, 325, 18.9], ['cafe-table', 433, 345, 23],
+    ['apron-hook', 204, 264, 19, 1], ['stair-planter', 498, 110, 13], ['seed-gallery', 299, 305, 18.9], ['cafe-table', 433, 345, 23],
     ['wrapping-hamper', 486, 207, 12.2], ['petal-chalkboard', 403, 292, 18, 1], ['paired-pails', 269, 349, 15.3], ['watering-parade', 385, 394, 12.7, 1],
     ['flower-scale', 586, 391, 13], ['posy-trolley', 438, 234, 13.7, 1], ['garden-hose-coil', 85, 319, 10], ['plant-ladder', 180, 294, 24.2],
     ['seed-gallery', 533, 68, 11.9, 1],
@@ -317,7 +317,7 @@ replaceStageVisitors(stagePacks['flower-market'], {
     ["ribbon-shop", "flower-nap", 360, 317, "basket-bell", 395, 336, 27, "방울 배달 고양이", "살금살금 배달 중이에요. 딸랑— 아, 방울아 조용히 좀 해!"],
     ["ribbon-shop", "bow-robin", 367, 389, "pansy-portrait", 373, 394, 30, "팬지 닮은 너구리", "이 팬지 무늬, 제 눈가랑 똑같죠? 아무래도 먼 친척인가 봐요."],
     ["ribbon-shop", "race-fawn", 260, 371, "leaf-receipt", 254, 381, 29, "잎사귀 영수증 코끼리", "영수증 여기 있어요. 끝까지 읽으면 저녁이 될 거예요."],
-    ["ribbon-shop", "sugar-swim", 362, 352, "twin-vases", 343, 341, 28, "꽃병 두 개 하마", "한 송이씩 공평하게 나눴어요. 그런데 이제 손이 없어요."],
+    ["ribbon-shop", "sugar-swim", 362, 352, "twin-vases", 318, 317, 28, "꽃병 두 개 하마", "한 송이씩 공평하게 나눴어요. 그런데 이제 손이 없어요."],
     ["ribbon-shop", "applauding-beaver", 233, 344, "daisy-collar", 266, 308, 26, "꽃잎 목깃 토끼", "목깃을 꽃잎처럼 접었는데 진짜 꽃잎이 하나 숨었어요. 찾아보세요!"]
   ],
   'delivery': [
