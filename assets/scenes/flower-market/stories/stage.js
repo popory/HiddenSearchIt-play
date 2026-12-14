@@ -332,3 +332,92 @@ replaceStageVisitors(stagePacks['flower-market'], {
     ["delivery", "berry-offer", 514, 73, "bouquet-sling", 504, 112, 18, "꽃다발 포대기 카피바라", "쉿, 꽃다발이 자고 있어요. 토닥토닥, 시들지 말고 푹 자렴."]
   ]
 });
+
+/* 꽃시장 가판대별 배치.
+   동물과 소품은 진열대 주변 돌길에 세운다. */
+{
+  const market = stagePacks['flower-market'];
+  const wrapper = market.zones.flatMap(zone => zone.objects)
+    .find(item => item.art === 'animals/tablecloth-ghost');
+  wrapper.art = 'animals/wrapper-tangle';
+  market.labels[wrapper.art] = '꽃 포장지에 갇힌 토끼';
+  market.voices['wrapper-tangle'] = '리본을 묶다가 제가 꽃다발이 됐어요. 한 송이 더 꽂아 주실래요?';
+
+  // 매대 앞쪽 중앙의 발 좌표(600×400). 같은 상품을 다루는 친구들을 여러 매대에 나눈다.
+  const stalls = {
+    yard: [[79,109],[155,88],[228,99],[104,161],[51,238],[118,211],[200,226],
+      [57,302],[221,302],[109,350],[229,370]],
+    'ribbon-shop': [[201,161],[323,172],[295,247],[144,270],[327,323],[402,364],[364,114]],
+    delivery: [[515,109],[427,159],[467,151],[529,176],[390,220],[470,225],
+      [568,218],[438,270],[554,281],[366,277],[482,320]],
+  };
+  addLocalScenes(market.zones, market.voices, market.labels, {
+    yard: [['animals/tulip-sniffer', 96, 125, 28, '튤립 향을 맡는 토끼', '한 송이만 받았는데 코끝에 봄이 가득해요.']],
+    'ribbon-shop': [['animals/ribbon-seller', 306, 260, 26, '체크 리본 상인 다람쥐', '이 체크무늬는 어때요? 제 귀에 묶어 보니 웃을 때마다 살랑거려요.']],
+  });
+  // 네 동물의 자리를 먼저 확보해 리본과 꽃 사이로 다른 손님이 끼지 않게 한다.
+  const pairedSeats = {
+    'animals/bucket-hedgehog': [69, 124], 'animals/tulip-sniffer': [96, 125],
+    'animals/ribbon-choice': [286, 261], 'animals/ribbon-seller': [306, 260],
+  };
+  const allStalls = Object.values(stalls).flat();
+  const occupied = [];
+  for (const item of market.zones.flatMap(zone => zone.objects)) {
+    const seat = pairedSeats[item.art];
+    if (!seat) continue;
+    [item.x, item.y] = seat;
+    occupied.push({ x: item.x, y: item.y, size: item.size, width: item.size * .52 });
+  }
+  const blanket = market.mySpot.blanket;
+  const shiftX = 532 - blanket.x, shiftY = 369 - blanket.y;
+  for (const point of [...market.mySpot.hides, ...market.mySpot.propSlots, ...market.mySpot.guestSlots]) {
+    point[0] += shiftX;
+    point[1] += shiftY;
+  }
+  blanket.x += shiftX;
+  blanket.y += shiftY;
+
+  // Foot positions beside a counter, and in the aisle immediately in front of it.
+  const offsets = [[-27,2],[26,-2],[-10,15],[12,19],[-36,16],[38,14],
+    [-25,29],[25,32],[0,35],[-38,-12],[40,-14]];
+  function placeAtStall(item, stall, width) {
+    let best = Infinity;
+    for (const [dx,dy] of offsets) {
+      const x = stall[0] + dx, y = stall[1] + dy;
+      if (x < width + 3 || x > 597 - width || y > 392) continue;
+      if (x > 496 && x < 571 && y > 341) continue; // guest blanket
+      let cost = Math.hypot(dx,dy) * .08;
+      for (const [sx,sy] of allStalls) {
+        if (Math.abs(x-sx) < 20 && y < sy-2 && y > sy-41) cost += 400;
+      }
+      for (const other of occupied) {
+        const horizontal = Math.max(0, width + other.width + 3 - Math.abs(x-other.x));
+        const vertical = Math.max(0, Math.min(y,other.y) - Math.max(y-item.size,other.y-other.size) + 2);
+        cost += horizontal * vertical;
+      }
+      if (cost < best) { best = cost; item.x = x; item.y = y; }
+    }
+    occupied.push({ x:item.x, y:item.y, size:item.size, width });
+  }
+  const focal = new Set([...market.requests.flatMap(request => request.fixed), 'twin-vases','wrapper-tangle']);
+  const hosts = [];
+  for (const zone of market.zones) {
+    const counters = stalls[zone.id];
+    const animals = zone.objects.filter(o => o.art.startsWith('animals/'));
+    animals.sort((a,b) => Number(focal.has(b.art.slice(8))) - Number(focal.has(a.art.slice(8))));
+    let next = 0;
+    for (const item of [...animals, ...zone.events.map(e => e.layout),
+      ...zone.objects.filter(o => !o.art.startsWith('animals/'))]) {
+      const stall = counters[next++ % counters.length];
+      if (!pairedSeats[item.art]) placeAtStall(item, stall, item.size * (item.art ? .44 : .7));
+    }
+    hosts.push(...animals.filter(o => !focal.has(o.art.slice(8))));
+  }
+  // 손님도 장터 전체에 분산하고 주인공의 얼굴 앞은 비워 둔다.
+  const featured = market.zones.flatMap(z => z.objects).filter(o => pairedSeats[o.art] || focal.has(o.art.slice(8)));
+  const guestSites = hosts.map(o => [o.x + (o.x < 300 ? 6 : -6), o.y - 8])
+    .filter(([x,y]) => featured.every(o => Math.abs(x-o.x) > 22 || Math.abs(y-o.y) > 25));
+  market.hides = guestSites.filter((_,i) => i % 2 === 0);
+  market.coverSpots = guestSites.filter((_,i) => i % 2 === 1);
+  market.foreground = [[[0, 0], [116, 0], [0, 69]], [[575, 0], [600, 0], [600, 75]], [[0, 350], [98, 400], [0, 400]], [[600, 332], [600, 400], [506, 400]]];
+}

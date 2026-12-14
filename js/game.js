@@ -48,11 +48,11 @@
   music.volume = 0.32;
   function syncMusic() {
     const on = soundOn && mode === 'play' && (!st.done || st.browse) && !document.hidden;
-    if (on && st.theme?.id === 'picnic') {
+    const synth = on && ac && window.KkokBgm?.has(st.theme?.id);
+    if (on && !synth && st.theme?.id === 'picnic') {
       if (music.paused) music.play().catch(() => { /* Browser may require another user gesture. */ });
     } else music.pause();
-    /* 피크닉 말고는 게임 안에서 합성하는 배경 음악(js/bgm.js). 곡이 있는 스테이지만 연주한다 */
-    if (on && ac && window.KkokBgm?.has(st.theme?.id)) window.KkokBgm.play(ac, st.theme.id);
+    if (synth) window.KkokBgm.play(ac, st.theme.id);
     else window.KkokBgm?.stop();
   }
 
