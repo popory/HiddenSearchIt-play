@@ -1636,7 +1636,9 @@
       b.style.setProperty('--sw', th.swatch);
       const preview = el('img', 'pv');
       preview.loading = th === playableThemes[0] ? 'eager' : 'lazy';
-      preview.src = 'assets/scenes/' + th.id + (stagePacks[th.id] ? '/ui/preview.jpg' : '/ui/preview.png') + (th.id === 'greenhouse' ? sceneImageVersions.greenhouse : '');
+      const pack = stagePacks[th.id];
+      const version = th.id === 'greenhouse' ? sceneImageVersions.greenhouse : pack?.backdropVersion || '';
+      preview.src = 'assets/scenes/' + th.id + (pack ? '/ui/preview.jpg' : '/ui/preview.png') + version;
       preview.alt = '';
       b.appendChild(preview);
       b.appendChild(el('b', null, th.name));

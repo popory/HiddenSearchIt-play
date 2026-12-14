@@ -208,7 +208,7 @@ for (const pack of stagePackList()) if (pack.version) sceneImageVersions[pack.id
 /* 원화와 정원 장식을 한 번 합성해 가림 레이어와 돋보기가 같은 그림을 사용한다. */
 async function loadSceneBackdrop(id, base) {
   const dir = base + 'assets/scenes/' + id + '/';
-  const version = id === 'picnic' ? '?v=picnic-seated' : sceneImageVersions[id] || '';
+  const version = id === 'picnic' ? '?v=picnic-seated' : stagePacks[id]?.backdropVersion || sceneImageVersions[id] || '';
   const picture = loadPicture(dir + 'background.jpg' + version);
   if (id === draftStageId) return picture.then(im => im.ok ? im : draftBackdrop(stagePacks[id]));
   if (id !== 'picnic') return picture;
@@ -992,6 +992,30 @@ function picnicSilhouette(art) {
   picnicSilhouettes.set(art, stamp);
   return stamp;
 }
+// 소품의 두 받침이나 동물의 발 바로 아래에 짧은 그늘을 찍는다. 화면과 돋보기가 붓을 공유한다.
+let contactBrush;
+function paintContacts(ctx, e, contacts, alpha) {
+  if (!contactBrush) {
+    contactBrush = document.createElement('canvas');
+    contactBrush.width = contactBrush.height = 96;
+    const brush = contactBrush.getContext('2d');
+    const fade = brush.createRadialGradient(48, 48, 0, 48, 48, 48);
+    fade.addColorStop(0, 'rgba(70, 37, 17, .95)');
+    fade.addColorStop(.5, 'rgba(91, 52, 24, .64)');
+    fade.addColorStop(1, 'rgba(101, 64, 32, 0)');
+    brush.fillStyle = fade;
+    brush.fillRect(0, 0, 96, 96);
+  }
+  const width = e.bx1 - e.bx0, height = e.by1 - e.by0;
+  for (const [u, v, span] of contacts) {
+    const x = e.bx0 + (e.flip ? 1 - u : u) * width, y = e.by0 + v * height;
+    const w = width * span, h = Math.min(height * .115, w * .28);
+    ctx.globalAlpha = alpha * .33;
+    ctx.drawImage(contactBrush, x - w * .6, y - h * .7, w * 1.36, h * 2);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(contactBrush, x - w * .5, y - h * .55, w, h);
+  }
+}
 /* 그림자는 두 겹이다. 발밑에 딱 붙는 짙은 그늘과, 빛 반대쪽(오른쪽 아래)으로 눕는 옅은 몸 그림자.
    곱하기로 칠해서 잔디 위에서는 짙은 풀빛, 돌바닥 위에서는 푸른 회색으로 바닥 색을 따라간다. */
 function paintGroundShadows(ctx, sc, v) {
@@ -1019,6 +1043,10 @@ function paintGroundShadows(ctx, sc, v) {
     const width = e.bx1 - e.bx0, height = e.by1 - e.by0;
     const w = width * .98, h = Math.min(w * .30, height * .26);
     if (e.bx1 + height * .78 < v.x0 || e.bx0 - w * .1 > v.x1 || e.by1 + height * .3 < v.y0 || e.by1 - h > v.y1) continue;
+    if (e.contacts) {
+      paintContacts(ctx, e, e.contacts, alpha * strength);
+      continue;
+    }
     if (sc.look) {
       ctx.save();
       ctx.globalAlpha = alpha * Math.min(1, strength * .46);
@@ -1029,6 +1057,12 @@ function paintGroundShadows(ctx, sc, v) {
     }
     ctx.globalAlpha = alpha * Math.min(1, strength * .52);
     ctx.drawImage(picnicShadow, e.x - w * .46, e.by1 - h * .42, w, h);
+  }
+  // 열고 닫는 상자도 배경 위에 같은 그늘을 남긴다.
+  const contacts = stagePacks[sc.theme.id]?.groundContacts;
+  if (contacts) for (const place of sc.touchables || []) {
+    const points = contacts['touch/' + place.key];
+    if (points) paintContacts(ctx, place, points, alpha * (sc.look?.propShadow ?? 68) / 100);
   }
   ctx.restore();
 }
@@ -1535,6 +1569,7 @@ function addImageLayer(sc, name, x, y, height) {
   if (!art) return null;
   const width = height * (art.sourceWidth || art.naturalWidth) / (art.sourceHeight || art.naturalHeight);
   const ent = { art, x, y, bx0: x - width / 2, bx1: x + width / 2, by0: y - height, by1: y };
+  ent.contacts = stagePacks[sc.theme.id]?.groundContacts?.[name];
   sc.ents.push(ent);
   if (sc.theme.id === 'picnic' && name === 'props/apple-tree') (sc.appleTrees ??= []).push(ent);
   if (sc.theme.id === 'picnic' && name === 'props/flower-teahouse') (sc.teaShops ??= []).push(ent);
