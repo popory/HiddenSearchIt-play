@@ -910,7 +910,7 @@
     return special || (t.bystander ? stage.voices : stage.guests)[t.id] || '';
   };
   // 장소별 기존 만남 기록을 그대로 읽으므로 이전에 찾은 손님도 이어진다.
-  const yearReady = t => !t.bystander && !!yearEndings[t.id] && playableThemes.every(th => growth(th).met[t.id] > 0);
+  const yearReady = t => !t.bystander && !!yearEndings[t.id] && seasonThemes.every(th => growth(th).met[t.id] > 0);
   function showYearEnding(t) {
     openNote(t.name + ' · 한 해의 마지막 장', yearEndings[t.id], sceneArtUrl('picnic', 'stories/year-' + t.id));
   }
@@ -1517,10 +1517,9 @@
   }
   function buildTitle() {
     const cast = $('#cast');
-    for (const def of picnicTheme.cast) { // 지금 스테이지들이 함께 쓰는 숨는 손님 10종만 보여 준다
+    for (const def of picnicCast) { // 지금 스테이지들이 함께 쓰는 숨는 손님 10종만 보여 준다
       const c = el('div', 'who');
-      const picnicCast = picnicTheme.cast.some(member => member.id === def.id);
-      c.appendChild(portrait(def, 'cast', 92, picnicCast ? 'assets/scenes/picnic/ui/tray/' + def.id + '.png?v=picnic2' : undefined)); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
+      c.appendChild(portrait(def, 'cast', 92, 'assets/scenes/picnic/ui/tray/' + def.id + '.png?v=picnic2')); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
       cast.appendChild(c);
     }
     const levels = $('#levels');
@@ -1552,7 +1551,6 @@
   setSound(soundOn);
   requestAnimationFrame(frame);
   $('#loading').classList.remove('hidden');
-  const picnicTheme = playableThemes.find(th => th.id === 'picnic');
   loadSprites(() => {
     $('#loading').classList.add('hidden');
     buildTitle();

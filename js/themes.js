@@ -1385,9 +1385,12 @@ for (const pack of stagePackList()) {
 }
 
 /* 메뉴와 플레이에 공개할 스테이지만 고른다. */
-const playableThemes = ['picnic', 'lighthouse', 'greenhouse']
+const seasonThemes = ['picnic', 'lighthouse', 'greenhouse']
   .concat(stagePackList().filter(pack => pack.ready || pack.id === draftStageId).map(pack => pack.id))
   .map(id => THEMES.find(th => th.id === id));
+
+/* 연간 진행 조건은 유지하고 메뉴와 직접 입장만 벚꽃 강변으로 제한한다. */
+const playableThemes = seasonThemes.filter(th => th.id === 'blossom-river');
 
 /* ============================================================
    주인공 배치 · 닮은꼴 · 군중 채우기
