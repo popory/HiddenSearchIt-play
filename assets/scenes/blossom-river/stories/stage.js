@@ -592,7 +592,7 @@ addLocalScenes(stagePacks['blossom-river'].zones, stagePacks['blossom-river'].vo
     ["animals/spring-flag", 459, 307, 22, "손수건 깃발 당나귀", "노에 손수건을 달았더니 바람이 먼저 인사해요."],
     ["animals/snack-compass", 511.5, 375, 18, "과자 나침반 말", "과자 나침반이 자꾸 도시락 쪽을 가리켜요."],
     ["animals/basket-latch", 519, 339, 23, "바구니 걸쇠 병아리", "바구니한테 인사했더니 제 소매도 따라왔어요."],
-    ["animals/sakura-fan", 481, 359, 20, "꽃잎 부채 코끼리", "귀 하나 부치는 데 꽃잎 한 장이면 충분할까요?"],
+    ["animals/sakura-fan", 533, 370, 18, "꽃잎 부채 코끼리", "귀 하나 부치는 데 꽃잎 한 장이면 충분할까요?"],
     ["animals/ribbon-wave", 572, 355, 22, "물결 리본 카피바라", "강물 따라 리본도 살랑살랑, 저도 살랑살랑해요."],
     ["animals/wave-stitch", 549, 107, 15, "물결 수놓는 고슴도치", "물결을 수놓다가 소매까지 꿰맸어요. 이제 손수건이랑 한 몸이에요."],
     ["animals/towel-twist", 480, 156, 18, "수건 사탕 원숭이", "물기를 짜다 보니 사탕 포장지가 됐어요. 속은 비었지만요."],
