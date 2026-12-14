@@ -384,8 +384,9 @@
   }
 
   let toastTimer = 0;
-  function toast(msg, duration = 2600, title) {
+  function toast(msg, duration = 2600, title, atTray = false) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('show'); hushBubble();
+    t.classList.toggle('river-caption', atTray && !$('#tray').classList.contains('hidden'));
     if (title) { const head = el('b', 'toast-title'); head.textContent = title; t.prepend(head); }
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), duration);
   }
@@ -548,6 +549,10 @@
     box.classList.toggle('side', grid);
     if (grid) { box.style.top = Math.round(r.bottom + 8) + 'px'; box.style.bottom = ''; }
     else { box.style.top = ''; box.style.bottom = Math.round(innerHeight - r.top + 8) + 'px'; }
+    // 강변의 작은 장면은 대사로 주위 얼굴을 가리지 않도록 기존 힌트 자리에서 읽는다.
+    const message = $('#toast');
+    message.classList.toggle('side', grid);
+    message.style.setProperty('--tray-edge', grid ? box.style.top : box.style.bottom);
     return grid ? 14 : tray.offsetHeight + 28 + (shown ? box.offsetHeight + 8 : 0);
   }
   function syncTrayInset() {
@@ -946,8 +951,9 @@
   function readStory(story) {
     sfx.story();
     startReading(STORY_MS);
-    if (!startRiverReaction(scene, story.ent)) poke(story.ent, .6);
-    toast(story.caption, STORY_MS, story.chapter || story.zone?.name || '그림 속 이야기');
+    const reacting = startRiverReaction(scene, story.ent);
+    if (!reacting) poke(story.ent, .6);
+    toast(story.caption, STORY_MS, story.chapter || story.zone?.name || '그림 속 이야기', reacting);
   }
   /* 찾는 대상이 아닌 친구나 소품을 눌렀을 때는 이름을 알려 준다 */
   function bystanderAt(p) {
@@ -974,8 +980,8 @@
     const text = line || (st.done ? '반가워요! 천천히 구경해요.' : bystanderLine(who));
     const reacting = startRiverReaction(scene, e);
     if (!reacting) { poke(e); if (entAlive(e)) emote(e, emoteOf(e)); }
-    /* 동물의 말은 그 친구 옆 말풍선으로, 소품 안내는 위쪽 알림으로 */
-    if (who.prop || !entAlive(e)) toast(text, line ? 4200 : 2600, title);
+    /* 강변 연출 중에는 힌트 자리에, 그 밖의 동물은 머리 위에, 소품 안내는 위쪽 알림에 띄운다. */
+    if (reacting || who.prop || !entAlive(e)) toast(text, line ? 4200 : 2600, title, reacting);
     else say(e, text, line ? 4200 : 2600, title);
     dirty = true; saveProgress();
   }

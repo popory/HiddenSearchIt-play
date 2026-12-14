@@ -488,3 +488,20 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
 @media (min-width: 901px) and (max-width: 1100px) {
   .picnic-play .hud .lbl { display: none; }
 }
+
+/* 강변의 터치 연출을 보는 동안은 회전하는 힌트만 잠시 가린다. 그림판과 터치 위치는 유지한다. */
+body:has(#toast.river-caption.show) #clue { visibility: hidden; }
+#toast.river-caption {
+  top: auto; bottom: var(--tray-edge); max-width: min(620px, calc(100vw - 24px)); box-sizing: border-box;
+  padding: 6px 11px; font-size: 13px; line-height: 1.4; transform: translateX(-50%); transition: none;
+  border-radius: 12px; box-shadow: var(--shadow);
+}
+#toast.river-caption .toast-title { display: inline; margin-right: 8px; font-size: 12px; }
+#toast.river-caption.side {
+  left: auto; right: 12px; top: var(--tray-edge); bottom: auto; width: calc(var(--list-width, 184px) - 12px);
+  transform: none; padding: 7px 8px;
+}
+#toast.river-caption.side .toast-title { display: block; margin: 0 0 3px; }
+@media (max-height: 480px) {
+  #toast.river-caption.side { font-size: 12px; line-height: 1.3; padding: 4px 6px; }
+}
