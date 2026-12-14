@@ -1250,11 +1250,13 @@ function paintScenery(ctx, sc, layer, windFrame, view) {
   if (sc.theme.id === 'picnic' && layer.foot === 52) drawFencePennants(ctx, sc, windFrame);
 }
 
-Scene.prototype.paint = function (ctx, v, windFrame = -1) {
+Scene.prototype.paint = function (ctx, v, windFrame = -1, riverActorsOnly = false) {
   ctx.save();
   ctx.beginPath(); ctx.rect(0, 0, this.W, this.H); ctx.clip();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  if (this.backdrop) {
+  if (this.river) {
+    if (!riverActorsOnly) drawRiverGround(ctx, this, windFrame);
+  } else if (this.backdrop) {
     ctx.save();
     if (this.look && (this.look.saturation !== 100 || this.look.brightness !== 100))
       ctx.filter = 'saturate(' + this.look.saturation + '%) brightness(' + this.look.brightness + '%)';
@@ -1854,6 +1856,181 @@ function fxFall(ctx, sc, fx, t, count = fx.count, speedMul = 1) {
     fxDraw(ctx, fxArt(sc, fx, flip ? 1 : 0), x, y, fx.size * (.7 + seed * .6), Math.sin(t * 1.3 + i) * .6, fade * (fx.alpha ?? 1), flip);
   }
 }
+/* 벚꽃 강변. 그림 안의 고정점은 원본 비율로, 물길과 이동 거리는 600×400 기준으로 잡는다. */
+function prepareRiverMotion(sc) {
+  const find = name => {
+    const art = layerImages[sc.theme.id + '/' + name];
+    return art && sc.ents.find(e => e.art === art && !e.isDecor);
+  };
+  const bridge = find('stories/bridge-handoff');
+  // 난간과 손은 배경에 고정한다. 숨쉬기나 기본 점프로 다리까지 들리지 않게 한다.
+  if (bridge) bridge.alive = false;
+  const sparrow = find('animals/seed-envelope-sparrow'), fiddle = find('animals/fiddler');
+  const chorus = find('stories/raft-chorus'), fox = find('animals/tea-fox'), tea = find('props/tea-set');
+  const taps = new Map([[bridge, 'lunch'], [sparrow, 'seeds'], [fiddle, 'song'], [chorus, 'reply'],
+    [fox, 'tea'], [tea, 'tea']]);
+  taps.delete(undefined);
+  return { bridge, sparrow, fiddle, chorus, fox, tea, taps, frog: find('animals/spin-boat-frog'),
+    floats: [find('animals/bucket-float'), find('animals/cork-raft'), find('animals/lilypad-snooze')] };
+}
+
+function startRiverReaction(sc, ent) {
+  const river = sc.river, kind = river?.taps.get(ent);
+  if (!kind) return false;
+  const now = performance.now();
+  // 연달아 눌러도 대사는 매번 보여 주되, 작은 동작은 한 번만 재생한다.
+  if (!leafMotion.matches && (!river.action || now - river.action.start >= 1500)) river.action = { kind, start: now };
+  return true;
+}
+
+function riverPoint(sc, e, u, v) {
+  return [(e.bx0 + (e.flip ? 1 - u : u) * (e.bx1 - e.bx0)) * 600 / sc.W, (e.by0 + v * (e.by1 - e.by0)) * 400 / sc.H];
+}
+
+function drawRiverWater(ctx, sc, t) {
+  const { frog, floats } = sc.river;
+  // 작은 물보라가 정답 힌트처럼 점멸하지 않게 한 차례 젓고 긴 쉼을 둔다.
+  const stroke = t % 4.8;
+  if (frog && stroke < .7) {
+    const left = stroke < .35, k = (stroke - (left ? 0 : .35)) / .35;
+    const [x, y] = left ? riverPoint(sc, frog, .034, .854) : riverPoint(sc, frog, .982, .989);
+    const wave = layerImages[sc.theme.id + '/ambient/splash-' + (left ? 'a' : 'b')];
+    fxDraw(ctx, wave, x + (left ? -.8 : .8), y - .38, 6 + 2.6 * k, 0, .72 * Math.sin(Math.PI * k), left);
+  }
+  const cycle = t % 5.4, e = floats[Math.floor(cycle / 1.8)], k = (cycle % 1.8) / 1.2;
+  if (!e || k >= 1) return;
+  const [x, y] = riverPoint(sc, e, .5, .96);
+  const r = (e.bx1 - e.bx0) / sc.W * 600 * .51 * (1 + .15 * k);
+  // 잔물결 한쪽은 중간에 살짝 끊고 양옆에 가는 물빛을 짧게 남긴다.
+  ctx.save(); ctx.translate(x, y - r * .065); ctx.scale(r, r * .19);
+  ctx.globalAlpha = Math.sin(Math.PI * k) * .72;
+  ctx.fillStyle = '#fffbe2';
+  ctx.beginPath(); ctx.moveTo(-.98, .16);
+  ctx.bezierCurveTo(-1.06, .66, -.64, 1.23, .22, .98);
+  ctx.bezierCurveTo(-.3, 1, -.92, .82, -.98, .16);
+  ctx.moveTo(.28, .95); ctx.quadraticCurveTo(.99, .8, .98, .04);
+  ctx.quadraticCurveTo(.89, .60, .28, .95);
+  ctx.moveTo(.71, 1.02); ctx.quadraticCurveTo(1.03, .9, 1.09, .46);
+  ctx.quadraticCurveTo(.99, .77, .71, 1.02);
+  ctx.fill(); ctx.restore();
+}
+
+// 꽃잎과 제비까지 동물 뒤에 그린다. 화면 캐시와 돋보기에서 같은 시각을 쓴다.
+function drawRiverGround(ctx, sc, frame) {
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sc.W, sc.H); ctx.clip();
+  ctx.drawImage(sc.backdrop, 0, 0, sc.W, sc.H);
+  if (frame >= 0 && !leafMotion.matches) {
+    drawPicnicAir(ctx, sc, frame);
+    ctx.scale(sc.W / 600, sc.H / 400);
+    ctx.lineCap = 'round';
+    drawRiverWater(ctx, sc, frame * .04);
+    if (sc.river.action?.kind !== 'lunch') drawRiverReaction(ctx, sc, frame, false);
+  }
+  ctx.restore();
+}
+
+// 꽃잎 한 장만 찻잔과 도시락에 얹을 수 있도록 작은 곡선 두 개로 그린다.
+function riverPetal(ctx, x, y, angle, size) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(size, size);
+  ctx.beginPath(); ctx.moveTo(-.57, 0); ctx.bezierCurveTo(-.24, -.47, .2, -.48, .51, -.2);
+  ctx.lineTo(.39, -.04); ctx.lineTo(.57, .05); ctx.bezierCurveTo(.23, .46, -.23, .34, -.57, 0);
+  ctx.fillStyle = '#ffd1cc'; ctx.fill(); ctx.strokeStyle = '#ae5e55'; ctx.lineWidth = .08; ctx.stroke();
+  ctx.restore();
+}
+
+function drawRiverLunch(ctx, sc, frame, k) {
+  const e = sc.river.bridge;
+  // 원화의 매듭과 토끼 손 사이를 따라 도시락 윤곽을 오린다. 손과 난간은 그대로 둔다.
+  const box = sc.river.parcel ??= new Path2D('M104 181 L127 175 L158 175 L160 176 L177 176 L181 200 L175 210 L172 212 L161 218 L161 226 L114 226 L114 231 L94 231 L94 208 L103 208 Z');
+  const scale = sc.W / 600, x = e.bx0 / scale, y = e.by0 / scale;
+  const w = (e.bx1 - e.bx0) / scale, h = (e.by1 - e.by0) / scale;
+  const reach = Math.sin(Math.PI * Math.min(1, k / .94)) ** 2;
+  const dx = -8 * reach, dy = 14 * reach;
+  ctx.save(); ctx.translate(x, y); ctx.scale(w / 370, h / 337);
+  ctx.save(); ctx.clip(box);
+  ctx.scale(370 / w, 337 / h); ctx.translate(-x, -y); ctx.scale(1 / scale, 1 / scale);
+  drawRiverGround(ctx, sc, frame);
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(140, 171); ctx.lineTo(140 + dx, 184 + dy);
+  ctx.strokeStyle = '#784326'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.strokeStyle = '#f4c471'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.save(); ctx.translate(dx, dy); ctx.clip(box);
+  ctx.drawImage(e.art, 0, 0, 370, 337); ctx.restore();
+  if (k > .33) {
+    const u = (k - .33) / .67;
+    ctx.globalAlpha = Math.sin(Math.PI * u);
+    riverPetal(ctx, 172 + 6 * Math.sin(Math.PI * u), 173 + 39 * u, 2.7 * u, 14);
+  }
+  ctx.restore();
+}
+
+function drawRiverSeeds(ctx, sc, e, age) {
+  const [x, y] = riverPoint(sc, e, .68, .75);
+  for (let i = 0; i < 3; i++) {
+    const u = (age - i * .08) / .49;
+    if (u < 0 || u >= 1) continue;
+    const fall = Math.min(1, u / .64), bounce = Math.max(0, (u - .64) / .36);
+    ctx.save(); ctx.globalAlpha = Math.min(1, u * 10, (1 - u) * 7);
+    ctx.translate(x + (9 - i * 1.65) * u, y + 2.4 * fall * fall - (1.25 + i * .33) * 4 * bounce * (1 - bounce));
+    ctx.rotate(u * 4 + i); ctx.beginPath(); ctx.ellipse(0, 0, .68, .43, 0, 0, TAU);
+    ctx.fillStyle = '#dc9950'; ctx.fill(); ctx.strokeStyle = '#70452f'; ctx.lineWidth = .23; ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function riverNote(ctx, x, y, k, dir, tone, rise = 3.8) {
+  if (k < 0 || k >= 1) return;
+  ctx.save(); ctx.translate(x + dir * (1 + 4 * k), y - rise * k);
+  ctx.scale(.8, .8); ctx.rotate(dir * (.2 - k * .34)); ctx.globalAlpha = Math.min(1, 6 * k, 3 * (1 - k));
+  ctx.strokeStyle = ctx.fillStyle = tone;
+  ctx.beginPath(); ctx.ellipse(0, 0, 1.15, .76, -.35, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(.87, -.24); ctx.lineTo(.87, -3.4); ctx.quadraticCurveTo(1.25, -2.6, 2.38, -2.3);
+  ctx.lineWidth = .62; ctx.stroke(); ctx.restore();
+}
+
+function drawRiverSong(ctx, sc, age, reply) {
+  const river = sc.river;
+  if (!reply && river.fiddle) {
+    const [x, y] = riverPoint(sc, river.fiddle, .90, .48);
+    riverNote(ctx, x, y, age / .52, 1, '#864c39', 2.7);
+    riverNote(ctx, x, y + .5, (age - .30) / .46, 1, '#91435b', 2.7);
+  }
+  if (!river.chorus || (!reply && !river.duetVisible)) return;
+  const [x, y] = riverPoint(sc, river.chorus, .48, .005), beat = age - (reply ? 0 : .60);
+  riverNote(ctx, x, y, beat / .47, -1, '#366557');
+  riverNote(ctx, x + 9, y + .3, (beat - .23) / .47, 1, '#935233');
+}
+
+function drawRiverTea(ctx, sc, k, front) {
+  const river = sc.river;
+  if (front && river.tea) {
+    const [x, y] = riverPoint(sc, river.tea, .22, .43);
+    riverPetal(ctx, x + .49 * Math.cos(Math.PI * k), y, -.5 + Math.PI * k, 1.39);
+  } else if (!front && river.fox) {
+    const [x, y] = riverPoint(sc, river.fox, .9, .65);
+    const sway = Math.sin(k * TAU), rise = 2 + 4.5 * k;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - 2 + sway, y - rise * .4, x + 1.7 + sway, y - rise * .62, x - 1 + sway, y - rise);
+    ctx.lineWidth = .43; ctx.strokeStyle = '#fff8dc'; ctx.stroke();
+  }
+}
+
+function drawRiverReaction(ctx, sc, frame, front) {
+  const river = sc.river, action = river.action;
+  if (!action || frame < 0 || leafMotion.matches) return;
+  const age = (frame * 40 - action.start) / 1000;
+  if (age < 0 || age >= 1.3) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (action.kind === 'lunch' && front && age < .9) drawRiverLunch(ctx, sc, frame, age / .9);
+  if (action.kind === 'seeds' && !front && age < .65) drawRiverSeeds(ctx, sc, river.sparrow, age);
+  if (!front && (action.kind === 'song' || action.kind === 'reply')) drawRiverSong(ctx, sc, age, action.kind === 'reply');
+  if (action.kind === 'tea' && age < .8) {
+    ctx.globalAlpha = Math.sin(Math.PI * age / .8);
+    drawRiverTea(ctx, sc, age / .8, front);
+  }
+  ctx.restore();
+}
+
 function drawPackEffects(ctx, sc, frame) {
   const pack = stagePacks[sc.theme.id];
   if (!pack?.effects) return;
@@ -2200,6 +2377,7 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
           by0: e.by0 - margin, by1: e.by1 + margin };
       }
     }
+    if (theme.id === 'blossom-river') sc.river = prepareRiverMotion(sc);
     sc.paintOrder = sc.scenery.concat(sc.ents, woodlandAnimals).sort((a, b) => a.depth - b.depth);
     return sc;
   }

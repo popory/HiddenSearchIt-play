@@ -7,11 +7,11 @@ registerStage({
   name: '벚꽃 강변 뱃놀이', sub: '꽃잎이 떠가는 강을 작은 배로 건너는 봄 소풍',
   swatch: '#e8b4c0', surround: '#3f5a5e', look: { animalShadow: 74, propShadow: 60 },
   ambient: ['float-petal-a', 'float-petal-b', 'splash-a', 'splash-b'],
-  /* 배경 효과: 강을 따라 흘러가는 꽃잎, 노 끝 물보라, 하늘에서 내리는 벚꽃잎(결혼식 꽃잎 그림을 빌림) */
+  // 다리 양쪽의 수면을 따로 그려 나루터와 오리 행렬 위로 꽃잎이 건너뛰지 않게 한다.
   effects: [
-    { type: 'drift', frames: ['float-petal-a', 'float-petal-b'], size: 9, count: 7, period: 40, path: [[20, 70], [120, 140], [230, 230], [330, 262], [450, 262], [600, 255]] },
-    { type: 'spot', frames: ['splash-a', 'splash-b'], size: 8, period: .5, spots: [[316, 256], [446, 256], [420, 260]] },
-    { type: 'fall', from: 'garden-wedding', frames: ['petal-fall-a', 'petal-fall-b'], size: 9, count: 14, speed: .035, sway: 16, region: [0, -10, 600, 410], alpha: .9 },
+    { type: 'drift', frames: ['float-petal-a', 'float-petal-b'], size: 7, count: 3, period: 40, path: [[47, 81], [86, 91], [125, 114], [165, 145]] },
+    { type: 'drift', frames: ['float-petal-b', 'float-petal-a'], size: 7, count: 4, period: 40, path: [[262, 205], [322, 219], [386, 238], [450, 221], [510, 240], [565, 230]] },
+    { type: 'fall', from: 'garden-wedding', frames: ['petal-fall-a', 'petal-fall-b'], size: 8, count: 14, speed: .035, sway: 16, region: [0, -10, 600, 410], alpha: .77 },
   ],
   celebrate: ['petal-fall-a', 'petal-fall-b'], celebrateFrom: 'garden-wedding',
   foreground: [[[0, 290], [60, 300], [140, 330], [215, 380], [215, 400], [0, 400]], [[520, 250], [600, 240], [600, 400], [515, 400], [530, 330]], [[0, 0], [110, 0], [110, 70], [60, 90], [0, 150]]],

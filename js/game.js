@@ -117,7 +117,8 @@
     const c = document.createElement('canvas');
     c.width = Math.round(sc.W * cacheS); c.height = Math.round(sc.H * cacheS);
     const cc = c.getContext('2d'); cc.scale(cacheS, cacheS);
-    sc.paint(cc, { x0: 0, y0: 0, x1: sc.W, y1: sc.H });
+    // 강변은 움직이는 물과 꽃잎을 먼저 그릴 수 있도록 캐시에 동물과 소품만 넣는다.
+    sc.paint(cc, { x0: 0, y0: 0, x1: sc.W, y1: sc.H }, -1, !!sc.river);
     cache = c; calcMinZ(); dirty = true;
   }
 
@@ -128,6 +129,12 @@
     ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(0, 0, canvas.width, canvas.height);
     if (!scene) return;
     const z = cam.z, ox = vw / 2 - cam.x * z, oy = vh / 2 - cam.y * z;
+    if (scene.river) {
+      const { fiddle, chorus } = scene.river;
+      const visible = (e, topMargin = 0) => e && e.bx0 * z + ox >= 0 && e.bx1 * z + ox <= vw &&
+        (e.by0 - topMargin) * z + oy >= INSET_T && e.by1 * z + oy <= vh - INSET_B;
+      scene.river.duetVisible = visible(fiddle) && visible(chorus, 7 * scene.H / 400);
+    }
     ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
     ctx.fillStyle = 'rgba(10,12,30,.35)'; ctx.fillRect(-8, -4, scene.W + 32, scene.H + 32);
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
@@ -136,6 +143,7 @@
     const moving = !!pinch || !!drag?.moved || !!camAnim;
     if (cache && (mode !== 'play' || moving || z * dpr <= cacheS * 1.12)) {
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      if (scene.river) drawRiverGround(ctx, scene, mode === 'play' ? currentAirFrame : -1);
       ctx.drawImage(cache, 0, 0, scene.W, scene.H);
       paintPicnicCorners(ctx, scene, currentAirFrame);
       /* 캐시 그림 위에서는 폴짝 뛰는 친구 둘레만 다시 그린다 */
@@ -161,16 +169,17 @@
           const b = viewBuf.getContext('2d');
           b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, viewBuf.width, viewBuf.height);
           b.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
-          scene.paint(b, view, currentAirFrame);
+          scene.paint(b, view, currentAirFrame, !!scene.river);
           viewKey = key;
         }
+        if (scene.river) drawRiverGround(ctx, scene, currentAirFrame);
         ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(viewBuf, 0, 0);
         ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * ox, dpr * oy);
       }
     }
     ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, scene.W, scene.H);
     if (mode === 'play') {
-      drawPicnicAir(ctx, scene, currentAirFrame);
+      drawSceneAir();
       if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
       drawTouchPlaces(now);
       drawOverlays(now, z);
@@ -282,6 +291,12 @@
       ctx.globalAlpha = 1; dirty = true;
     }
   }
+  function drawSceneAir() {
+    if (!scene.river) return drawPicnicAir(ctx, scene, currentAirFrame);
+    ctx.save(); ctx.scale(scene.W / 600, scene.H / 400);
+    drawRiverReaction(ctx, scene, currentAirFrame, true);
+    ctx.restore();
+  }
   function drawLens() {
     const R = Math.min(125, vw * 0.24), lz = clamp(cam.z * 2.3, 1.5, 5), w = s2w(mouse.x, mouse.y);
     ctx.save();
@@ -291,7 +306,7 @@
     ctx.setTransform(dpr * lz, 0, 0, dpr * lz, dpr * (mouse.x - w.x * lz), dpr * (mouse.y - w.y * lz));
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz }, currentAirFrame);
-    drawPicnicAir(ctx, scene, currentAirFrame);
+    drawSceneAir();
     drawTouchPlaces(performance.now());
     if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
     ctx.restore();
@@ -931,7 +946,7 @@
   function readStory(story) {
     sfx.story();
     startReading(STORY_MS);
-    poke(story.ent, .6);
+    if (!startRiverReaction(scene, story.ent)) poke(story.ent, .6);
     toast(story.caption, STORY_MS, story.chapter || story.zone?.name || '그림 속 이야기');
   }
   /* 찾는 대상이 아닌 친구나 소품을 눌렀을 때는 이름을 알려 준다 */
@@ -957,7 +972,8 @@
     const line = (who.key && stage.voices[who.key]) || (who.prop && (stage.props[who.prop] || picnicPropLines[who.prop])) || '';
     const title = who.name, e = who.ent;
     const text = line || (st.done ? '반가워요! 천천히 구경해요.' : bystanderLine(who));
-    poke(e); if (entAlive(e)) emote(e, emoteOf(e));
+    const reacting = startRiverReaction(scene, e);
+    if (!reacting) { poke(e); if (entAlive(e)) emote(e, emoteOf(e)); }
     /* 동물의 말은 그 친구 옆 말풍선으로, 소품 안내는 위쪽 알림으로 */
     if (who.prop || !entAlive(e)) toast(text, line ? 4200 : 2600, title);
     else say(e, text, line ? 4200 : 2600, title);
