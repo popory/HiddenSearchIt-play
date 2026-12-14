@@ -748,15 +748,28 @@
     return true;
   }
 
+  let waitingForStage = false;
+  async function prepareStage(th) {
+    const box = $('#download'), label = $('#downloadLabel'), bar = $('#downloadBar');
+    box.classList.remove('hidden');
+    label.textContent = waitingForStage ? '다운로드 후 바로 시작해요' : '그림 다운로드 중';
+    const ready = await loadStage(th, '', (done, total) => {
+      bar.max = total;
+      bar.value = done;
+      $('#downloadCount').textContent = Math.floor(100 * done / total) + '% · ' + done + '/' + total + '장';
+    });
+    label.textContent = ready ? '그림 다운로드 완료' : '그림을 받지 못했어요. 스테이지를 다시 눌러 주세요.';
+    return ready;
+  }
+
   function startLevel(th, fresh, reqId) {
-    if (!playableThemes.includes(th)) return;
-    // 스테이지 그림은 처음 고를 때 불러온다. 다 읽으면 같은 인자로 다시 연다.
+    if (!playableThemes.includes(th) || waitingForStage || !$('#loading').classList.contains('hidden')) return;
+    // 미리 받는 중에 눌러도 같은 다운로드를 기다렸다가 한 번만 시작한다.
     if (!th.build && !sceneImages[th.id]) {
-      $('#loading').classList.remove('hidden');
-      loadStage(th).then(ok => {
-        if (ok) return startLevel(th, fresh, reqId);
-        $('#loading').classList.add('hidden');
-        toast(th.name + ' 그림을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+      waitingForStage = true;
+      prepareStage(th).then(ok => {
+        waitingForStage = false;
+        if (ok) startLevel(th, fresh, reqId);
       });
       return;
     }
@@ -1357,6 +1370,7 @@
   }
   /* 결과 창에서 열면 방금 판의 스테이지, 제목 화면에서 열면 고른 스테이지의 자리를 꾸민다 */
   function openDecor(th, from) {
+    if (waitingForStage) return;
     decorTheme = th; decorFrom = from;
     $('#decorTitle').textContent = from === 'title' ? th.name + ' · 내 자리' : '내 피크닉 자리';
     $('#decorGo').textContent = from === 'title' ? '이 자리로 소풍 가기' : '이 자리로 다음 부탁';
@@ -1508,6 +1522,7 @@
       const g = growth(th), b = el('button', 'btn spot-link'); b.type = 'button';
       b.textContent = th.name; b.title = '선물 ' + g.gifts.length + ' · 친구 ' + g.guests.length;
       b.setAttribute('aria-label', th.name + ' 내 자리 꾸미기 (' + b.title + ')');
+      b.disabled = !sceneImages[th.id];
       b.addEventListener('click', () => openDecor(th, 'title'));
       return b;
     }));
@@ -1523,11 +1538,11 @@
       cast.appendChild(c);
     }
     const levels = $('#levels');
-    playableThemes.forEach((th, i) => {
+    playableThemes.forEach(th => {
       const b = el('button', 'level'); b.type = 'button'; b.dataset.id = th.id;
       b.style.setProperty('--sw', th.swatch);
       const preview = el('img', 'pv');
-      preview.loading = 'lazy';
+      preview.loading = th === playableThemes[0] ? 'eager' : 'lazy';
       preview.src = 'assets/scenes/' + th.id + (stagePacks[th.id] ? '/ui/preview.jpg' : '/ui/preview.png') + (th.id === 'greenhouse' ? sceneImageVersions.greenhouse : '');
       preview.alt = '';
       b.appendChild(preview);
@@ -1536,7 +1551,6 @@
       b.appendChild(el('span', 'best', ''));
       b.addEventListener('click', () => startLevel(th));
       levels.appendChild(b);
-      if (i === 0 && mode === 'title' && !scene && sceneImages[th.id]) setScene(buildScene(th, 1000));
     });
     refreshBest();
     showQuest();
@@ -1550,13 +1564,19 @@
   resize();
   setSound(soundOn);
   requestAnimationFrame(frame);
-  $('#loading').classList.remove('hidden');
-  loadSprites(() => {
-    $('#loading').classList.add('hidden');
-    buildTitle();
-    $('#editPicnic').disabled = !sceneImages.picnic;
-    const stageId = new URLSearchParams(location.search).get('stage');
-    const direct = playableThemes.find(th => th.id === stageId);
-    if (direct) startLevel(direct);
-  });
+  // 메뉴를 먼저 열고 무거운 장면은 선택과 별개로 준비한다.
+  buildTitle();
+  const stageId = new URLSearchParams(location.search).get('stage');
+  const direct = playableThemes.find(th => th.id === stageId);
+  if (direct) startLevel(direct);
+  else {
+    const first = playableThemes[0];
+    prepareStage(first).then(ok => {
+      $('#editPicnic').disabled = !sceneImages.picnic;
+      if (ok && !waitingForStage && mode === 'title' && !scene) {
+        refreshBest();
+        setScene(buildScene(first, 1000));
+      }
+    });
+  }
 })();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>꼭꼭 숨어라! — 북적북적 숨은그림찾기</title>
 <link rel="icon" href="assets/ui/favicon.svg">
-<link rel="stylesheet" href="style.css?v=d937106be8">
+<link rel="stylesheet" href="style.css?v=cb8cfb2100">
 <link rel="stylesheet" href="assets/ui/skin.css?v=889e5a35d8">
 </head>
 <body>
@@ -42,7 +42,7 @@
   <form method="dialog"><button class="btn sun" autofocus>그림으로 돌아가기</button></form>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="loading" class="loading hidden">그림 그리는 중…</div>
+<div id="loading" class="loading hidden">게임을 여는 중…</div>
 
 <!-- 타이틀 -->
 <section id="title" class="screen">
@@ -53,6 +53,10 @@
         <p class="tagline">소풍 나온 친구들의 부탁을 들어주세요.</p>
       </div>
     </header>
+    <div id="download" class="download hidden">
+      <div><span id="downloadLabel" role="status"></span><span id="downloadCount"></span></div>
+      <progress id="downloadBar" aria-label="그림 다운로드 진행률"></progress>
+    </div>
     <div id="resumeRow" class="hidden">
       <button id="btnResume" class="btn sun" type="button">이어하기</button>
       <button id="btnRestart" class="btn" type="button">처음부터</button>
@@ -246,10 +250,10 @@
 <script src="assets/scenes/snow-lodge-spa/stories/stage.js?v=2063326b46"></script>
 <script src="assets/scenes/depth.js?v=8713c5eb0d"></script>
 <script src="js/encounters.js?v=b88ddd8fb4"></script>
-<script src="js/themes.js?v=36b88d38ae"></script>
+<script src="js/themes.js?v=7734499e00"></script>
 <script src="js/picnic-editor.js?v=74fd23a4f1"></script>
 <script src="js/quests.js?v=4312152779"></script>
 <script src="js/bgm.js?v=d9b07aa7b4"></script>
-<script src="js/game.js?v=f20fa029b2"></script>
+<script src="js/game.js?v=13b9748808"></script>
 </body>
 </html>

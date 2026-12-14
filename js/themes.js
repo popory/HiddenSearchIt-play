@@ -363,11 +363,9 @@ const flyingGuests = {
   'snow-lodge-spa': 'owl-scarf',
 };
 const stageLoads = {};
-function loadStage(theme, base = '') {
+function loadStage(theme, base = '', onProgress = () => {}) {
   const id = theme.id;
   return stageLoads[id] ??= (async () => {
-    const backdrop = await loadSceneBackdrop(id, base);
-    if (!backdrop.width) { delete stageLoads[id]; return false; }
     const names = new Set((sceneLayers[id] || []).map(([name]) => name));
     for (const [key] of touchPlaces[id] || []) {
       names.add('touch/' + key + '-closed');
@@ -403,6 +401,14 @@ function loadStage(theme, base = '') {
     for (const def of theme.cast || CAST_LIST) names.add('targets/' + def.id);
     for (const tid of theme.items) names.add('targets/' + tid);
     const queue = [...names];
+    // 배경도 한 장으로 세고, 나머지 그림과 동시에 받는다.
+    const total = queue.length + 1;
+    let completed = 0;
+    onProgress(0, total);
+    const background = loadSceneBackdrop(id, base).then(image => {
+      if (image.width) onProgress(++completed, total);
+      return image;
+    });
     async function worker() {
       while (queue.length) {
         const name = queue.shift();
@@ -412,17 +418,18 @@ function loadStage(theme, base = '') {
         if (!image.ok && id !== draftStageId) image = await new Promise(r => setTimeout(r, 400)).then(() => cachedPicture(url));
         if (image.ok) layerImages[id + '/' + name] = image;
         else if (id === draftStageId) layerImages[id + '/' + name] = draftSprite(name);
+        if (image.ok || id === draftStageId) onProgress(++completed, total);
       }
     }
     await Promise.all(Array.from({ length: Math.min(8, queue.length) }, worker));
+    const backdrop = await background;
+    if (completed !== total) {
+      delete stageLoads[id];
+      return false;
+    }
     sceneImages[id] = backdrop;
     return true;
   })();
-}
-/* 첫 화면에는 타이틀 뒤에 깔 첫 스테이지만 불러온다. 나머지는 고를 때 loadStage 로 읽는다. */
-async function loadSprites(done, base = '') {
-  await loadStage(playableThemes[0], base);
-  done();
 }
 function personKey(themeId, p) {
   if (p.tid) return 'targets/' + p.tid;

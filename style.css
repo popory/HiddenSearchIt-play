@@ -102,6 +102,17 @@ button.card { padding: 0; border: 0; background: transparent; color: inherit; fo
   border-radius: 14px; font-weight: 800; font-size: 15px; text-align: center; transition: opacity .2s, transform .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.download {
+  position: sticky; top: 4px; z-index: 3; margin: 12px auto; padding: 10px 14px;
+  border-radius: 12px; border: 1px solid #dbceac; background: #fff9ea; color: #68483f;
+  font-size: 14px; font-weight: 800;
+}
+.download div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; }
+#downloadCount { margin-left: auto; font-variant-numeric: tabular-nums; color: #386654; }
+.download progress { display: block; width: 100%; height: 9px; margin-top: 6px; border: 0; border-radius: 8px; overflow: hidden; background: #e7dfc9; }
+.download progress::-webkit-progress-bar { background: #e7dfc9; }
+.download progress::-webkit-progress-value { background: #508568; border-radius: 8px; }
+.download progress::-moz-progress-bar { background: #508568; border-radius: 8px; }
 .loading {
   position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30;
   padding: 16px 26px; background: var(--sun); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink);
