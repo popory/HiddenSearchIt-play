@@ -1442,7 +1442,7 @@
   function questStoryAt(p) {
     const q = currentQuest();
     if (!q || q.stage !== st.theme.id) return null;
-    const s = (scene.stories || []).find(s => s.ent.art?.src?.includes('/stories/' + q.story + '.png'));
+    const s = (scene.stories || []).find(s => (s.ent.art?.artPath || s.ent.art?.src)?.includes('/stories/' + q.story + '.png'));
     const e = s?.ent;
     if (!e || p.x < e.bx0 || p.x > e.bx1 || p.y < e.by0 || p.y > e.by1 || behindScenery(scene, e.depth, p.x, p.y)) return null;
     const r = 4 / Math.max(cam.z, .5);
@@ -1456,7 +1456,7 @@
     const crowdLike = o => !o.isTarget && !o.isStory && (o.tid || (o.editObject?.art || '').startsWith('animals/'));
     let moved = false;
     for (const s of sc.stories || []) {
-      const e = s.ent, quest = questArt && e.art?.src?.includes(questArt);
+      const e = s.ent, quest = questArt && (e.art?.artPath || e.art?.src)?.includes(questArt);
       const front = sc.ents.filter(o => o !== e && o.art && !o.paintedInBackdrop && o.depth > e.depth && o.bx1 > e.bx0 && o.bx0 < e.bx1 && o.by1 > e.by0 && o.by0 < e.by1);
       const cover = front.filter(crowdLike);
       if (!cover.length) continue;

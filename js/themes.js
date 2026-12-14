@@ -347,10 +347,36 @@ function sceneArtUrl(id, art) {
 }
 /* 여러 스테이지가 같이 쓰는 원화(피크닉 구경꾼, 숨는 손님)는 주소마다 한 번만 내려받는다. */
 const pictureCache = new Map();
-function cachedPicture(url) {
+// 전송용 묶음을 한 번씩만 읽는다. 주소나 버전이 달라진 원화는 기존 PNG 경로를 사용한다.
+function riverLoader() {
+  const pending = new Map();
+  return async url => {
+    const entry = riverFiles.entries[url];
+    if (!entry) return loadPicture(url);
+    const [number, start, length] = entry;
+    if (!pending.has(number)) {
+      pending.set(number, fetch(riverFiles.bundles[number])
+        .then(response => response.ok ? response.blob() : null).catch(() => null));
+    }
+    const data = await pending.get(number);
+    if (data && data.size >= start + length) {
+      // 찾은 뒤에도 도감과 쪽지에서 같은 주소를 사용한다.
+      const src = URL.createObjectURL(data.slice(start, start + length, 'image/webp'));
+      const image = await loadPicture(src);
+      if (image.ok) {
+        // 쪽지 정답과 이야기 장면을 찾을 때는 임시 주소 대신 원화 경로를 쓴다.
+        image.artPath = url;
+        return image;
+      }
+      URL.revokeObjectURL(src);
+    }
+    return loadPicture(url);
+  };
+}
+function cachedPicture(url, loader = loadPicture) {
   if (!pictureCache.has(url)) {
     // 실패한 그림은 기억하지 않아 다음에 그 스테이지를 열 때 다시 받는다.
-    pictureCache.set(url, loadPicture(url).then(im => { if (!im.ok) pictureCache.delete(url); return im; }));
+    pictureCache.set(url, loader(url).then(im => { if (!im.ok) pictureCache.delete(url); return im; }));
   }
   return pictureCache.get(url);
 }
@@ -400,6 +426,8 @@ function loadStage(theme, base = '', onProgress = () => {}) {
     for (const event of sceneStories(id)) names.add('stories/' + event.image);
     for (const def of theme.cast || CAST_LIST) names.add('targets/' + def.id);
     for (const tid of theme.items) names.add('targets/' + tid);
+    const packed = id === 'blossom-river' && !base && location.protocol !== 'file:' && typeof riverFiles !== 'undefined';
+    const loader = packed ? riverLoader() : loadPicture;
     const queue = [...names];
     // 배경도 한 장으로 세고, 나머지 그림과 동시에 받는다.
     const total = queue.length + 1;
@@ -413,7 +441,7 @@ function loadStage(theme, base = '', onProgress = () => {}) {
       while (queue.length) {
         const name = queue.shift();
         const url = base + sceneArtUrl(id, name);
-        let image = await cachedPicture(url);
+        let image = await cachedPicture(url, loader);
         // 요청이 몰려 한 장이 끊기는 경우가 있어 한 번 더 받아 본다.
         if (!image.ok && id !== draftStageId) image = await new Promise(r => setTimeout(r, 400)).then(() => cachedPicture(url));
         if (image.ok) layerImages[id + '/' + name] = image;
@@ -421,7 +449,7 @@ function loadStage(theme, base = '', onProgress = () => {}) {
         if (image.ok || id === draftStageId) onProgress(++completed, total);
       }
     }
-    await Promise.all(Array.from({ length: Math.min(8, queue.length) }, worker));
+    await Promise.all(Array.from({ length: packed ? queue.length : Math.min(8, queue.length) }, worker));
     const backdrop = await background;
     if (completed !== total) {
       delete stageLoads[id];
@@ -1663,7 +1691,7 @@ function drawOrchardButterfly(ctx, sc, frame) {
 
 /* 비눗방울 생쥐의 막대에서 방울이 하나씩 떠올라 흔들리다 톡 터진다. */
 function drawSoapBubbles(ctx, sc, frame) {
-  if (!('bubbleMouse' in sc)) sc.bubbleMouse = sc.ents.find(e => /\/bubble-blower\./.test(e.art?.src || '')) || null;
+  if (!('bubbleMouse' in sc)) sc.bubbleMouse = sc.ents.find(e => /\/bubble-blower\./.test(e.art?.artPath || e.art?.src || '')) || null;
   const e = sc.bubbleMouse;
   if (!e) return;
   const w = e.bx1 - e.bx0, h = e.by1 - e.by0, side = e.flip ? -1 : 1;
