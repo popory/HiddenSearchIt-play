@@ -1016,6 +1016,32 @@ function paintContacts(ctx, e, contacts, alpha) {
     ctx.drawImage(contactBrush, x - w * .5, y - h * .55, w, h);
   }
 }
+// 수면에 닿은 배는 선체 바로 아래만 어둡게 하고, 양옆에는 끊어진 물빛을 얹는다.
+// 그림에 이미 포말이 있으면 겹쳐 그리지 않는다. 움직이는 물결과 분리해 화면 캐시에 저장한다.
+function paintWaterline(ctx, e, [u, v, span, glints = true], alpha) {
+  const height = e.by1 - e.by0, width = e.bx1 - e.bx0;
+  const x = e.bx0 + (e.flip ? 1 - u : u) * width, y = e.by0 + v * height;
+  const w = width * span, h = Math.min(w * .25, height * .29);
+  ctx.globalAlpha = alpha * .52;
+  ctx.drawImage(picnicShadow, x - .61 * w, y - h * .47, w * 1.22, h);
+  if (!glints) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = alpha * .51;
+  ctx.strokeStyle = '#fff9dc';
+  ctx.lineWidth = Math.min(w * .018, height * .017);
+  ctx.lineCap = 'round';
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.moveTo(-w * .33, -h * .17);
+  ctx.bezierCurveTo(-w * .56, h * .1, -w * .25, h * .12, -w * .16, h * .08);
+  ctx.moveTo(w * .08, h * .12);
+  ctx.bezierCurveTo(w * .25, h * .16, w * .47, h * .04, w * .36, -h * .14);
+  ctx.stroke();
+  ctx.restore();
+}
+
+const riverPaws = [[.5, .977, .78]], riverBase = [[.5, .959, 1.06]];
 /* 그림자는 두 겹이다. 발밑에 딱 붙는 짙은 그늘과, 빛 반대쪽(오른쪽 아래)으로 눕는 옅은 몸 그림자.
    곱하기로 칠해서 잔디 위에서는 짙은 풀빛, 돌바닥 위에서는 푸른 회색으로 바닥 색을 따라간다. */
 function paintGroundShadows(ctx, sc, v) {
@@ -1030,7 +1056,7 @@ function paintGroundShadows(ctx, sc, v) {
     fade.addColorStop(1, 'rgba(80, 88, 96, 0)');
     brush.fillStyle = fade; brush.fillRect(0, 0, 96, 96);
   }
-  // Paint onto the ground before any sprites, including when drawing the magnifier.
+  // 돋보기 안에서도 다른 그림보다 먼저 바닥에 그린다.
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   const alpha = ctx.globalAlpha;
@@ -1043,8 +1069,14 @@ function paintGroundShadows(ctx, sc, v) {
     const width = e.bx1 - e.bx0, height = e.by1 - e.by0;
     const w = width * .98, h = Math.min(w * .30, height * .26);
     if (e.bx1 + height * .78 < v.x0 || e.bx0 - w * .1 > v.x1 || e.by1 + height * .3 < v.y0 || e.by1 - h > v.y1) continue;
-    if (e.contacts) {
-      paintContacts(ctx, e, e.contacts, alpha * strength);
+    // 같은 종이배도 돗자리에 받은 선물이라면 바닥에 놓인다.
+    if (e.waterline && !e.isDecor) {
+      paintWaterline(ctx, e, e.waterline, alpha);
+      continue;
+    }
+    if (sc.river || e.contacts) {
+      const base = e.isStory || e.isShadowProp ? riverBase : riverPaws;
+      paintContacts(ctx, e, e.contacts || base, alpha * strength);
       continue;
     }
     if (sc.look) {
@@ -1058,11 +1090,12 @@ function paintGroundShadows(ctx, sc, v) {
     ctx.globalAlpha = alpha * Math.min(1, strength * .52);
     ctx.drawImage(picnicShadow, e.x - w * .46, e.by1 - h * .42, w, h);
   }
-  // 열고 닫는 상자도 배경 위에 같은 그늘을 남긴다.
-  const contacts = stagePacks[sc.theme.id]?.groundContacts;
-  if (contacts) for (const place of sc.touchables || []) {
-    const points = contacts['touch/' + place.key];
-    if (points) paintContacts(ctx, place, points, alpha * (sc.look?.propShadow ?? 68) / 100);
+  // 여닫는 소품의 바닥은 손님이 나와도 움직이지 않는다.
+  const pack = stagePacks[sc.theme.id];
+  if (sc.river) for (const place of sc.touchables || []) {
+    const key = 'touch/' + place.key;
+    if (pack.waterlines[key]) paintWaterline(ctx, place, pack.waterlines[key], alpha);
+    else paintContacts(ctx, place, pack.groundContacts[key] || riverBase, alpha * sc.look.propShadow / 100);
   }
   ctx.restore();
 }
@@ -1569,7 +1602,9 @@ function addImageLayer(sc, name, x, y, height) {
   if (!art) return null;
   const width = height * (art.sourceWidth || art.naturalWidth) / (art.sourceHeight || art.naturalHeight);
   const ent = { art, x, y, bx0: x - width / 2, bx1: x + width / 2, by0: y - height, by1: y };
-  ent.contacts = stagePacks[sc.theme.id]?.groundContacts?.[name];
+  const pack = stagePacks[sc.theme.id];
+  ent.contacts = pack?.groundContacts?.[name];
+  ent.waterline = pack?.waterlines?.[name];
   sc.ents.push(ent);
   if (sc.theme.id === 'picnic' && name === 'props/apple-tree') (sc.appleTrees ??= []).push(ent);
   if (sc.theme.id === 'picnic' && name === 'props/flower-teahouse') (sc.teaShops ??= []).push(ent);
