@@ -348,14 +348,14 @@ function sceneArtUrl(id, art) {
 /* 여러 스테이지가 같이 쓰는 원화(피크닉 구경꾼, 숨는 손님)는 주소마다 한 번만 내려받는다. */
 const pictureCache = new Map();
 // 전송용 묶음을 한 번씩만 읽는다. 주소나 버전이 달라진 원화는 기존 PNG 경로를 사용한다.
-function riverLoader() {
+function riverLoader(files) {
   const pending = new Map();
   return async url => {
-    const entry = riverFiles.entries[url];
+    const entry = files.entries[url];
     if (!entry) return loadPicture(url);
     const [number, start, length] = entry;
     if (!pending.has(number)) {
-      pending.set(number, fetch(riverFiles.bundles[number])
+      pending.set(number, fetch(files.bundles[number])
         .then(response => response.ok ? response.blob() : null).catch(() => null));
     }
     const data = await pending.get(number);
@@ -366,6 +366,11 @@ function riverLoader() {
       if (image.ok) {
         // 쪽지 정답과 이야기 장면을 찾을 때는 임시 주소 대신 원화 경로를 쓴다.
         image.artPath = url;
+        if (entry.length === 5) {
+          image.overview = true;
+          image.sourceWidth = entry[3];
+          image.sourceHeight = entry[4];
+        }
         return image;
       }
       URL.revokeObjectURL(src);
@@ -427,7 +432,7 @@ function loadStage(theme, base = '', onProgress = () => {}) {
     for (const def of theme.cast || CAST_LIST) names.add('targets/' + def.id);
     for (const tid of theme.items) names.add('targets/' + tid);
     const packed = id === 'blossom-river' && !base && location.protocol !== 'file:' && typeof riverFiles !== 'undefined';
-    const loader = packed ? riverLoader() : loadPicture;
+    const loader = packed ? riverLoader(riverFiles.small || riverFiles) : loadPicture;
     const queue = [...names];
     // 배경도 한 장으로 세고, 나머지 그림과 동시에 받는다.
     const total = queue.length + 1;
@@ -1526,7 +1531,7 @@ function fillCrowd(sc) {
 function addImageLayer(sc, name, x, y, height) {
   const art = layerImages[sc.theme.id + '/' + name];
   if (!art) return null;
-  const width = height * art.naturalWidth / art.naturalHeight;
+  const width = height * (art.sourceWidth || art.naturalWidth) / (art.sourceHeight || art.naturalHeight);
   const ent = { art, x, y, bx0: x - width / 2, bx1: x + width / 2, by0: y - height, by1: y };
   sc.ents.push(ent);
   if (sc.theme.id === 'picnic' && name === 'props/apple-tree') (sc.appleTrees ??= []).push(ent);
@@ -2093,11 +2098,12 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
       if (art) {
         ent.isShadowProp = def.kind !== 'char';
         const size = Math.max(ent.bx1 - ent.bx0, ent.by1 - ent.by0, theme.id === 'picnic' ? (10 + 3 * y / 400) * sc.H / 400 : 0);
-        const ratio = def.kind === 'char' ? charHeight / art.naturalHeight : size / Math.max(art.naturalWidth, art.naturalHeight);
+        const aw = art.sourceWidth || art.naturalWidth, ah = art.sourceHeight || art.naturalHeight;
+        const ratio = def.kind === 'char' ? charHeight / ah : size / Math.max(aw, ah);
         ent.art = art;
-        ent.bx0 = ent.x - art.naturalWidth * ratio / 2;
-        ent.bx1 = ent.x + art.naturalWidth * ratio / 2;
-        ent.by0 = ent.y - art.naturalHeight * ratio;
+        ent.bx0 = ent.x - aw * ratio / 2;
+        ent.bx1 = ent.x + aw * ratio / 2;
+        ent.by0 = ent.y - ah * ratio;
         ent.by1 = ent.y;
         // 웅크린 그림은 서 있는 그림과 캔버스가 같아 상자는 그대로 두고 그림만 바꾼다. 찾으면 standArt 로 일어난다
         if (crouch && ent.isTarget) {

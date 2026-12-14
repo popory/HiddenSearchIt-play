@@ -638,8 +638,9 @@
       const path = sc.theme.id + '/touch/' + key;
       const closed = layerImages[path + '-closed'], open = layerImages[path + '-open'];
       if (!closed || !open) continue;
-      const h = size * unit, w = Math.min(h * closed.naturalWidth / closed.naturalHeight, 36 * unit);
-      const height = w * closed.naturalHeight / closed.naturalWidth;
+      const cw = closed.sourceWidth || closed.naturalWidth, ch = closed.sourceHeight || closed.naturalHeight;
+      const h = size * unit, w = Math.min(h * cw / ch, 36 * unit);
+      const height = w * ch / cw;
       // 원래 구역 안에서 다른 친구의 얼굴과 겹치는 면적이 가장 작은 자리를 찾는다.
       let best = null, cost = Infinity;
       for (let dy = -8; dy <= 8; dy += 4) for (let dx = -10; dx <= 10; dx += 5) {
@@ -748,17 +749,63 @@
     return true;
   }
 
+  // 첫 화면을 바로 조작할 수 있게 한 다음 확대용 원화를 같은 그림 객체에 교체한다.
+  let riverDetails, detailRetries = 0;
+  function prepareRiverDetails() {
+    if (riverDetails) return;
+    const images = Object.values(layerImages).filter(im => im.overview);
+    if (!images.length) return;
+    const original = riverLoader(riverFiles);
+    const label = $('#downloadLabel');
+    const bar = $('#downloadBar'), count = $('#downloadCount');
+    let done = 0;
+    label.textContent = '플레이 가능 · 확대용 그림 준비 중';
+    bar.max = images.length;
+    bar.value = 0;
+    count.textContent = '0% · 0/' + images.length + '장';
+    riverDetails = Promise.all(images.map(async image => {
+      const full = await original(image.artPath);
+      if (!full.ok) return false;
+      const previous = image.src;
+      image.src = full.src;
+      try {
+        await image.decode();
+      } catch {
+        image.src = previous;
+        return false;
+      }
+      bar.value = ++done;
+      count.textContent = Math.floor(100 * done / images.length) + '% · ' + done + '/' + images.length + '장';
+      delete image.overview;
+      toneCache.delete(image);
+      alphaCache.delete(image);
+      URL.revokeObjectURL(previous);
+      dirty = true;
+      viewKey = '';
+      return true;
+    })).then(results => {
+      if (scene?.theme.id === 'blossom-river') setScene(scene);
+      if (results.every(Boolean)) label.textContent = '그림 다운로드 완료';
+      else if (detailRetries++ < 1) {
+        riverDetails = null;
+        label.textContent = '플레이 가능 · 일부 확대용 그림을 다시 받습니다';
+        setTimeout(prepareRiverDetails, 15000);
+      } else label.textContent = '플레이 가능 · 일부 확대용 그림을 받지 못했어요';
+    });
+  }
+
   let waitingForStage = false;
   async function prepareStage(th) {
     const box = $('#download'), label = $('#downloadLabel'), bar = $('#downloadBar');
     box.classList.remove('hidden');
-    label.textContent = waitingForStage ? '다운로드 후 바로 시작해요' : '그림 다운로드 중';
+    label.textContent = waitingForStage ? '다운로드 후 바로 시작해요' : '기본 화면 다운로드 중';
     const ready = await loadStage(th, '', (done, total) => {
       bar.max = total;
       bar.value = done;
       $('#downloadCount').textContent = Math.floor(100 * done / total) + '% · ' + done + '/' + total + '장';
     });
-    label.textContent = ready ? '그림 다운로드 완료' : '그림을 받지 못했어요. 스테이지를 다시 눌러 주세요.';
+    label.textContent = ready ? '플레이 준비 완료' : '그림을 받지 못했어요. 스테이지를 다시 눌러 주세요.';
+    if (ready && th.id === 'blossom-river') setTimeout(prepareRiverDetails, 220);
     return ready;
   }
 
