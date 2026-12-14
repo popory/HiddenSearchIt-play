@@ -604,7 +604,7 @@
     if (!req) return th;
     const seated = place.guests, spot = stages[th.id].spot;
     // 내 자리에 앉은 손님은 이번 판에 숨지 않는다. 같은 친구가 둘 보이면 헷갈리기 때문이다.
-    return { ...th, searchCount: req.guests, items: [], cast: (th.cast || CAST_LIST).filter(d => !seated.includes(d.id)),
+    return { ...th, requestId: req.id, searchCount: req.guests, items: [], cast: (th.cast || CAST_LIST).filter(d => !seated.includes(d.id)),
       decor: spotDecor(place, spot), hides: spot?.hides || [], hideSkill: hide || {}, crouch: crouch || {} };
   }
   function addRequestTargets(sc, req) {
@@ -632,7 +632,8 @@
   function prepareTouchPlaces(sc, req) {
     if (!req || !touchPlaces[sc.theme.id]) return;
     const unit = sc.H / 400;
-    const occupied = sc.ents.filter(e => e.art && !e.paintedInBackdrop);
+    const planned = !!stagePacks[sc.theme.id]?.guestPlan;
+    const occupied = planned ? null : sc.ents.filter(e => e.art && !e.paintedInBackdrop);
     sc.touchables = [];
     for (const [key, px, py, size, line] of touchPlaces[sc.theme.id]) {
       const path = sc.theme.id + '/touch/' + key;
@@ -641,6 +642,12 @@
       const cw = closed.sourceWidth || closed.naturalWidth, ch = closed.sourceHeight || closed.naturalHeight;
       const h = size * unit, w = Math.min(h * cw / ch, 36 * unit);
       const height = w * ch / cw;
+      if (planned) {
+        const x = px * sc.W / 600, y = py * unit;
+        sc.touchables.push({ x, y, bx0: x - w / 2, bx1: x + w / 2, by0: y - height, by1: y,
+          key, closed, open, art: closed, line, until: 0 });
+        continue;
+      }
       // 원래 구역 안에서 다른 친구의 얼굴과 겹치는 면적이 가장 작은 자리를 찾는다.
       let best = null, cost = Infinity;
       for (let dy = -8; dy <= 8; dy += 4) for (let dx = -10; dx <= 10; dx += 5) {
@@ -660,10 +667,13 @@
       sc.touchables.push(place);
     }
     if (!sc.touchables.length) return;
-    const shuffled = shuffledCast(sc.rng, sc.touchables);
+    const shuffled = planned ? null : shuffledCast(sc.rng, sc.touchables);
     const guests = sc.targets.filter(t => !t.bystander && t.ent.art);
-    if (guests.length && sc.rng.chance(.75)) {
-      const t = sc.rng.pick(guests), original = t.ent, place = shuffled[0];
+    const t = planned ? guests.find(guest => guest.inside)
+      : guests.length && sc.rng.chance(.75) ? sc.rng.pick(guests) : null;
+    const place = planned ? sc.touchables.find(p => p.key === t?.inside) : shuffled[0];
+    if (t && place) {
+      const original = t.ent;
       sc.paintOrder = sc.paintOrder.filter(e => e !== original);
       sc.ents = sc.ents.filter(e => e !== original);
       place.target = t;
@@ -676,15 +686,17 @@
       t.ent = place;
       t.desc += ' 어딘가 속에 숨어 있어요. 소품을 눌러 보세요.';
     }
-    const neighbors = shuffledCast(sc.rng, sc.ents.filter(e => !e.isTarget && e.editObject?.art?.startsWith('animals/') &&
-      sceneArtOwner(sc.theme.id, e.editObject.art) === sc.theme.id));
-    shuffled.slice(1, 4).forEach((place, i) => {
-      const e = neighbors[i];
-      if (!e) return;
-      place.inside = e.art;
-      const id = e.editObject.art.slice(8);
-      place.line = stages[sc.theme.id].voices[id] || '쉿, 여기가 제 비밀 쉼터예요!';
-    });
+    if (!planned) {
+      const neighbors = shuffledCast(sc.rng, sc.ents.filter(e => !e.isTarget && e.editObject?.art?.startsWith('animals/') &&
+        sceneArtOwner(sc.theme.id, e.editObject.art) === sc.theme.id));
+      shuffled.slice(1, 4).forEach((place, i) => {
+        const e = neighbors[i];
+        if (!e) return;
+        place.inside = e.art;
+        const id = e.editObject.art.slice(8);
+        place.line = stages[sc.theme.id].voices[id] || '쉿, 여기가 제 비밀 쉼터예요!';
+      });
+    }
     /* 소품은 장면 위에 따로 그리므로, 소품보다 앞(발이 아래)에 선 그림을 기억해 두었다가 소품 위에 다시 그린다.
        그래야 앞에 선 친구·찾을 대상이 소품에 가려지지 않고, 그 친구를 누르면 소품 대신 그 친구가 눌린다 */
     for (const place of sc.touchables) {
@@ -825,7 +837,8 @@
     setTimeout(async () => {
       const picnic = th.id === 'picnic' ? picnicEditor.readProject() : null;
       let save = fresh ? null : loadSave(th);
-      const seed = save ? save.seed : (Math.random() * 2147483647) | 0;
+      const planned = !!stagePacks[th.id]?.guestPlan;
+      const seed = planned ? 1000 : save ? save.seed : (Math.random() * 2147483647) | 0;
       const requests = stages[th.id].requests;
       const req = requests.find(r => r.id === (save ? save.request : reqId)) || (save ? null : nextRequest(th));
       // 예전 편집본에서 빠진 부탁 친구만 이번 판의 기본 자리에 되돌린다.
@@ -846,14 +859,15 @@
       const sc = buildScene(requestTheme(th, req, place, hide, crouch), seed, picnic?.zones, picnic?.look);
       if (finaleDone(th)) sc.aurora = true;
       addRequestTargets(sc, req);
-      liftStories(sc, th);
+      if (!planned) liftStories(sc, th);
       if (req && sc.targets.length !== req.fixed.length + req.guests) {
         $('#loading').classList.add('hidden');
         toast(th.name + '의 친구 그림을 모두 불러오지 못했어요. 새로고침해 주세요.');
         return;
       }
       const sig = sceneSig(sc), stale = !!save && save.sig !== sig;
-      if (stale) save = null;
+      // 고정 배치로 바뀌어도 같은 부탁에서 이미 찾은 친구의 기록은 이어 간다.
+      if (stale && (!planned || !req || save.request !== req.id)) save = null;
       prepareTouchPlaces(sc, req);
       st.sparkle = req ? placeSparkle(sc, th, save?.sparkle) : null;
       if (req) store.set('request.' + th.id, req.id);
@@ -868,7 +882,7 @@
       Object.assign(st, { theme: th, t0: performance.now(), pausedMs: 0, hiddenAt: 0, penalty: 0, misses: 0, hints: HINTS, hintsUsed: 0, done: false, final: 0, readFrom: 0, readTo: 0, browse: false, seed, sig });
       if (save) {
         for (const t of sc.targets) if (save.found.includes(t.id)) { t.found = true; standUp(t); }
-        const done = !!save.done && sc.targets.every(t => t.found);
+        const done = (!!save.done || stale) && sc.targets.every(t => t.found);
         if (done && th.id === 'greenhouse' && save.rainbow) sc.rainbow = true;
         Object.assign(st, { t0: performance.now() - (save.time || 0) * 1000, misses: save.misses || 0, hints: save.hints ?? HINTS, hintsUsed: save.hintsUsed || 0,
           done, browse: done, final: done ? save.time || 0 : 0 });
@@ -892,7 +906,7 @@
         for (const t of sc.targets) if (t.found) document.querySelector('#tray .card[data-id="' + t.id + '"]')?.classList.add('found');
         if (save.cam) { cam.x = save.cam.x; cam.y = save.cam.y; cam.z = clamp(save.cam.z, minZ, MAXZ); clampCam(); dirty = true; }
         const left = sc.targets.filter(t => !t.found).length;
-        toast(left ? '앞으로 ' + left + '가지 남았어요. 보던 자리에서 이어서 찾아보세요!' : '모두 찾았어요. 천천히 구경하다가 ‘마치기’를 눌러요.', 3600, '이어서 하기');
+        toast(left ? '앞으로 ' + left + '가지 남았어요. 보던 자리에서 이어서 찾아보세요!' : '모두 찾았어요. 천천히 구경하다가 ‘마치기’를 눌러요.', 3600, stale ? '새 배치에서 같은 친구의 발견 기록을 이어가요' : '이어서 하기');
       } else if (req) {
         startReading(7000);
         toast((stale ? '그림 배치가 바뀌어 새 판으로 시작해요. ' : '') + req.text, 7000, req.from + '의 부탁');
@@ -1192,7 +1206,12 @@
   function placeSparkle(sc, th, saved) {
     if (saved?.taken) return saved;
     let pick = saved;
-    if (!pick) {
+    const fixed = stagePacks[th.id]?.guestPlan?.[sc.theme.requestId]?.sparkle;
+    if (fixed) {
+      const art = saved?.art || SPARKLE_ART.find(a => !growth(th).gifts.includes(a));
+      if (!art) return null;
+      pick = { art, x: fixed[0], y: fixed[1] };
+    } else if (!pick) {
       const left = SPARKLE_ART.filter(a => !growth(th).gifts.includes(a));
       const kx = 600 / sc.W, ky = 400 / sc.H, busy = sc.ents.filter(e => e.isTarget || e.isStory || e.isDecor);
       const spots = (sceneSpots[th.id] || []).filter(([x, y]) => !busy.some(e => Math.hypot((e.bx0 + e.bx1) / 2 * kx - x, e.by1 * ky - y) < 22));
@@ -1396,13 +1415,16 @@
     };
     const preview = $('#spotPreview');
     const placed = spotDecor(g.place, spot);
+    // 가장 바깥에 앉은 친구와 선물까지 실제 게임과 같은 비율로 보여 준다.
+    const width = spot.preview?.width || 100, height = width * .65;
+    const bottom = spot.preview?.bottom ?? spot.blanket.y + 12;
     preview.replaceChildren(...placed.sort((a,b) => a.y - b.y).map(d => {
       const img = el('img');
       img.src = localArt(th, d.art);
       img.alt = '';
-      img.style.left = (d.x - spot.blanket.x + 50) + '%';
-      img.style.bottom = (spot.blanket.y + 12 - d.y) / 65 * 100 + '%';
-      img.style.height = (d.guest ? 24 * d.size : d.size) / 65 * 100 + '%';
+      img.style.left = (50 + (d.x - spot.blanket.x) / width * 100) + '%';
+      img.style.bottom = (bottom - d.y) / height * 100 + '%';
+      img.style.height = (d.guest ? (spot.preview ? figureHeight(d.y) : 24) * d.size : d.size) / height * 100 + '%';
       return img;
     }));
     preview.setAttribute('aria-label', ['내 돗자리', ...g.place.props.map(art => stage.label(art)), ...g.place.guests.map(castName)].join(', '));
@@ -1413,7 +1435,9 @@
       g.place.props.includes(art), g.place.props.indexOf(art) + 1, () => { const msg = toggleIn(g.place.props, art, P); saveGrowth(g, th); renderDecor(msg); })));
     $('#decorGuests').replaceChildren(...g.guests.map(id => item(localArt(th, 'ui/tray/' + id), castName(id),
       g.place.guests.includes(id), g.place.guests.indexOf(id) + 1, () => { const msg = toggleIn(g.place.guests, id, G); saveGrowth(g, th); renderDecor(msg); })));
-    $('#decorHint').textContent = note || '고른 순서대로 돗자리 둘레에 놓여요. 다음 판부터 그림에 나오고, 숨는 손님이 그 사이에 숨기도 해요. 자리에 앉은 친구는 그 판에 숨지 않아요.';
+    $('#decorHint').textContent = note || (stagePacks[th.id]?.guestPlan
+      ? '다음 판부터 고른 순서대로 돗자리 둘레에 앉아요. 초대한 친구가 찾기 대상이면 미리 정한 다른 친구가 그 자리를 맡아요.'
+      : '고른 순서대로 돗자리 둘레에 놓여요. 다음 판부터 그림에 나오고, 숨는 손님이 그 사이에 숨기도 해요. 자리에 앉은 친구는 그 판에 숨지 않아요.');
   }
   /* 결과 창에서 열면 방금 판의 스테이지, 제목 화면에서 열면 고른 스테이지의 자리를 꾸민다 */
   function openDecor(th, from) {

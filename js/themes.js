@@ -1972,6 +1972,30 @@ function drawPicnicAir(ctx, scene, frame) {
   if (scene.teaShops?.length) drawTeaPetals(ctx, scene.teaShops[0], frame);
 }
 
+// 부탁마다 정해 둔 손님만 세운다. 돗자리로 옮긴 친구가 있으면 정해 둔 순서대로 빈자리를 채운다.
+function placePlannedGuests(sc, plans) {
+  const theme = sc.theme, plan = plans[theme.requestId];
+  if (!plan) return;
+  const cast = new Map(theme.cast.map(def => [def.id, def]));
+  const reserves = plan.reserves.filter(id => cast.has(id));
+  for (const seat of plan.seats) {
+    const def = cast.get(seat.id) || cast.get(reserves.shift());
+    if (!def) continue;
+    const ent = addImageLayer(sc, 'targets/' + def.id, seat.x * sc.W / 600, seat.y * sc.H / 400, seat.size * sc.H / 400);
+    if (!ent) continue;
+    ent.tid = def.id;
+    ent.isTarget = true;
+    ent.flip = !!seat.flip;
+    const crouch = theme.crouch?.[def.id];
+    if (crouch && !seat.inside) {
+      ent.standArt = ent.art;
+      ent.art = crouch.art;
+      ent.hitTop = ent.by0 + crouch.top * (ent.by1 - ent.by0);
+    }
+    sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, inside: seat.inside, found: false, foundAt: 0 });
+  }
+}
+
 function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = picnicLookDefault) {
   const sc = new Scene(theme, seed);
   if (sceneImages[theme.id]) {
@@ -2043,75 +2067,80 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
         if (!layout || layout.baseX != null) occupied.add((layout?.baseX ?? x) + ',' + (layout?.baseY ?? y));
       }
     }
-    const solidProps = sc.ents.filter(e => !e.paintedInBackdrop && (e.landmark || e.isShadowProp || (zoned && theme.id !== 'picnic')));
-    const spots = sceneSpots[theme.id].concat(theme.hides || [], stagePacks[theme.id]?.coverSpots || []).filter(([x, y]) => !occupied.has(x + ',' + y));
-    const cast = shuffledCast(sc.rng, theme.cast);
-    // 부탁 판은 숨는 손님 수(searchCount)와 물건 목록(items)을 테마 대신 정한다.
-    const targets = cast.slice(0, theme.searchCount ?? SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
-    const visitors = cast.filter(def => !targets.includes(def)).slice(0, 6);
-    for (const def of targets.concat(visitors)) {
-      // 책에 묻히던 찻잔 자리만 돌바닥으로 옮긴다. 다른 손님은 기존 후보를 쓴다.
-      const candidates = theme.id === 'picnic' && def.id === 'teacup'
-        ? spots.map(([x, y]) => x === 155 && y === 178 ? [185, 158] : [x, y])
-        : spots;
-      const start = Math.floor(sc.rng() * spots.length);
-      let pick = start, best = -1e9;
-      // 얼굴이나 물건 중심이 전경에 완전히 묻히지 않는 빈자리를 먼저 쓴다.
-      // 꼭꼭 숨는 친구(theme.hideSkill): 친해진 손님은 세 부분 중 하나(9점), 단짝은 둘(6점)이 소품에 가려진 자리를 고른다.
-      // 그래도 한 부분은 반드시 다 보이게(4점 이상) 해서 찾을 수 없는 자리는 고르지 않는다.
-      // hideBase: 그 스테이지 손님이 처음부터 갖는 숨는 솜씨. 빈 땅이 많아 손님이 다 보이던 스테이지는 1(한 부분은 가려진 자리)
-      // hideBase 가 0~1 사이면 그 비율만큼의 손님만(판마다 무작위로) 한 부분이 가려진 자리를 고른다.
-      const base = (theme.hideBase || 0) >= 1 || sc.rng() < (theme.hideBase || 0) ? 1 : 0;
-      const skill = targets.includes(def) ? Math.max(base, theme.hideSkill?.[def.id] || 0) : 0;
-      const goal = skill === 2 ? 6 : skill === 1 ? 9 : 12;
-      const score = v => v < 4 ? v - 100 : 12 - Math.abs(v - goal);
-      const cover = skill ? sc.ents.filter(e => !e.paintedInBackdrop && !e.isTarget && !e.isStory) : solidProps;
-      // 단짝은 웅크린 그림(theme.crouch, R65)으로 숨는다. 몸이 낮아진 만큼 낮은 높이로 가려짐을 따져야 완전히 묻히지 않는다
-      const crouch = skill === 2 && def.kind === 'char' ? theme.crouch?.[def.id] : null;
-      for (let n = 0; n < spots.length; n++) {
-        const i = (start + n) % spots.length, [px, py] = candidates[i];
-        const foot = py * sc.H / 400, cx = px * sc.W / 600;
-        const height = (def.kind === 'char' ? figureHeight(py) * (crouch ? crouch.ratio : 1) : 9) * sc.H / 400;
-        let visible = 0;
-        for (const part of [.35, .65, .8]) {
-          const cy = foot - height * part;
-          if (behindScenery(sc, foot, cx, cy)) continue;
-          const covered = cover.some(e => e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * sc.H / 400 > foot &&
-            cx > e.bx0 && cx < e.bx1 && cy > e.by0 && cy < e.by1);
-          visible += covered ? 1 : 4;
+    const plans = stagePacks[theme.id]?.guestPlan;
+    if (plans) {
+      placePlannedGuests(sc, plans);
+    } else {
+      const solidProps = sc.ents.filter(e => !e.paintedInBackdrop && (e.landmark || e.isShadowProp || (zoned && theme.id !== 'picnic')));
+      const spots = sceneSpots[theme.id].concat(theme.hides || [], stagePacks[theme.id]?.coverSpots || []).filter(([x, y]) => !occupied.has(x + ',' + y));
+      const cast = shuffledCast(sc.rng, theme.cast);
+      // 부탁 판은 숨는 손님 수(searchCount)와 물건 목록(items)을 테마 대신 정한다.
+      const targets = cast.slice(0, theme.searchCount ?? SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
+      const visitors = cast.filter(def => !targets.includes(def)).slice(0, 6);
+      for (const def of targets.concat(visitors)) {
+        // 책에 묻히던 찻잔 자리만 돌바닥으로 옮긴다. 다른 손님은 기존 후보를 쓴다.
+        const candidates = theme.id === 'picnic' && def.id === 'teacup'
+          ? spots.map(([x, y]) => x === 155 && y === 178 ? [185, 158] : [x, y])
+          : spots;
+        const start = Math.floor(sc.rng() * spots.length);
+        let pick = start, best = -1e9;
+        // 얼굴이나 물건 중심이 전경에 완전히 묻히지 않는 빈자리를 먼저 쓴다.
+        // 꼭꼭 숨는 친구(theme.hideSkill): 친해진 손님은 세 부분 중 하나(9점), 단짝은 둘(6점)이 소품에 가려진 자리를 고른다.
+        // 그래도 한 부분은 반드시 다 보이게(4점 이상) 해서 찾을 수 없는 자리는 고르지 않는다.
+        // hideBase: 그 스테이지 손님이 처음부터 갖는 숨는 솜씨. 빈 땅이 많아 손님이 다 보이던 스테이지는 1(한 부분은 가려진 자리)
+        // hideBase 가 0~1 사이면 그 비율만큼의 손님만(판마다 무작위로) 한 부분이 가려진 자리를 고른다.
+        const base = (theme.hideBase || 0) >= 1 || sc.rng() < (theme.hideBase || 0) ? 1 : 0;
+        const skill = targets.includes(def) ? Math.max(base, theme.hideSkill?.[def.id] || 0) : 0;
+        const goal = skill === 2 ? 6 : skill === 1 ? 9 : 12;
+        const score = v => v < 4 ? v - 100 : 12 - Math.abs(v - goal);
+        const cover = skill ? sc.ents.filter(e => !e.paintedInBackdrop && !e.isTarget && !e.isStory) : solidProps;
+        // 단짝은 웅크린 그림(theme.crouch, R65)으로 숨는다. 몸이 낮아진 만큼 낮은 높이로 가려짐을 따져야 완전히 묻히지 않는다
+        const crouch = skill === 2 && def.kind === 'char' ? theme.crouch?.[def.id] : null;
+        for (let n = 0; n < spots.length; n++) {
+          const i = (start + n) % spots.length, [px, py] = candidates[i];
+          const foot = py * sc.H / 400, cx = px * sc.W / 600;
+          const height = (def.kind === 'char' ? figureHeight(py) * (crouch ? crouch.ratio : 1) : 9) * sc.H / 400;
+          let visible = 0;
+          for (const part of [.35, .65, .8]) {
+            const cy = foot - height * part;
+            if (behindScenery(sc, foot, cx, cy)) continue;
+            const covered = cover.some(e => e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * sc.H / 400 > foot &&
+              cx > e.bx0 && cx < e.bx1 && cy > e.by0 && cy < e.by1);
+            visible += covered ? 1 : 4;
+          }
+          if (score(visible) > best) { best = score(visible); pick = i; }
+          if (visible === goal) break;
         }
-        if (score(visible) > best) { best = score(visible); pick = i; }
-        if (visible === goal) break;
-      }
-      const [x, y] = candidates[pick];
-      spots.splice(pick, 1);
-      // 고른 자리 바로 옆 후보(구경꾼 뒤 두 자리, 가까운 숨는 자리)는 빼서 찾을 손님 둘이 한 자리에 겹치지 않게 한다.
-      const nearSpots = spots.filter(([sx, sy]) => Math.hypot(sx - x, (sy - y) * 1.4) < 26);
-      if (spots.length - nearSpots.length >= 12) for (const s of nearSpots) spots.splice(spots.indexOf(s), 1);
-      const charHeight = figureHeight(y) * sc.H / 400;
-      const box = targetBox(def.id);
-      const s = def.kind === 'char' ? charHeight / (box[3] - box[1]) : sc.W / 600 * (0.25 + 0.0007 * y);
-      const ent = sc.addProp('sprite', x * sc.W / 600, y * sc.H / 400, {
-        tid: def.id, isTarget: targets.includes(def), s, flip: def.kind === 'char' && sc.rng.chance(0.5),
-      });
-      const art = layerImages[theme.id + '/targets/' + def.id];
-      if (art) {
-        ent.isShadowProp = def.kind !== 'char';
-        const size = Math.max(ent.bx1 - ent.bx0, ent.by1 - ent.by0, theme.id === 'picnic' ? (10 + 3 * y / 400) * sc.H / 400 : 0);
-        const aw = art.sourceWidth || art.naturalWidth, ah = art.sourceHeight || art.naturalHeight;
-        const ratio = def.kind === 'char' ? charHeight / ah : size / Math.max(aw, ah);
-        ent.art = art;
-        ent.bx0 = ent.x - aw * ratio / 2;
-        ent.bx1 = ent.x + aw * ratio / 2;
-        ent.by0 = ent.y - ah * ratio;
-        ent.by1 = ent.y;
-        // 웅크린 그림은 서 있는 그림과 캔버스가 같아 상자는 그대로 두고 그림만 바꾼다. 찾으면 standArt 로 일어난다
-        if (crouch && ent.isTarget) {
-          ent.standArt = art; ent.art = crouch.art;
-          ent.hitTop = ent.by0 + crouch.top * (ent.by1 - ent.by0);
+        const [x, y] = candidates[pick];
+        spots.splice(pick, 1);
+        // 고른 자리 바로 옆 후보(구경꾼 뒤 두 자리, 가까운 숨는 자리)는 빼서 찾을 손님 둘이 한 자리에 겹치지 않게 한다.
+        const nearSpots = spots.filter(([sx, sy]) => Math.hypot(sx - x, (sy - y) * 1.4) < 26);
+        if (spots.length - nearSpots.length >= 12) for (const s of nearSpots) spots.splice(spots.indexOf(s), 1);
+        const charHeight = figureHeight(y) * sc.H / 400;
+        const box = targetBox(def.id);
+        const s = def.kind === 'char' ? charHeight / (box[3] - box[1]) : sc.W / 600 * (0.25 + 0.0007 * y);
+        const ent = sc.addProp('sprite', x * sc.W / 600, y * sc.H / 400, {
+          tid: def.id, isTarget: targets.includes(def), s, flip: def.kind === 'char' && sc.rng.chance(0.5),
+        });
+        const art = layerImages[theme.id + '/targets/' + def.id];
+        if (art) {
+          ent.isShadowProp = def.kind !== 'char';
+          const size = Math.max(ent.bx1 - ent.bx0, ent.by1 - ent.by0, theme.id === 'picnic' ? (10 + 3 * y / 400) * sc.H / 400 : 0);
+          const aw = art.sourceWidth || art.naturalWidth, ah = art.sourceHeight || art.naturalHeight;
+          const ratio = def.kind === 'char' ? charHeight / ah : size / Math.max(aw, ah);
+          ent.art = art;
+          ent.bx0 = ent.x - aw * ratio / 2;
+          ent.bx1 = ent.x + aw * ratio / 2;
+          ent.by0 = ent.y - ah * ratio;
+          ent.by1 = ent.y;
+          // 웅크린 그림은 서 있는 그림과 캔버스가 같아 상자는 그대로 두고 그림만 바꾼다. 찾으면 standArt 로 일어난다
+          if (crouch && ent.isTarget) {
+            ent.standArt = art; ent.art = crouch.art;
+            ent.hitTop = ent.by0 + crouch.top * (ent.by1 - ent.by0);
+          }
         }
+        if (ent.isTarget) sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, found: false, foundAt: 0 });
       }
-      if (ent.isTarget) sc.targets.push({ id: def.id, name: def.name, desc: def.desc, def, ent, found: false, foundAt: 0 });
     }
     if (theme.id === 'picnic') {
       // 발을 축으로 기울 때 원래 사각형 밖으로 나가는 머리와 소품까지 함께 다시 그린다.
