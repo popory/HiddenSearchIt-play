@@ -6,7 +6,7 @@ registerStage({
   id: 'blossom-river', order: 4, ready: true,
   name: '벚꽃 강변 뱃놀이', sub: '꽃잎이 떠가는 강을 작은 배로 건너는 봄 소풍',
   swatch: '#e8b4c0', surround: '#3f5a5e', look: { animalShadow: 74, propShadow: 60 },
-  backdropVersion: '?v=93d63cb9735d',
+  backdropVersion: '?v=86d506f18e16',
   // 발끝이나 받침이 닿는 곳을 원화의 왼쪽과 위에서 잰 비율로 적는다. 마지막 값은 그늘의 폭이다.
   groundContacts: {
     'animals/rail-percher': [[.13, .974, .36], [.88, .976, .36]],
