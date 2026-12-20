@@ -29,14 +29,14 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1], ['mask-stand', 364, 369, 22.4, 1], ['cauldron', 291, 315, 18],
-    ['pumpkin-string', 313, 211, 15.8], ['owl-perch', 495, 154, 19, 1], ['pumpkin-barrow', 421, 370, 20, 1], ['pumpkin-string', 162, 390, 20.7, 1],
-    ['cobweb-chair', 314, 146, 16], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 141, 13.1, 1], ['candle-crate', 126, 392, 16, 1],
-    ['costume-rack', 483, 330, 23.3, 1], ['lantern-fence', 398, 337, 15, 1], ['hay-ghost', 518, 365, 16], ['treat-hamper', 199, 189, 11.8],
-    ['mask-chest', 196, 292, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
+    ['candy-jar', 592, 137, 10], ['pumpkin-pile', 91, 393, 19.7, 1], ['mask-stand', 364, 369, 22.4, 1], ['cauldron', 303, 312, 18],
+    ['pumpkin-string', 319, 208, 15.8], ['owl-perch', 495, 154, 19, 1], ['pumpkin-barrow', 421, 370, 20, 1], ['pumpkin-string', 162, 390, 20.7, 1],
+    ['cobweb-chair', 314, 146, 16], ['candy-jar', 298, 265, 12.5], ['pumpkin-pile', 371, 135, 13.1, 1], ['candle-crate', 126, 392, 16, 1],
+    ['costume-rack', 483, 330, 23.3, 1], ['lantern-fence', 398, 337, 15, 1], ['hay-ghost', 518, 365, 16], ['treat-hamper', 193, 189, 11.8],
+    ['mask-chest', 196, 286, 15], ['lantern-trio', 241, 393, 12.7], ['broom-stand', 522, 303, 16.3], ['lantern-pole', 229, 339, 27.9, 1],
     ['potion-shelf', 122, 360, 19, 1], ['bat-planter', 250, 230, 13.6], ['cape-tree', 589, 81, 15, 1], ['lantern-trio', 352, 244, 10.2, 1],
-    ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 153, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 444, 296, 15.1],
-    ['broom-stand', 433, 146, 12.5, 1], ['lantern-pole', 467, 78, 17.6], ['sweet-jar-stack', 270, 187, 15.2, 1], ['sweet-jar-stack', 379, 300, 18.3, 1],
+    ['treat-hamper', 61, 393, 16.2], ['cape-tree', 246, 150, 17.4, 1], ['mask-chest', 451, 367, 16.8, 1], ['bat-planter', 438, 293, 15.1],
+    ['broom-stand', 433, 146, 12.5, 1], ['lantern-pole', 467, 78, 17.6], ['sweet-jar-stack', 270, 187, 15.2, 1], ['sweet-jar-stack', 379, 303, 18.3, 1],
     ['mask-chest', 437, 200, 12.9, 1],
   ],
   crowd: [
@@ -109,7 +109,7 @@ registerStage({
         { art: 'animals/candy-granny-sheep', x: 270, y: 172, size: 26.3 },
         { art: 'animals/pumpkin-mask-cub', x: 320, y: 232, size: 29 },
         { art: 'animals/bat-wing-squirrel', x: 420, y: 291, size: 25 },
-        { art: 'props/candy-door', x: 420, y: 100, size: 20 },
+        { art: 'props/candy-door', x: 414, y: 97, size: 20 },
       ],
       events: [
         { image: 'candy-count', layout: { x: 340, y: 186, size: 25 },
@@ -229,20 +229,20 @@ registerStage({
 
 addLocalScenes(stagePacks['pumpkin-night'].zones, stagePacks['pumpkin-night'].voices, stagePacks['pumpkin-night'].labels, {
   "costume-shop": [
-    ["animals/thimble-knight", 123, 318, 28, "골무 기사 투구 생쥐", "골무 투구가 자꾸 기울어서 한쪽 귀로 받쳐요. 기사는 원래 귀가 튼튼해요."],
-    ["animals/turnip-queen", 117, 327, 28.3, "순무 왕관 오리", "순무 왕관을 썼어요. 잎사귀 앞머리를 뒤로 넘기면 여왕님 완성이에요."],
+    ["animals/thimble-knight", 114, 318, 28, "골무 기사 투구 생쥐", "골무 투구가 자꾸 기울어서 한쪽 귀로 받쳐요. 기사는 원래 귀가 튼튼해요."],
+    ["animals/turnip-queen", 87, 330, 28.3, "순무 왕관 오리", "순무 왕관을 썼어요. 잎사귀 앞머리를 뒤로 넘기면 여왕님 완성이에요."],
     ["animals/owl-cape", 226, 256, 25.9, "부엉이 망토 날개 여우", "부엉이 망토를 펼쳤는데 제 귀가 위로 삐죽 나왔어요. 부엉이도 귀깃이 있으니까요."],
     ["animals/pear-suit", 102, 351, 29, "배 의상 속 햄스터", "배 의상의 배꼽 자리를 눌렀더니 옆으로 기울어요. 다시 세워 주실래요?"],
     ["animals/brush-tail", 226, 322, 27.9, "다람쥐 분장 꼬리 사슴", "다람쥐 꼬리를 엉덩이 대신 뿔에 걸었나 봐요. 고개를 흔들면 꼬리가 흔들려요."],
-    ["animals/moon-mask", 126, 309, 27.6, "초승달 가면 토끼", "초승달 가면을 돌리면 반은 웃는 얼굴, 반은 제 얼굴이에요. 오늘의 비밀 표정이에요."],
-    ["animals/ladle-helmet", 128, 332, 28.3, "국자 투구 개구리", "국자 투구가 멋있긴 한데 손잡이가 길어서 고개가 자꾸 그쪽으로 가요."],
+    ["animals/moon-mask", 114, 282, 27.6, "초승달 가면 토끼", "초승달 가면을 돌리면 반은 웃는 얼굴, 반은 제 얼굴이에요. 오늘의 비밀 표정이에요."],
+    ["animals/ladle-helmet", 134, 353, 28.3, "국자 투구 개구리", "국자 투구가 멋있긴 한데 손잡이가 길어서 고개가 자꾸 그쪽으로 가요."],
     ["animals/patchwork-pup", 159, 303, 27.4, "강아지 옷 고양이", "강아지 옷을 입었어요. 늘어진 귀랑 제 뾰족 귀 중에 어느 게 더 귀여워요?"],
-    ["animals/caterpillar-coat", 196, 309, 27.5, "애벌레 옷 비버", "애벌레 옷 소매가 여섯 개예요. 제 손은 여기, 이 소매에 있어요!"],
-    ["animals/radish-tunic", 138, 309, 27.6, "무 분장 두더지", "무 분장 뿌리가 길어서 밟지 않으려고 발레처럼 서 있어요."]
+    ["animals/caterpillar-coat", 199, 309, 27.5, "애벌레 옷 비버", "애벌레 옷 소매가 여섯 개예요. 제 손은 여기, 이 소매에 있어요!"],
+    ["animals/radish-tunic", 135, 315, 27.6, "무 분장 두더지", "무 분장 뿌리가 길어서 밟지 않으려고 발레처럼 서 있어요."]
   ],
   "lantern-lane": [
     ["animals/sugar-lantern", 422, 141, 21.8, "사탕 요정 모자 양", "사탕 요정이에요. 막대사탕을 높이 들면 등불 대신 길을 밝혀 줘요."],
-    ["animals/moth-hood", 232, 178, 19, "나방 후드 더듬이 당나귀", "나방 더듬이를 세우려고 했는데 제 귀만 쫑긋 섰어요. 더듬이보다 길죠?"],
+    ["animals/moth-hood", 226, 175, 19, "나방 후드 더듬이 당나귀", "나방 더듬이를 세우려고 했는데 제 귀만 쫑긋 섰어요. 더듬이보다 길죠?"],
     ["animals/leaf-specter", 288, 195, 18.2, "단풍 요정 옷 수달", "단풍 요정이라 마른 잎처럼 납작하게 서 있어요. 바람 불면 날아갈지도 몰라요."],
     ["animals/button-pirate", 302, 176, 18, "해적 안대로 한 눈 오소리", "해적 안대를 했더니 사탕 주머니가 안 보여요. 반대쪽 손으로 더듬는 중이에요."],
     ["animals/cornet-mage", 369, 219, 21, "고깔 요술사 모자 족제비", "요술사 모자를 벗으면 사탕 그릇이 돼요. 여기 하나 넣어 주세요!"],
@@ -261,7 +261,7 @@ addLocalScenes(stagePacks['pumpkin-night'].zones, stagePacks['pumpkin-night'].vo
     ["animals/kite-costume", 456, 162, 22.8, "연 분장 꼬리 장식 토끼", "연 꼬리 장식을 제 진짜 꼬리 옆에 나란히 붙였어요. 꼬리가 두 개예요."],
     ["animals/paintbrush-parade", 562, 124, 20.8, "붓 의상 고슴도치", "붓 의상이라 가시를 한쪽으로 모아 세웠어요. 이대로 그림도 그릴 수 있어요."],
     ["animals/bell-cape", 478, 89, 20.0, "종 모양 망토 사슴", "종 망토를 흔들면 제 발이 종추처럼 달랑거려요. 소리는 제가 입으로 낼게요."],
-    ["animals/paper-sun", 426, 105, 20.6, "종이 해님 분장 비버", "종이 햇살 하나가 눈을 가려서 후 불어 올리는 중이에요. 해님도 앞은 봐야죠."],
+    ["animals/paper-sun", 432, 102, 20.6, "종이 해님 분장 비버", "종이 햇살 하나가 눈을 가려서 후 불어 올리는 중이에요. 해님도 앞은 봐야죠."],
     ["animals/pillow-cloud", 508, 160, 19, "베개 구름 분장 족제비", "구름 베개를 안고 걸었더니 너무 폭신해서 하품이 나와요. 행진 중인데..."]
   ]
 });
@@ -299,3 +299,11 @@ replaceStageVisitors(stagePacks['pumpkin-night'], {
     ["parade-square", "fork-juggle", 537, 168, "ribbon-comet", 556, 169, 22, "꼬마 혜성 날다람쥐", "꼬마 혜성이에요! 혜성 꼬리 리본이 제 꼬리에 감겨서 빙글 돌고 있어요."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['pumpkin-night'], [
+  ['animals/cat-ear-parader', 426, 189, 426, 195],
+  ['animals/clap-squirrels', 492, 193, 483, 187],
+  ['animals/tart-mouse', 325, 273, 328, 276],
+  ['animals/tea-fan', 368, 339, 377, 342],
+]);

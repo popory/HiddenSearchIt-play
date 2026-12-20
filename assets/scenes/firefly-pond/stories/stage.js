@@ -29,11 +29,11 @@ registerStage({
   props: [
     ['lantern-string', 99, 137, 15.3, 1], ['melon-lantern', 585, 258, 13.3], ['stargaze-mat', 580, 334, 14.9], ['lily-cushion', 467, 277, 11.8],
     ['melon-stall', 440, 41, 13.6], ['firefly-jar', 593, 105, 8.6, 1], ['melon-crate', 155, 203, 13], ['lotus-pot', 281, 344, 16],
-    ['lantern-string', 413, 105, 14.4, 1], ['melon-stall', 585, 54, 14.1, 1], ['star-telescope', 508, 85, 14, 1], ['melon-lantern', 230, 376, 15.8, 1],
-    ['paper-boat-basket', 587, 300, 12, 1], ['log-seat', 239, 299, 13, 1], ['melon-platter', 517, 19, 5.9, 1], ['lily-cushions', 113, 291, 11],
+    ['lantern-string', 413, 105, 14.4, 1], ['melon-stall', 585, 54, 14.1, 1], ['star-telescope', 511, 76, 14, 1], ['melon-lantern', 230, 376, 15.8, 1],
+    ['paper-boat-basket', 587, 300, 12, 1], ['log-seat', 239, 299, 13, 1], ['melon-platter', 517, 19, 5.9, 1], ['lily-cushions', 113, 288, 11],
     ['constellation-stand', 287, 393, 20.8], ['stone-lantern', 197, 252, 17], ['glow-jar-duo', 101, 369, 12.3, 1], ['frog-seat', 575, 19, 10],
     ['rod-creel', 431, 319, 13.6, 1], ['pond-quilt', 330, 97, 6.4, 1], ['melon-platter', 541, 356, 11, 1], ['frog-seat', 385, 67, 11.2],
-    ['lily-cushions', 527, 303, 11.2, 1], ['tea-brazier', 109, 241, 15], ['rod-creel', 86, 186, 10.9, 1], ['glow-jar-duo', 548, 30, 6.6],
+    ['lily-cushions', 527, 303, 11.2, 1], ['tea-brazier', 106, 235, 15], ['rod-creel', 86, 186, 10.9, 1], ['glow-jar-duo', 548, 30, 6.6],
     ['pond-lamp', 539, 139, 12.3], ['constellation-stand', 172, 295, 18.1], ['reed-bundle', 284, 367, 19, 1], ['pond-lamp', 254, 390, 18.4, 1],
   ],
   crowd: [
@@ -229,10 +229,10 @@ addLocalScenes(stagePacks['firefly-pond'].zones, stagePacks['firefly-pond'].voic
   "lantern-path": [
     ["animals/melon-plug", 230, 353, 29.0, "수박 시식 조각 수달", "수박 시식 조각을 뺀 자리에 제 코를 대 보니 딱 맞아요. 저도 시식할래요."],
     ["animals/rind-bowl", 196, 296, 27.1, "수박 껍질 그릇 안 햄스터", "수박 껍질 그릇 안이 제일 달아요. 마지막 한 방울까지 핥는 중이에요."],
-    ["animals/lantern-tongs", 230, 214, 25.1, "등잔 심지 집게로 자기 펭귄", "심지 집게로 삐죽 선 깃털 하나를 집었어요. 등불 손질하는 김에 몸단장도 했어요."],
+    ["animals/lantern-tongs", 233, 214, 25.1, "등잔 심지 집게로 자기 펭귄", "심지 집게로 삐죽 선 깃털 하나를 집었어요. 등불 손질하는 김에 몸단장도 했어요."],
     ["animals/juice-tap", 216, 324, 27.7, "수박즙 통 꼭지 비버", "수박즙 꼭지를 살짝 돌리면 딱 한 방울이 나와요. 혀끝으로 받는 게 비법이에요."],
     ["animals/seed-tweezers", 133, 387, 30.2, "핀셋 들쥐", "핀셋으로 수박씨를 집으려다 제 까만 코를 집을 뻔했어요. 색이 너무 비슷해요."],
-    ["animals/paper-shade", 144, 280, 27.3, "종이 등갓 오리", "종이 등갓을 썼더니 앞이 안 보여요. 부리로 밀어서 창을 만들었어요."],
+    ["animals/paper-shade", 144, 274, 27.3, "종이 등갓 오리", "종이 등갓을 썼더니 앞이 안 보여요. 부리로 밀어서 창을 만들었어요."],
     ["animals/wedge-measure", 171, 278, 26.5, "수박 조각 너구리", "수박 조각을 얼굴에 대니 웃는 입이랑 모양이 똑같아요. 히죽!"],
     ["animals/juice-apron", 165, 238, 25.1, "앞치마 아기 곰", "앞치마에 수박즙이 묻었는데 수박 모양으로 접으니 무늬 같죠? 비밀이에요."],
     ["animals/lantern-hook", 102, 339, 28.5, "등불 걸이 왜가리", "등불 걸이랑 제 부리, 누가 더 길까요? 대 보니 제가 조금 더 길어요."],
@@ -240,15 +240,15 @@ addLocalScenes(stagePacks['firefly-pond'].zones, stagePacks['firefly-pond'].voic
   ],
   "pond": [
     ["animals/pad-parasol", 347, 263, 24.5, "연잎 거북", "연잎을 우산처럼 기울였더니 고인 물이 전부 제 발로 쏟아졌어요."],
-    ["animals/raft-rudder", 242, 200, 22.8, "작은 뗏목 키 오소리", "뗏목 키를 오른쪽으로 틀었는데 제 꼬리는 왼쪽으로 가요. 어느 쪽이 맞죠?"],
+    ["animals/raft-rudder", 236, 197, 22.8, "작은 뗏목 키 오소리", "뗏목 키를 오른쪽으로 틀었는데 제 꼬리는 왼쪽으로 가요. 어느 쪽이 맞죠?"],
     ["animals/duckweed-beard", 425, 217, 24.1, "개구리밥 개구리", "개구리밥을 턱에 붙였어요. 연못 할아버지 같죠? 에헴."],
     ["animals/pebble-seat", 271, 241, 24.9, "매끈한 징검돌 생쥐", "징검돌이 너무 매끈해서 앉자마자 배처럼 뒤로 미끄러졌어요."],
     ["animals/pond-sandal", 331, 237, 26.9, "한쪽 물갈퀴 오리", "연잎 샌들을 한쪽만 신었어요. 한쪽만 신어야 더 눈에 띄거든요."],
     ["animals/raft-lash", 314, 190, 25.4, "뗏목 줄 다람쥐", "뗏목 줄을 묶다 손이 모자라서 볼로 끝을 누르고 있어요. 움직이지 마세요."],
-    ["animals/lotus-bell", 502, 250, 23.7, "연밥 기니피그", "연밥을 흔들면 찰찰 소리가 나요. 제 귀가 제일 먼저 쫑긋해요."],
+    ["animals/lotus-bell", 508, 250, 23.7, "연밥 기니피그", "연밥을 흔들면 찰찰 소리가 나요. 제 귀가 제일 먼저 쫑긋해요."],
     ["animals/ripple-glass", 403, 303, 24.6, "물 관찰통 물총새", "물 관찰통을 들여다봤는데 부리가 두 배로 커 보여요. 물고기도 놀라겠어요."],
     ["animals/rush-sail", 438, 304, 28.1, "갈대 돛 토끼", "갈대 돛을 폈더니 바람에 제 귀도 나란히 펴졌어요. 돛이 세 개예요."],
-    ["animals/water-fan", 397, 171, 24.0, "물 묻은 꼬리 수달", "젖은 꼬리를 부채로 말리다가 물방울이 제 눈에 튀었어요."]
+    ["animals/water-fan", 391, 156, 24.0, "물 묻은 꼬리 수달", "젖은 꼬리를 부채로 말리다가 물방울이 제 눈에 튀었어요."]
   ],
   "star-hill": [
     ["animals/glow-cap", 418, 60, 18.9, "별구멍 모자 양", "별구멍 모자를 돌리는 중이에요. 빛 하나가 코끝에 오면 딱 멈출 거예요."],
@@ -297,3 +297,13 @@ replaceStageVisitors(stagePacks['firefly-pond'], {
     ["star-hill", "kerchief-giggle", 473, 56, "quill-comb", 511, 95, 20, "별핀을 꽂은 고슴도치", "별핀을 하나씩 꽂았더니 등에 별자리가 생겼어요. 이름 지어 주실래요?"]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['firefly-pond'], [
+  ['animals/star-counter', 389, 100, 383, 103],
+  ['animals/tart-mouse', 49, 155, 49, 158],
+  ['animals/cherry-scooter', 109, 257, 124, 269],
+  ['animals/firefly-chaser', 553, 287, 583, 290],
+  ['animals/tart-pride', 538, 289, 535, 295],
+  ['stories/seed-contest', 172, 366, 172, 363],
+]);

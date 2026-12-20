@@ -7,6 +7,7 @@ registerStage({
   name: '벚꽃 강변 뱃놀이', sub: '꽃잎이 떠가는 강을 작은 배로 건너는 봄 소풍',
   swatch: '#e8b4c0', surround: '#3f5a5e', look: { animalShadow: 74, propShadow: 60 },
   backdropVersion: '?v=8309dd174cb3',
+  previewVersion: '?v=36252191685b',
   // 발끝이나 받침이 닿는 곳을 원화의 왼쪽과 위에서 잰 비율로 적는다. 마지막 값은 그늘의 폭이다.
   groundContacts: {
     'animals/rail-percher': [[.13, .974, .36], [.88, .976, .36]],
@@ -25,6 +26,7 @@ registerStage({
     'animals/bento-bridge': [[.23, .955, .55], [.81, .924, .51]],
     'animals/dock-cork': [[.51, .965, 1.02]],
     'animals/big-float-piglet': [[.42, .974, .47]],
+    'props/picnic-blanket': [[.5, .925, .88]],
     'props/mooring-post': [[.54, .97, .59]],
     'props/bridge-lantern': [[.31, .96, .56]],
     'props/fishing-stool': [[.22, .97, .38], [.8, .93, .46]],

@@ -17,7 +17,8 @@
   let mode = 'title';
   const st = { theme: null, t0: 0, pausedMs: 0, hiddenAt: 0, penalty: 0, misses: 0, hints: HINTS, hintsUsed: 0, done: false, final: 0 };
   let marks = [], confetti = [], hint = null, camAnim = null, dirty = true;
-  let lens = false; const mouse = { x: 0, y: 0, inside: false };
+  let lens = false, touchLens = null;
+  const mouse = { x: 0, y: 0, inside: false };
 
   /* ---------- 저장 ---------- */
   const store = {
@@ -183,7 +184,7 @@
       if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
       drawTouchPlaces(now);
       drawOverlays(now, z);
-      if (lens && mouse.inside) drawLens();
+      if (lens && (touchLens || mouse.inside)) drawLens();
     }
     drawConfetti();
     if (pokes.length) { pokes = pokes.filter(e => now - e.pokeAt < POKE_MS + 40); dirty = true; }
@@ -297,13 +298,25 @@
     drawRiverReaction(ctx, scene, currentAirFrame, true);
     ctx.restore();
   }
+  // 손가락 아래를 읽되 확대 원은 손가락과 조작부를 피해 띄운다.
   function drawLens() {
-    const R = Math.min(125, vw * 0.24), lz = clamp(cam.z * 2.3, 1.5, 5), w = s2w(mouse.x, mouse.y);
+    const point = touchLens || mouse;
+    const room = vh - INSET_T - INSET_B;
+    const R = Math.min(125, vw * .24, touchLens ? Math.max(36, room * .25) : 125);
+    const lz = clamp(cam.z * 2.3, 1.5, 5), w = s2w(point.x, point.y);
+    let { x, y } = point;
+    if (touchLens) {
+      const top = INSET_T + R + 4, bottom = vh - INSET_B - R - 4;
+      const offset = R + 28;
+      x = clamp(x, R + 5, vw - R - 5);
+      const above = y - offset >= top || (y + offset > bottom && y > (top + bottom) / 2);
+      y = clamp(above ? y - offset : y + offset, top, bottom);
+    }
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, TAU); ctx.clip();
-    ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(mouse.x - R, mouse.y - R, 2 * R, 2 * R);
-    ctx.setTransform(dpr * lz, 0, 0, dpr * lz, dpr * (mouse.x - w.x * lz), dpr * (mouse.y - w.y * lz));
+    ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.clip();
+    ctx.fillStyle = stages[scene?.theme.id]?.surround || '#304b3d'; ctx.fillRect(x - R, y - R, 2 * R, 2 * R);
+    ctx.setTransform(dpr * lz, 0, 0, dpr * lz, dpr * (x - w.x * lz), dpr * (y - w.y * lz));
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(-16, -16, scene.W + 32, scene.H + 32);
     scene.paint(ctx, { x0: w.x - R / lz, y0: w.y - R / lz, x1: w.x + R / lz, y1: w.y + R / lz }, currentAirFrame);
     drawSceneAir();
@@ -311,7 +324,7 @@
     if (scene.sparkle) drawSparkleGlint(ctx, scene.sparkle);
     ctx.restore();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawEffect('lens-rim', mouse.x, mouse.y, R / .96);
+    drawEffect('lens-rim', x, y, R / .96);
   }
   function burst(sx, sy, n, spread) {
     if (reduceMotion) n = Math.ceil(n / 4);
@@ -670,15 +683,18 @@
       }
       // 원래 구역 안에서 다른 친구의 얼굴과 겹치는 면적이 가장 작은 자리를 찾는다.
       let best = null, cost = Infinity;
-      for (let dy = -8; dy <= 8; dy += 4) for (let dx = -10; dx <= 10; dx += 5) {
+      for (let dy = -20; dy <= 20; dy += 4) for (let dx = -24; dx <= 24; dx += 4) {
         const x = (px + dx) * sc.W / 600, y = (py + dy) * unit;
         const spot = { x, y, bx0: x - w / 2, bx1: x + w / 2, by0: y - height, by1: y };
-        if ((spot.bx0 < 0 || spot.bx1 > sc.W) && (dx || dy)) continue; // 흔든 자리가 화면 밖이면 건너뛴다
+        if ((dx || dy) && (spot.bx0 < 0 || spot.bx1 > sc.W || spot.by0 < 0 || y > sc.H ||
+            stagePacks[sc.theme.id]?.onAwning?.(px + dx, py + dy) || behindScenery(sc, y, x, y - height / 2))) continue;
         let overlap = .03 * (dx * dx + dy * dy);
         for (const e of occupied) {
           const area = Math.max(0, Math.min(spot.bx1, e.bx1) - Math.max(spot.bx0, e.bx0)) *
             Math.max(0, Math.min(y, e.by1) - Math.max(spot.by0, e.by0)) / (unit * unit);
-          overlap += area * (e.isTarget || e.isStory ? 8 : 1);
+          // 작은 소품이 통째로 가려지는 경우를 넓은 그림의 가장자리가 겹칠 때보다 무겁게 센다.
+          const fraction = area * unit * unit / ((e.bx1 - e.bx0) * (e.by1 - e.by0));
+          overlap += area * (e.isTarget || e.isStory ? 8 : 1) + 900 * fraction ** 2;
         }
         if (overlap < cost) { best = spot; cost = overlap; }
       }
@@ -817,8 +833,10 @@
       return true;
     })).then(results => {
       if (scene?.theme.id === 'blossom-river') setScene(scene);
-      if (results.every(Boolean)) label.textContent = '그림 다운로드 완료';
-      else if (detailRetries++ < 1) {
+      if (results.every(Boolean)) {
+        label.textContent = '그림 다운로드 완료';
+        $('#download').classList.add('hidden');
+      } else if (detailRetries++ < 1) {
         riverDetails = null;
         label.textContent = '플레이 가능 · 일부 확대용 그림을 다시 받습니다';
         setTimeout(prepareRiverDetails, 15000);
@@ -922,6 +940,14 @@
       $('#hud').classList.remove('hidden'); $('#tray').classList.remove('hidden');
       $('#loading').classList.add('hidden');
       updateHud(); resize(); fit(); syncTrayEdges();
+      // 세로 휴대폰은 현재 부탁의 구역을 넓게 보여 주고, 이어하기에서는 저장한 시점을 유지한다.
+      if (!save && req && vw <= 560 && vh > vw) {
+        const group = sc.targets.filter(t => t.bystander);
+        const room = vh - INSET_T - INSET_B;
+        cam.z = Math.max(minZ, Math.min(minZ * 2.5, (room - 20) / sc.H));
+        if (group.length) cam.x = group.reduce((sum, t) => sum + t.ent.x, 0) / group.length;
+        clampCam();
+      }
       if (save) {
         for (const t of sc.targets) if (t.found) document.querySelector('#tray .card[data-id="' + t.id + '"]')?.classList.add('found');
         if (save.cam) { cam.x = save.cam.x; cam.y = save.cam.y; cam.z = clamp(save.cam.z, minZ, MAXZ); clampCam(); dirty = true; }
@@ -936,6 +962,7 @@
   }
   function toTitle() {
     saveProgress(); setStageAddress(null);
+    resetPointers();
     mode = 'title'; camAnim = null; hint = null; marks = []; confetti = []; emotes = []; hushBubble();
     clearTimeout(toastTimer); $('#toast').classList.remove('show');
     syncMusic();
@@ -1238,8 +1265,27 @@
       const kx = 600 / sc.W, ky = 400 / sc.H, busy = sc.ents.filter(e => e.isTarget || e.isStory || e.isDecor);
       const spots = (sceneSpots[th.id] || []).filter(([x, y]) => !busy.some(e => Math.hypot((e.bx0 + e.bx1) / 2 * kx - x, e.by1 * ky - y) < 22));
       if (!left.length || !spots.length) return null;
-      const [x, y] = spots[Math.floor(sc.rng() * spots.length)];
-      pick = { art: left[Math.floor(sc.rng() * left.length)], x: x + 6, y };
+      // 작은 선물은 주위 동물과 열리는 소품 사이에서 실제로 누를 수 있는 틈에 놓는다.
+      const obstacles = sc.ents.filter(e => e.art && !e.paintedInBackdrop).concat(sc.touchables || []);
+      const start = Math.floor(sc.rng() * spots.length);
+      let best = Infinity, x, y;
+      for (let n = 0; n < spots.length && best > 0; n++) {
+        const [sx, sy] = spots[(start + n) % spots.length];
+        for (const [dx, dy] of [[6, 0], [-6, 0], [0, 8], [0, -8]]) {
+          const px = sx + dx, py = sy + dy;
+          if (px < 5 || px > 595 || py < 8 || py > 398 || stagePacks[th.id]?.onAwning?.(px, py)) continue;
+          let cost = behindScenery(sc, py / ky, px / kx, (py - 4) / ky) ? 100 : 0;
+          for (const e of obstacles) {
+            const w = Math.min(px + 5, e.bx1 * kx) - Math.max(px - 5, e.bx0 * kx);
+            const h = Math.min(py, e.by1 * ky) - Math.max(py - 8, e.by0 * ky);
+            if (w > 0 && h > 0) cost += w * h;
+          }
+          if (cost < best) { best = cost; x = px; y = py; }
+          if (best === 0) break;
+        }
+      }
+      if (!Number.isFinite(best)) return null;
+      pick = { art: left[Math.floor(sc.rng() * left.length)], x, y };
     }
     const ent = addImageLayer(sc, pick.art, pick.x * sc.W / 600, pick.y * sc.H / 400, 7 * sc.H / 400);
     if (!ent) return null;
@@ -1323,12 +1369,25 @@
 
   /* ---------- 입력 ---------- */
   const ptrs = new Map(); let drag = null, pinch = null;
+  function resetPointers() {
+    ptrs.clear();
+    drag = pinch = touchLens = null;
+    mouse.inside = false;
+    canvas.classList.remove('grabbing');
+    dirty = true;
+  }
+  window.addEventListener('blur', resetPointers);
   const pinchState = () => { const a = [...ptrs.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2 }; };
   canvas.addEventListener('pointerdown', e => {
     if (mode !== 'play') return;
     initAudio(); // 주소로 바로 들어와 소리가 잠겨 있으면 첫 손길에 배경 음악을 깨운다
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
-    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const point = { x: e.clientX, y: e.clientY };
+    ptrs.set(e.pointerId, point);
+    if (e.pointerType !== 'mouse') mouse.inside = false;
+    touchLens = lens && e.pointerType !== 'mouse' && ptrs.size === 1 ? point : null;
+    $('#toast').classList.remove('show');
+    dirty = true;
     if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: false };
     else if (ptrs.size === 2) { pinch = pinchState(); if (drag) drag.moved = true; }
     camAnim = null; canvas.classList.add('grabbing');
@@ -1340,7 +1399,7 @@
     p.x = e.clientX; p.y = e.clientY;
     if (ptrs.size === 1 && drag) {
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
-      if (drag.moved) { cam.x -= (e.clientX - drag.x) / cam.z; cam.y -= (e.clientY - drag.y) / cam.z; clampCam(); dirty = true; }
+      if (drag.moved && !touchLens) { cam.x -= (e.clientX - drag.x) / cam.z; cam.y -= (e.clientY - drag.y) / cam.z; clampCam(); dirty = true; }
       drag.x = e.clientX; drag.y = e.clientY;
     } else if (ptrs.size === 2 && pinch) {
       const n = pinchState();
@@ -1351,9 +1410,12 @@
   });
   function pointerUp(e) {
     if (!ptrs.delete(e.pointerId)) return;
+    const tapLimit = touchLens ? 280 : 700;
+    touchLens = null;
     if (ptrs.size === 0) {
       canvas.classList.remove('grabbing');
-      if (drag && !drag.moved && e.type === 'pointerup' && performance.now() - drag.t < 700) clickAt(e.clientX, e.clientY);
+      if (drag && !drag.moved && e.type === 'pointerup' && performance.now() - drag.t < tapLimit &&
+          Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) <= 6) clickAt(e.clientX, e.clientY);
       drag = null; pinch = null; dirty = true;
     } else if (ptrs.size === 1) {
       const p = [...ptrs.values()][0];
@@ -1362,6 +1424,7 @@
   }
   canvas.addEventListener('pointerup', pointerUp);
   canvas.addEventListener('pointercancel', pointerUp);
+  canvas.addEventListener('lostpointercapture', pointerUp);
   canvas.addEventListener('pointerleave', () => { mouse.inside = false; if (lens) dirty = true; });
   canvas.addEventListener('wheel', e => {
     if (mode !== 'play') return;
@@ -1372,6 +1435,7 @@
   canvas.addEventListener('contextmenu', e => e.preventDefault());
 
   function setLens(on) {
+    if (!on) touchLens = null;
     lens = on; $('#btnLens').classList.toggle('on', on); $('#btnLens').setAttribute('aria-pressed', on);
     canvas.classList.toggle('lens', on); dirty = true;
   }
@@ -1412,7 +1476,10 @@
   });
   $('#btnAgain').addEventListener('click', () => startLevel(st.theme, true, st.request?.id));
   $('#btnResume').addEventListener('click', () => { const th = lastSaved(); if (th) startLevel(th); });
-  $('#btnRestart').addEventListener('click', () => { const th = lastSaved(); if (th) startLevel(th, true); });
+  $('#btnRestart').addEventListener('click', () => {
+    const th = lastSaved();
+    if (th) startLevel(th, true, loadSave(th)?.request);
+  });
   $('#btnHome').addEventListener('click', toTitle);
   /* 다 찾은 뒤에도 그림을 시간 걱정 없이 둘러본다 */
   $('#btnBrowse').addEventListener('click', () => {
@@ -1625,6 +1692,8 @@
   }
   function buildTitle() {
     const cast = $('#cast');
+    cast.closest('details').querySelector('summary').textContent = '친구 도감 · ' + picnicCast.length + '명';
+    $('#editPicnic').classList.toggle('hidden', !playableThemes.some(th => th.id === 'picnic'));
     for (const def of picnicCast) { // 지금 스테이지들이 함께 쓰는 숨는 손님 10종만 보여 준다
       const c = el('div', 'who');
       c.appendChild(portrait(def, 'cast', 92, 'assets/scenes/picnic/ui/tray/' + def.id + '.png?v=picnic2')); c.appendChild(el('b', null, def.name)); c.appendChild(el('span', null, def.desc));
@@ -1637,7 +1706,7 @@
       const preview = el('img', 'pv');
       preview.loading = th === playableThemes[0] ? 'eager' : 'lazy';
       const pack = stagePacks[th.id];
-      const version = th.id === 'greenhouse' ? sceneImageVersions.greenhouse : pack?.backdropVersion || '';
+      const version = th.id === 'greenhouse' ? sceneImageVersions.greenhouse : pack?.previewVersion || pack?.backdropVersion || '';
       preview.src = 'assets/scenes/' + th.id + (pack ? '/ui/preview.jpg' : '/ui/preview.png') + version;
       preview.alt = '';
       b.appendChild(preview);

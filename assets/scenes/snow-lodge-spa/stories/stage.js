@@ -28,14 +28,14 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. R57 겨울 구경꾼으로 일부를 바꿨고, 남은 피크닉 구경꾼도 겨울 그림이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['rocking-chair', 552, 253, 18.9], ['bath-pail-stack', 393, 250, 15], ['towel-rack', 167, 271, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
+    ['rocking-chair', 552, 253, 18.9], ['bath-pail-stack', 393, 250, 15], ['towel-rack', 164, 259, 17.5, 1], ['cocoa-pot', 375, 83, 8.2, 1],
     ['firewood-pile', 445, 364, 20, 1], ['bamboo-screen', 362, 140, 15, 1], ['kettle-brazier', 314, 285, 17, 1], ['firewood-pile', 218, 309, 18.5, 1],
-    ['orange-basket', 494, 340, 15.1, 1], ['cocoa-pot', 396, 307, 12.3], ['snowy-pine-pot', 418, 376, 19, 1], ['slipper-rack', 120, 328, 17],
-    ['lodge-lantern', 451, 249, 15, 1], ['towel-hamper', 300, 369, 15.7, 1], ['knitting-hamper', 288, 82, 9.6], ['snowy-logs', 366, 350, 14.2, 1],
-    ['timber-sled', 505, 277, 11.8, 1], ['milk-bottle-crate', 437, 285, 13, 1], ['boot-tree', 511, 187, 15.2, 1], ['orange-crate', 371, 385, 14.9],
+    ['orange-basket', 494, 340, 15.1, 1], ['cocoa-pot', 396, 307, 12.3], ['snowy-pine-pot', 418, 376, 19, 1], ['slipper-rack', 123, 349, 17],
+    ['lodge-lantern', 448, 249, 15, 1], ['towel-hamper', 300, 369, 15.7, 1], ['knitting-hamper', 288, 82, 9.6], ['snowy-logs', 366, 350, 14.2, 1],
+    ['timber-sled', 505, 277, 11.8, 1], ['milk-bottle-crate', 443, 279, 13, 1], ['boot-tree', 505, 181, 15.2, 1], ['orange-crate', 371, 385, 14.9],
     ['snowy-logs', 247, 259, 12.4, 1], ['orange-crate', 469, 273, 12.7, 1], ['lodge-lantern', 94, 283, 15.8, 1], ['tub-stool', 252, 344, 15.2],
     ['stone-lantern-snow', 360, 322, 21, 1], ['timber-sled', 385, 366, 13.4, 1], ['knitting-hamper', 402, 283, 13.8, 1], ['towel-hamper', 492, 249, 13.1],
-    ['snow-monkey-stone', 401, 120, 14], ['boot-tree', 182, 344, 19.5, 1],
+    ['snow-monkey-stone', 401, 120, 14], ['boot-tree', 164, 353, 19.5, 1],
   ],
   crowd: [
     ['needle-thread', 483, 215], ['snowman-towel', 308, 341, 'snow-lodge-spa'], ['cupcake-mole', 359, 246], ['basin-sled', 228, 238, 'snow-lodge-spa'], ['soap-pebble', 469, 191, 'snow-lodge-spa'], ['reading-badger', 351, 130],
@@ -258,13 +258,13 @@ registerStage({
 
 addLocalScenes(stagePacks['snow-lodge-spa'].zones, stagePacks['snow-lodge-spa'].voices, stagePacks['snow-lodge-spa'].labels, {
   "lodge-porch": [
-    ["animals/porch-key", 126, 276, 26.5, "산장 열쇠 고리 들쥐", "산장 열쇠는 제가 지켜요. 어깨에 걸고 가슴을 펴면 문지기 같죠?"],
+    ["animals/porch-key", 135, 276, 26.5, "산장 열쇠 고리 들쥐", "산장 열쇠는 제가 지켜요. 어깨에 걸고 가슴을 펴면 문지기 같죠?"],
     ["animals/snow-broom", 123, 336, 28.4, "작은 눈비 거위", "눈비를 날개 밑에 끼우니 꼬리깃이랑 나란해요. 같이 털면 두 배로 깨끗해요."],
     ["animals/wood-wedge", 137, 316, 27.7, "장작 쐐기 비버", "장작 쐐기를 앞니 옆에 세워 각도를 맞추는 중이에요. 제 이가 기준이에요."],
     ["animals/shoe-tree", 225, 351, 28.9, "장화 모양 잡는 나무틀 토끼", "이거 장화 아니었어요? 발을 넣으려는데 나무가 꽉 차 있어요."],
     ["animals/mat-roll", 188, 273, 26.3, "현관 매트 오소리", "현관 매트를 말았더니 위에 올려놨던 제 발도 같이 말려 올라갔어요."],
-    ["animals/coat-hook", 105, 316, 27.7, "옷걸이 고리 기린", "옷걸이 고리를 목에 걸고 똑바로 섰어요. 외투 걸어 두실 분 계세요?"],
-    ["animals/drying-peg", 108, 279, 26.6, "젖은 털 양", "젖은 털을 집게로 집었더니 양갈래 머리가 됐어요. 마를 때까지 이대로 있을래요."],
+    ["animals/coat-hook", 105, 307, 27.7, "옷걸이 고리 기린", "옷걸이 고리를 목에 걸고 똑바로 섰어요. 외투 걸어 두실 분 계세요?"],
+    ["animals/drying-peg", 105, 276, 26.6, "젖은 털 양", "젖은 털을 집게로 집었더니 양갈래 머리가 됐어요. 마를 때까지 이대로 있을래요."],
     ["animals/porch-lamp", 157, 343, 28.7, "현관 등 햄스터", "현관 등을 닦는데 둥근 유리에 제 볼이 엄청 크게 비쳐요. 원래 이만하진 않아요."],
     ["animals/boot-jack", 188, 297, 27.1, "장화 벗기 판 강아지", "장화 벗기 판에 발을 걸고 온몸으로 당기는 중이에요. 장화랑 너무 정들었나 봐요."],
     ["animals/log-cradle", 93, 321, 27.9, "장작 천 가방 다람쥐", "장작 가방이 흔들침대 같아서 안고 흔들어 줬어요. 장작도 잘 자요."]
@@ -278,7 +278,7 @@ addLocalScenes(stagePacks['snow-lodge-spa'].zones, stagePacks['snow-lodge-spa'].
     ["animals/steam-mirror", 437, 216, 19, "김 서린 손거울 두더지", "김 서린 거울을 코로 닦았더니 동그란 창이 생겼어요. 제 코만 보여요."],
     ["animals/orange-mesh", 282, 118, 16, "귤 망 카피바라", "귤 망을 들면 귤 하나가 제 코처럼 보여요. 상큼한 코예요."],
     ["animals/bath-stool", 286, 250, 22, "목욕 의자 고슴도치", "목욕 의자에 거꾸로 앉아 손잡이를 꼭 안았어요. 이게 더 안정감 있어요."],
-    ["animals/bamboo-cup", 315, 210, 18, "대나무 컵 사슴", "어깨에 물을 부으려 했는데 뿔만 젖었어요. 뿔도 씻어야 하니 괜찮아요."],
+    ["animals/bamboo-cup", 315, 213, 18, "대나무 컵 사슴", "어깨에 물을 부으려 했는데 뿔만 젖었어요. 뿔도 씻어야 하니 괜찮아요."],
     ["animals/cedar-float", 245, 150, 15, "편백 조각 작은 생쥐", "편백 조각을 안고 등으로 둥둥 떠 있어요. 향긋해서 내리기 싫어요."]
   ],
   "fireside": [
@@ -294,3 +294,19 @@ addLocalScenes(stagePacks['snow-lodge-spa'].zones, stagePacks['snow-lodge-spa'].
     ["animals/rocker-slipper", 473, 112, 14, "흔들의자 곁 큰 털 두더지", "큰 털 슬리퍼는 제 침낭이에요. 끝까지 끌어올리면 코만 나와요."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['snow-lodge-spa'], [
+  ['animals/steam-forelock', 390, 155, 396, 155],
+  ['animals/tea-cozy-cap', 516, 192, 522, 189],
+  ['animals/bath-cap-antlers', 509, 199, 500, 199],
+  ['stories/bell-scarf', 147, 277, 138, 259],
+  ['animals/ladle-halo', 84, 288, 78, 282],
+  ['stories/boot-measure', 141, 289, 144, 286],
+  ['animals/soap-bubble-beard', 75, 307, 63, 307],
+  ['animals/quilt-bundle', 81, 315, 78, 318],
+  ['animals/knitted-bottle', 215, 330, 233, 327],
+  ['stories/boot-rescue', 190, 334, 190, 331],
+  ['stories/door-broom', 233, 336, 236, 336],
+  ['animals/washcloth-ears', 296, 366, 284, 369],
+]);

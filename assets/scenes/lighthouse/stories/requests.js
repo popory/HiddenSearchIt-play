@@ -216,7 +216,7 @@ addLocalScenes(lighthouseStoryZones, lighthouseBystanderLines, lighthouseLabels,
     ["animals/beacon-shade", 564, 172, 22.8, "등대용 유리 차양 여우", "등대 유리 차양을 닦다가 비춰 봤더니 제 앞발이 살구색이 됐어요. 예쁘네요."],
     ["animals/hill-cloth", 420, 198, 23.7, "저녁 식탁보 양", "식탁보를 접는데 마지막 주름이 제 털 속으로 사라졌어요. 어디 갔을까요?"],
     ["animals/supper-basket", 502, 132, 21.7, "저녁 바구니 뚜껑 토끼", "바구니 뚜껑을 머리로 받치고 코부터 넣어 봤어요. 오늘 저녁은 빵이에요!"],
-    ["animals/wind-cup", 543, 117, 21, "바람개비 컵 제비", "바람개비 컵을 제 날갯짓으로 한 칸씩 돌리는 중이에요. 바람이 쉬는 날이라서요."],
+    ["animals/wind-cup", 537, 111, 21, "바람개비 컵 제비", "바람개비 컵을 제 날갯짓으로 한 칸씩 돌리는 중이에요. 바람이 쉬는 날이라서요."],
     ["animals/dusk-spoon", 522, 96, 20.3, "석양빛 숟가락 거북", "숟가락에 비친 제 얼굴이 거꾸로예요. 고개를 기울여도 안 돌아와요."],
     ["animals/lantern-wick", 460, 151, 22.1, "등불 심지 생쥐", "등불 심지를 빗어서 세웠어요. 제 앞머리랑 똑같이 뻗쳤죠?"],
     ["animals/windsock-nose", 531, 156, 21.4, "바람자루 코 개미핥기", "줄무늬 바람자루가 제 코에 꼭 맞아요. 바람이 어디서 오는지 코가 먼저 알아요."],
@@ -236,16 +236,16 @@ addLocalScenes(lighthouseStoryZones, lighthouseBystanderLines, lighthouseLabels,
 /* R56 등대 소품(2026-12-03): 부두 판자·벽돌 광장·언덕 풀밭 바닥에 둔다. 한마디는 소품 설명(lighthousePropLines)으로 들어간다 */
 addLocalScenes(lighthouseStoryZones, lighthousePropLines, lighthouseLabels, {
   dock: [
-    ['props/lobster-trap', 128, 352, 12, '통발', '통발 안에 조개 하나가 손님처럼 얌전히 앉아 있어요. 나갈 생각은 없대요.'],
-    ['props/buoy-pile', 70, 268, 13, '부표 더미', '부표 하나만 줄무늬 잠옷을 입었어요. 오늘은 바다에 안 나가고 쉬는 날이래요.'],
-    ['props/oar-pair', 20, 215, 18, '기대 놓은 노 두 개', '노 두 개가 끝을 맞대고 하이파이브 중이에요. 오늘 노 젓기는 대성공이었나 봐요.'],
+    ['props/lobster-trap', 116, 352, 12, '통발', '통발 안에 조개 하나가 손님처럼 얌전히 앉아 있어요. 나갈 생각은 없대요.'],
+    ['props/buoy-pile', 67, 259, 13, '부표 더미', '부표 하나만 줄무늬 잠옷을 입었어요. 오늘은 바다에 안 나가고 쉬는 날이래요.'],
+    ['props/oar-pair', 11, 254, 18, '기대 놓은 노 두 개', '노 두 개가 끝을 맞대고 하이파이브 중이에요. 오늘 노 젓기는 대성공이었나 봐요.'],
     ['props/net-rack', 150, 226, 17, '그물 말리는 틀', '그물에 걸린 건 물고기가 아니라 불가사리 양말 한 짝이에요. 나머지 한 짝은 어디 갔을까요?'],
     ['props/seagull-post', 92, 350, 20, '빈 말뚝', '갈매기는 날아가고 깃털 하나만 자리를 지켜요. 맡아 둔 자리래요.'],
     ['props/shell-bucket', 240, 345, 12, '조개 양동이', '소라 하나가 양동이 테두리를 기어오르는 중이에요. 바다로 돌아가는 길이래요.'],
   ],
   postyard: [
     ['props/anchor-planter', 150, 185, 15, '닻 화분', '무거운 닻에 꽃 한 송이를 꽂았어요. 이제 꽃도 어디 안 떠내려가요.'],
-    ['props/sea-glass-jar', 265, 125, 10, '바다 유리 병', '파도에 닳은 유리 조각을 모았어요. 해가 비치면 병 속에 별이 떠요.'],
+    ['props/sea-glass-jar', 259, 125, 10, '바다 유리 병', '파도에 닳은 유리 조각을 모았어요. 해가 비치면 병 속에 별이 떠요.'],
     ['props/rain-barrel', 380, 72, 14, '빗물 통', '빗물 위에 작은 종이배가 떠 있어요. 통 하나가 바다만큼 넓은 줄 알아요.'],
   ],
   hill: [
@@ -260,10 +260,10 @@ replaceStageVisitors({ id: 'lighthouse', zones: lighthouseStoryZones, labels: li
     ["postyard", "bow-robin", 181, 186, "gull-bargain", 76, 223, 23, "갈매기 흥정 강아지", "갈매기님, 빵 한 조각이면 오늘 저녁 내 도시락은 봐주실 거죠?"],
     ["dock", "crate-pusher", 142, 326, "tidal-slipper", 103, 303, 26, "조개 태운 나막신 오리", "파도가 조개를 데려가려 해서 제 나막신에 태워 줬어요. 저는 한 발로 서 있어요."],
     ["hill", "accordion-frog", 245, 302, "butter-beacon", 130, 212, 22, "버터 등대 햄스터", "버터 탑 꼭대기에 당근 등불을 켰어요. 녹기 전에 배가 돌아와야 해요."],
-    ["postyard", "pancake-chick", 169, 126, "sardine-sandwich", 64, 253, 24, "생선 빵 고양이", "이 빵이 헤엄쳐 바다로 갈까 봐 꼭 잡고 있어요. 생선 모양이라 마음이 놓이질 않아요."],
+    ["postyard", "pancake-chick", 169, 126, "sardine-sandwich", 55, 250, 24, "생선 빵 고양이", "이 빵이 헤엄쳐 바다로 갈까 봐 꼭 잡고 있어요. 생선 모양이라 마음이 놓이질 않아요."],
     ["hill", "apple-dance", 250, 345, "rope-croissant", 146, 315, 26, "밧줄 크루아상 양", "밧줄이랑 크루아상, 꼬인 모양이 똑같죠? 묶을 땐 밧줄, 먹을 땐 크루아상이에요."],
     ["hill", "fiddler", 265, 290, "picnic-porthole", 187, 321, 26, "도시락 창문 펭귄", "도시락 뚜껑 창문으로 인사해요. 안녕하세요, 이쪽은 김밥 선실이에요."],
-    ["postyard", "sketching-owl", 205, 160, "bread-fender", 93, 257, 24, "빵 완충재 너구리", "도시락이 부딪힐까 봐 양옆에 빵을 달았어요. 쿵 해도 폭신해요."]
+    ["postyard", "sketching-owl", 205, 160, "bread-fender", 102, 260, 24, "빵 완충재 너구리", "도시락이 부딪힐까 봐 양옆에 빵을 달았어요. 쿵 해도 폭신해요."]
   ],
   'postyard': [
     ["postyard", "ear-cup", 240, 100, "shell-postmark", 181, 128, 19, "조개 도장 볼 토끼", "편지에 찍으려던 조개 도장이 제 볼에 찍혔어요. 저도 부칠 수 있나요?"],

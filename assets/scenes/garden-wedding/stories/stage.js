@@ -26,12 +26,12 @@ registerStage({
   props: [
     ['petal-basket', 132, 314, 14.5, 1], ['veil-stand', 315, 148, 15.7], ['photo-frame', 21, 119, 14], ['wedding-cake', 222, 390, 20.7],
     ['gift-table', 588, 155, 15.9, 1], ['flower-arch', 410, 155, 27], ['petal-basket', 109, 126, 10.5], ['flower-arch', 95, 168, 27.7],
-    ['gift-table', 190, 328, 21.2, 1], ['punch-table', 470, 176, 14], ['hay-bale-seat', 250, 390, 20], ['string-light-post', 540, 144, 22],
-    ['guest-chair', 518, 180, 15, 1], ['confetti-hamper', 29, 252, 12.2, 1], ['miniature-cake-plinth', 354, 394, 13.9], ['guest-chair-pair', 458, 301, 18.3],
+    ['gift-table', 187, 319, 21.2, 1], ['punch-table', 470, 176, 14], ['hay-bale-seat', 250, 390, 20], ['string-light-post', 540, 144, 22],
+    ['guest-chair', 518, 180, 15, 1], ['confetti-hamper', 29, 252, 12.2, 1], ['miniature-cake-plinth', 354, 394, 13.9], ['guest-chair-pair', 464, 301, 18.3],
     ['wishes-box', 234, 172, 10.7], ['streamer-post', 248, 342, 25.9], ['cello-case', 583, 205, 8], ['present-tower', 14, 201, 13.8],
-    ['rose-parasol', 354, 300, 20.3, 1], ['streamer-post', 349, 182, 20], ['guest-chair-pair', 66, 120, 13.3], ['lemonade-service', 401, 342, 10.8, 1],
+    ['rose-parasol', 354, 300, 20.3, 1], ['streamer-post', 352, 179, 20], ['guest-chair-pair', 66, 120, 13.3], ['lemonade-service', 401, 342, 10.8, 1],
     ['rose-parasol', 72, 274, 19.5], ['guestbook-stand', 264, 138, 13], ['petal-urn', 355, 363, 16, 1], ['confetti-hamper', 184, 150, 10.2],
-    ['present-tower', 240, 314, 16.6], ['wishes-box', 60, 192, 11.1], ['macaron-tower', 70, 235, 14, 1],
+    ['present-tower', 240, 314, 16.6], ['wishes-box', 63, 192, 11.1], ['macaron-tower', 67, 232, 14, 1],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -93,7 +93,7 @@ registerStage({
         { art: 'animals/groom-rabbit', x: 75, y: 182, size: 27 },
         { art: 'animals/ring-mouse', x: 120, y: 180, size: 27 },
         { art: 'animals/veil-ducklings', x: 101, y: 203, size: 31 },
-        { art: 'props/veil-stand', x: 150, y: 176, size: 20 },
+        { art: 'props/veil-stand', x: 150, y: 173, size: 20 },
       ],
       events: [],
     },
@@ -225,14 +225,14 @@ registerStage({
 addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].voices, stagePacks['garden-wedding'].labels, {
   "tent": [
     ["animals/veil-comb", 99, 169, 21.8, "베일 빗 양", "베일 빗을 뺐는데 제 곱슬털만 한 움큼 딸려 나와요. 베일은 어디 갔죠?"],
-    ["animals/rose-lapel", 153, 172, 21.8, "단춧구멍 장미 향 비버", "단춧구멍 장미 향을 맡고 싶은데 턱을 아무리 당겨도 코가 안 닿아요."],
-    ["animals/button-cushion", 73, 270, 26.1, "하트 핀쿠션 햄스터", "하트 핀쿠션은 뒤쪽이 폭신해요. 바늘 없는 쪽만 골라 기대고 있어요."],
-    ["animals/silk-sash", 110, 158, 21.9, "허리띠 거위", "허리띠를 리본으로 묶었더니 제 짧은 꼬리만 쏙 나와요. 이것도 장식이에요."],
+    ["animals/rose-lapel", 159, 172, 21.8, "단춧구멍 장미 향 비버", "단춧구멍 장미 향을 맡고 싶은데 턱을 아무리 당겨도 코가 안 닿아요."],
+    ["animals/button-cushion", 88, 279, 26.1, "하트 핀쿠션 햄스터", "하트 핀쿠션은 뒤쪽이 폭신해요. 바늘 없는 쪽만 골라 기대고 있어요."],
+    ["animals/silk-sash", 113, 155, 21.9, "허리띠 거위", "허리띠를 리본으로 묶었더니 제 짧은 꼬리만 쏙 나와요. 이것도 장식이에요."],
     ["animals/powder-puff", 53, 199, 21.9, "분첩 토끼", "분첩을 톡톡 두드렸는데 한쪽 귀만 하얘졌어요. 반대쪽도 해 주실래요?"],
     ["animals/shoehorn-cane", 218, 345, 29.2, "긴 구둣주걱 두더지", "긴 구둣주걱을 짚으니 신사 지팡이 같죠? 예복이랑 아주 잘 어울려요."],
     ["animals/blush-brush", 105, 333, 28.3, "볼터치 붓 고양이", "볼터치 붓을 코 아래에 대면 수염이 하나 더 생겨요. 오늘만 멋 부려요."],
     ["animals/tie-pleat", 62, 255, 25.9, "접힌 넥타이 거북", "넥타이를 당겼더니 나비 모양이 시무룩하게 처졌어요. 저보다 더 긴장했나 봐요."],
-    ["animals/mirror-fan", 98, 183, 21.8, "접이 거울 오리", "접이 거울을 펴니 제가 둘이에요. 둘 다한테 인사했어요. 안녕, 안녕!"],
+    ["animals/mirror-fan", 128, 162, 21.8, "접이 거울 오리", "접이 거울을 펴니 제가 둘이에요. 둘 다한테 인사했어요. 안녕, 안녕!"],
     ["animals/shawl-clip", 117, 233, 24.9, "어깨 숄 알파카", "숄을 집게로 고정했는데 털에 다 묻혀서 집게만 동동 떠 보여요."]
   ],
   "aisle": [
@@ -253,7 +253,7 @@ addLocalScenes(stagePacks['garden-wedding'].zones, stagePacks['garden-wedding'].
     ["animals/flute-berry", 479, 166, 22, "긴 잔 바닥 딸기 햄스터", "잔 바닥 딸기를 꺼내려다 코에 동그란 자국만 생겼어요. 딸기는 아직 저 아래 있어요."],
     ["animals/waltz-card", 428, 157, 22.1, "그림 춤 순서표 토끼", "춤 순서표를 거꾸로 들고 있었나 봐요. 그래서 자꾸 뒤로 가는 거였어요."],
     ["animals/tambourine-sleeve", 519, 138, 22, "탬버린 여우", "탬버린을 팔찌처럼 끼우면 어깨만 들썩여도 찰랑찰랑 소리가 나요."],
-    ["animals/cake-doily", 460, 155, 21.9, "레이스 받침 다람쥐", "레이스 받침 너머로 보면 세상이 다 꽃무늬예요. 제 얼굴도요."],
+    ["animals/cake-doily", 454, 140, 21.9, "레이스 받침 다람쥐", "레이스 받침 너머로 보면 세상이 다 꽃무늬예요. 제 얼굴도요."],
     ["animals/dessert-spoon", 555, 147, 22.1, "작은 디저트 숟가락 두더지", "숟가락은 작고 푸딩은 커요. 그래도 오늘 안에 다 먹을 거예요."],
     ["animals/macaron-ear", 520, 155, 22.2, "마카롱 생쥐", "마카롱이 제 귀보다 조금 커요. 한입만 먹으면 똑같아지겠죠?"],
     ["animals/icing-whisk", 537, 240, 25, "거품기 오리", "거품기를 들었더니 크림이 뾰족하게 늘어나요. 부리가 하나 더 생겼어요."],
@@ -299,7 +299,7 @@ replaceStageVisitors(stagePacks['garden-wedding'], {
 replaceStageVisitors(stagePacks['garden-wedding'], {
   'tent': [
     ["tent", "bow-robin", 65, 312, "bell-cuff", 38, 202, 22, "소매 종 곰", "종 모양 단추라서 귀에 대 봤어요. 축하 종소리는 아직 안 들려요."],
-    ["tent", "fork-juggle", 26, 173, "tie-tongs", 131, 180, 21, "각설탕 집게 여우", "나비넥타이가 삐뚤어서 집게로 바로잡았어요. 손끝은 달콤해졌고요."],
+    ["tent", "fork-juggle", 26, 173, "tie-tongs", 131, 183, 21, "각설탕 집게 여우", "나비넥타이가 삐뚤어서 집게로 바로잡았어요. 손끝은 달콤해졌고요."],
     ["tent", "balloon-hedgehog", 22, 217, "rose-buttonhole", 54, 274, 25, "장미 단춧구멍 두더지", "단춧구멍마다 장미를 꽂았더니 단추를 못 잠가요. 그래도 향기는 꽉 찼어요."],
     ["tent", "book-peek", 72, 303, "cherry-duet", 142, 181, 21, "체리 마이크 강아지", "체리 마이크 두 개로 축가를 불러요. 노래가 끝나면 마이크는 먹을 거예요."]
   ],
@@ -329,3 +329,9 @@ replaceStageVisitors(stagePacks['garden-wedding'], {
     ["party", "fruit-tally", 411, 288, "chime-tail", 465, 363, 29, "꼬리 방울 미어캣", "꼬리에 축하 방울을 달았어요. 흔들 때마다 저 혼자 축하받아요."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['garden-wedding'], [
+  ['stories/cufflink-pea', 93, 323, 90, 320],
+  ['stories/guest-photo', 380, 332, 380, 329],
+]);

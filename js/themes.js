@@ -192,7 +192,7 @@ function* sceneStories(id, zones = storyZonesByStage[id]) {
 const sceneSpots = {
   greenhouse: greenhouseHideSpots,
   lighthouse: lighthouseHideSpots,
-  picnic: [[134,81],[171,69],[254,66],[299,62],[347,80],[373,54],[448,87],[494,131],[539,160],[398,117],[374,136],[254,121],[233,95],[172,120],[71,160],[155,178],[211,162],[245,207],[291,228],[337,203],[384,184],[417,209],[524,248],[496,313],[392,305],[319,333],[200,340],[170,228],[61,242],[293,279]],
+  picnic: [[134,81],[171,69],[254,66],[299,62],[347,80],[373,54],[448,87],[494,131],[539,160],[398,117],[374,136],[254,121],[233,95],[172,120],[71,160],[185,158],[211,162],[245,207],[291,228],[337,203],[384,184],[417,209],[524,248],[496,313],[392,305],[319,333],[200,340],[170,228],[61,242],[293,279]],
 };
 for (const pack of stagePackList()) sceneSpots[pack.id] = pack.hides;
 function loadPicture(url) {
@@ -274,6 +274,8 @@ function sceneArtOwner(id, art) {
 }
 // 같은 경로로 교체한 그림은 이전 그림을 캐시한 브라우저에서도 새 원화를 읽는다.
 const updatedArtVersions = {
+  'blossom-river/stories/bridge-handoff': '?v=da702678e678',
+  'picnic/props/picnic-blanket': '?v=7cb4a044d37c',
   'blossom-river/stories/duck-convoy': '?v=9d96b6bccb',
   'blossom-river/stories/blossom-crown': '?v=e2e4d2e0d4',
   'blossom-river/stories/bridge-fishing': '?v=8ca31ac28f',
@@ -2243,6 +2245,36 @@ function placePlannedGuests(sc, plans) {
   }
 }
 
+// 손님을 놓기 전에 앞사람이 가릴 면적과 손님이 가릴 기존 그림을 함께 확인한다.
+// 판을 열 때 원화를 다시 읽지 않도록 머리와 몸의 안쪽 사각형으로 비교한다.
+function guestSeatScore(sc, occupants, def, px, py, crouch, skill) {
+  const scale = sc.H / 400, x = px * scale, foot = py * scale;
+  const img = layerImages[sc.theme.id + '/targets/' + def.id];
+  const standing = (def.kind === 'char' ? figureHeight(py) : 9) * scale;
+  const h = standing * (crouch?.ratio || 1);
+  const w = standing * (img ? (img.sourceWidth || img.naturalWidth) / (img.sourceHeight || img.naturalHeight) : .8);
+  if (x < w / 2 || x + w / 2 > sc.W || foot < h || foot > sc.H) return Infinity;
+  let hidden = 0, covers = 0;
+  for (const e of occupants) {
+    const ew = e.bx1 - e.bx0, eh = e.by1 - e.by0;
+    const dx = Math.min(e.bx1 - ew * .12, x + w * .38) - Math.max(e.bx0 + ew * .12, x - w * .38);
+    const dy = Math.min(foot, e.by1) - Math.max(foot - h * .94, e.by0 + eh * .06);
+    if (dx <= 0 || dy <= 0) continue;
+    const overlap = dx * dy / (.76 * .94);
+    const depth = e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * scale;
+    if (depth > foot) hidden += overlap / (w * h);
+    else covers += overlap / (ew * eh) * (e.isTarget || e.isStory || e.isDecor ? 2 : 1);
+  }
+  let face = 0;
+  for (const part of [.35, .65, .8]) {
+    if (behindScenery(sc, foot, x, foot - h * part)) face++;
+  }
+  hidden += face / 3;
+  // 친해질수록 조금 더 숨되, 눈과 행동을 알아볼 만큼은 드러낸다.
+  return Math.abs(hidden - skill * .16) + covers * 1.4 + Math.max(0, hidden - .38) * 5
+    + Math.max(0, covers - .22) * 6;
+}
+
 function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = picnicLookDefault) {
   const sc = new Scene(theme, seed);
   if (sceneImages[theme.id]) {
@@ -2318,47 +2350,41 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
     if (plans) {
       placePlannedGuests(sc, plans);
     } else {
-      const solidProps = sc.ents.filter(e => !e.paintedInBackdrop && (e.landmark || e.isShadowProp || (zoned && theme.id !== 'picnic')));
-      const spots = sceneSpots[theme.id].concat(theme.hides || [], stagePacks[theme.id]?.coverSpots || []).filter(([x, y]) => !occupied.has(x + ',' + y));
+      const occupants = sc.ents.filter(e => e.art && !e.paintedInBackdrop);
+      const pack = stagePacks[theme.id];
+      const spots = sceneSpots[theme.id].concat(theme.hides || [], pack?.coverSpots || [])
+        .filter(([x, y]) => !occupied.has(x + ',' + y) && !pack?.onAwning?.(x, y));
       const cast = shuffledCast(sc.rng, theme.cast);
       // 부탁 판은 숨는 손님 수(searchCount)와 물건 목록(items)을 테마 대신 정한다.
       const targets = cast.slice(0, theme.searchCount ?? SEARCH_CAST_COUNT).concat(theme.items.map(id => ITEMS[id]));
       const visitors = cast.filter(def => !targets.includes(def)).slice(0, 6);
       for (const def of targets.concat(visitors)) {
-        // 책에 묻히던 찻잔 자리만 돌바닥으로 옮긴다. 다른 손님은 기존 후보를 쓴다.
-        const candidates = theme.id === 'picnic' && def.id === 'teacup'
-          ? spots.map(([x, y]) => x === 155 && y === 178 ? [185, 158] : [x, y])
-          : spots;
         const start = Math.floor(sc.rng() * spots.length);
-        let pick = start, best = -1e9;
-        // 얼굴이나 물건 중심이 전경에 완전히 묻히지 않는 빈자리를 먼저 쓴다.
-        // 꼭꼭 숨는 친구(theme.hideSkill): 친해진 손님은 세 부분 중 하나(9점), 단짝은 둘(6점)이 소품에 가려진 자리를 고른다.
-        // 그래도 한 부분은 반드시 다 보이게(4점 이상) 해서 찾을 수 없는 자리는 고르지 않는다.
+        let pick = start, best = Infinity;
         // hideBase: 그 스테이지 손님이 처음부터 갖는 숨는 솜씨. 빈 땅이 많아 손님이 다 보이던 스테이지는 1(한 부분은 가려진 자리)
         // hideBase 가 0~1 사이면 그 비율만큼의 손님만(판마다 무작위로) 한 부분이 가려진 자리를 고른다.
         const base = (theme.hideBase || 0) >= 1 || sc.rng() < (theme.hideBase || 0) ? 1 : 0;
         const skill = targets.includes(def) ? Math.max(base, theme.hideSkill?.[def.id] || 0) : 0;
-        const goal = skill === 2 ? 6 : skill === 1 ? 9 : 12;
-        const score = v => v < 4 ? v - 100 : 12 - Math.abs(v - goal);
-        const cover = skill ? sc.ents.filter(e => !e.paintedInBackdrop && !e.isTarget && !e.isStory) : solidProps;
         // 단짝은 웅크린 그림(theme.crouch, R65)으로 숨는다. 몸이 낮아진 만큼 낮은 높이로 가려짐을 따져야 완전히 묻히지 않는다
         const crouch = skill === 2 && def.kind === 'char' ? theme.crouch?.[def.id] : null;
         for (let n = 0; n < spots.length; n++) {
-          const i = (start + n) % spots.length, [px, py] = candidates[i];
-          const foot = py * sc.H / 400, cx = px * sc.W / 600;
-          const height = (def.kind === 'char' ? figureHeight(py) * (crouch ? crouch.ratio : 1) : 9) * sc.H / 400;
-          let visible = 0;
-          for (const part of [.35, .65, .8]) {
-            const cy = foot - height * part;
-            if (behindScenery(sc, foot, cx, cy)) continue;
-            const covered = cover.some(e => e.y + ((e.editObject || e.landmark)?.depthOffset || 0) * sc.H / 400 > foot &&
-              cx > e.bx0 && cx < e.bx1 && cy > e.by0 && cy < e.by1);
-            visible += covered ? 1 : 4;
-          }
-          if (score(visible) > best) { best = score(visible); pick = i; }
-          if (visible === goal) break;
+          const i = (start + n) % spots.length, [px, py] = spots[i];
+          const cost = guestSeatScore(sc, occupants, def, px, py, crouch, skill);
+          if (cost < best) { best = cost; pick = i; }
+          if (best < .06) break;
         }
-        const [x, y] = candidates[pick];
+        // 붐비는 구역에서는 원래 후보의 반 발짝 옆까지 살핀다. 고정 배치는 건드리지 않는다.
+        let [x, y] = spots[pick];
+        if (best > .35) {
+          for (const [i, [sx, sy]] of spots.entries()) {
+            for (const [dx, dy] of [[-8, 0], [8, 0], [0, -7], [0, 7], [-6, 5], [6, 5], [-6, -5], [6, -5]]) {
+              const px = sx + dx, py = sy + dy;
+              if (pack?.onAwning?.(px, py)) continue;
+              const cost = guestSeatScore(sc, occupants, def, px, py, crouch, skill) + .1;
+              if (cost < best) { best = cost; x = px; y = py; pick = i; }
+            }
+          }
+        }
         spots.splice(pick, 1);
         // 고른 자리 바로 옆 후보(구경꾼 뒤 두 자리, 가까운 숨는 자리)는 빼서 찾을 손님 둘이 한 자리에 겹치지 않게 한다.
         const nearSpots = spots.filter(([sx, sy]) => Math.hypot(sx - x, (sy - y) * 1.4) < 26);
@@ -2380,6 +2406,7 @@ function buildScene(theme, seed, zones = storyZonesByStage[theme.id], look = pic
           ent.bx1 = ent.x + aw * ratio / 2;
           ent.by0 = ent.y - ah * ratio;
           ent.by1 = ent.y;
+          occupants.push(ent);
           // 웅크린 그림은 서 있는 그림과 캔버스가 같아 상자는 그대로 두고 그림만 바꾼다. 찾으면 standArt 로 일어난다
           if (crouch && ent.isTarget) {
             ent.standArt = art; ent.art = crouch.art;

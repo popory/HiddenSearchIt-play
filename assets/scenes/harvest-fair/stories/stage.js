@@ -21,12 +21,12 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['big-scale', 294, 162, 17.7, 1], ['gourd-basket', 60, 225, 13, 1],
-    ['leaf-pile', 391, 392, 18.5, 1], ['bunting-post', 412, 133, 21, 1], ['chestnut-basket', 587, 123, 10.4], ['pie-table', 298, 222, 14],
-    ['pumpkin-lantern', 340, 355, 15.4], ['apple-bob-tub', 449, 391, 15, 1], ['maple-wreath', 96, 183, 13.4], ['big-scale', 503, 389, 25.3],
-    ['scale-chest', 308, 70, 10.6, 1], ['squash-wagon', 193, 342, 17.3], ['apple-crate-stack', 588, 343, 21.6], ['ribbon-pumpkin', 114, 288, 14, 1],
-    ['small-scarecrow', 331, 288, 19.9, 1], ['corn-sheaf', 138, 230, 16.4, 1], ['cider-service', 415, 308, 9.2], ['hay-bale-stack', 379, 82, 12, 1],
-    ['chestnut-brazier', 61, 129, 10.6], ['jam-shelf', 271, 343, 21, 1], ['grain-sacks', 227, 181, 12], ['scale-chest', 162, 102, 11.4],
+    ['chestnut-basket', 284, 392, 16.2], ['cider-barrel', 447, 230, 16.3], ['big-scale', 294, 162, 17.7, 1], ['gourd-basket', 42, 228, 13, 1],
+    ['leaf-pile', 391, 392, 18.5, 1], ['bunting-post', 406, 133, 21, 1], ['chestnut-basket', 584, 117, 10.4], ['pie-table', 304, 225, 14],
+    ['pumpkin-lantern', 340, 355, 15.4], ['apple-bob-tub', 449, 391, 15, 1], ['maple-wreath', 84, 186, 13.4], ['big-scale', 503, 389, 25.3],
+    ['scale-chest', 308, 70, 10.6, 1], ['squash-wagon', 193, 342, 17.3], ['apple-crate-stack', 588, 343, 21.6], ['ribbon-pumpkin', 120, 285, 14, 1],
+    ['small-scarecrow', 331, 288, 19.9, 1], ['corn-sheaf', 138, 230, 16.4, 1], ['cider-service', 421, 314, 9.2], ['hay-bale-stack', 379, 82, 12, 1],
+    ['chestnut-brazier', 61, 129, 10.6], ['jam-shelf', 268, 331, 21, 1], ['grain-sacks', 227, 181, 12], ['scale-chest', 162, 102, 11.4],
     ['maple-hamper', 282, 108, 10.1], ['small-scarecrow', 265, 74, 13.4], ['cider-service', 577, 393, 10.4, 1], ['corn-sheaf', 388, 261, 17.2, 1],
     ['apple-crate-stack', 342, 82, 13.6], ['small-scarecrow', 163, 266, 19.3, 1],
   ],
@@ -235,7 +235,7 @@ addLocalScenes(stagePacks['harvest-fair'].zones, stagePacks['harvest-fair'].voic
     ["animals/leaf-gaiters", 88, 161, 22.5, "낙엽 각반 고슴도치", "낙엽 각반을 맸더니 등에 붙은 잎까지 알록달록해요. 가을 옷 완성!"]
   ],
   "market-row": [
-    ["animals/pear-wrap", 260, 298, 26.7, "배 한 알 거북", "배를 종이로 싸다 보니 제 머리에도 종이가 접혔어요. 저도 선물인가요?"],
+    ["animals/pear-wrap", 254, 295, 26.7, "배 한 알 거북", "배를 종이로 싸다 보니 제 머리에도 종이가 접혔어요. 저도 선물인가요?"],
     ["animals/jam-knife", 259, 314, 27.7, "잼 칼 수달", "잼 칼을 핥기 전에 제 혀가 자두색인지 먼저 확인했어요. 벌써 맛봤나 봐요."],
     ["animals/wool-swatch", 400, 174, 23.3, "털실 색 견본 양", "털실 견본을 몸에 대니 한 칸이 감쪽같이 사라졌어요. 저랑 같은 색이에요."],
     ["animals/squash-handle", 380, 308, 27.5, "손잡이 생쥐", "호박 꼭지가 손잡이처럼 생겼길래 매달려 봤어요. 발이 땅에 안 닿아요."],
@@ -249,7 +249,7 @@ addLocalScenes(stagePacks['harvest-fair'].zones, stagePacks['harvest-fair'].voic
   "weigh-stage": [
     ["animals/scale-plumb", 474, 97, 19.2, "저울 수직추 토끼", "저울 수직추를 귀 사이로 내려 봤어요. 제 귀는 둘 다 반듯하네요."],
     ["animals/stage-rosette", 442, 116, 19.2, "우승 장식 리본 아기 곰", "우승 리본을 달았더니 가슴이 너무 부풀어서 턱이 가려요. 뿌듯해서 그래요."],
-    ["animals/podium-broom", 559, 101, 19.0, "무대 작은 빗자루로 쓸다 비버", "무대를 쓸었는데 먼지가 전부 제 꼬리에 모였어요. 꼬리가 빗자루였나 봐요."],
+    ["animals/podium-broom", 568, 95, 19.0, "무대 작은 빗자루로 쓸다 비버", "무대를 쓸었는데 먼지가 전부 제 꼬리에 모였어요. 꼬리가 빗자루였나 봐요."],
     ["animals/score-pebbles", 511, 139, 21.7, "점수 돌 두더지", "점수 돌을 쌓았는데 마지막 돌은 코로 받치고 있어요. 재채기하면 안 돼요."],
     ["animals/pumpkin-gloss", 506, 123, 19.0, "호박 광택 천 수달", "호박을 반들반들 닦았는데 제 입김 자국이 남았어요. 다시 닦아야겠어요."],
     ["animals/stage-curtain", 578, 114, 20.6, "무대 커튼 끈 생쥐", "커튼 끈을 당겼더니 제가 끈 끝에 매달렸어요. 장식인 척하고 있을게요."],
@@ -274,7 +274,7 @@ replaceStageVisitors(stagePacks['harvest-fair'], {
   'market-row': [
     ["market-row", "tea-fox", 228, 168, "apple-stem", 227, 167, 22, "사과 꼭지 오목눈이", "사과 옆에서 꼭지와 잎을 머리에 얹고 볼을 한껏 부풀려요."],
     ["market-row", "tart-mouse", 247, 208, "jam-cuff", 247, 181, 23, "잼 병 소매 라쿤", "빈 잼 병에서 앞발이 안 빠져 새 벙어리장갑인 척해요."],
-    ["market-row", "twig-conductor", 262, 205, "pear-scarf", 261, 206, 24, "배 목도리 판다", "배가 추울까 봐 목도리를 감다가 자기 목과 배를 함께 감아 버렸어요."],
+    ["market-row", "twig-conductor", 262, 205, "pear-scarf", 267, 203, 24, "배 목도리 판다", "배가 추울까 봐 목도리를 감다가 자기 목과 배를 함께 감아 버렸어요."],
     ["market-row", "crate-pusher", 248, 226, "corn-comb", 249, 225, 24, "옥수수수염 빗질 알파카", "옥수수수염을 빗어 자기 앞머리와 똑같은 가르마를 만들어요."],
     ["market-row", "painter-watch", 302, 198, "pretzel-tail", 282, 255, 25, "프레첼 꼬리 족제비", "프레첼을 꼬리에 끼우고 두 손이 빈 채로 장을 봐요."],
     ["market-row", "cup-catch", 305, 319, "cider-foam", 322, 268, 26, "사과즙 수염 바다표범", "사과즙을 한 모금 마셨더니 윗입술에 하얀 거품 콧수염이 생겼어요."],
@@ -298,7 +298,7 @@ replaceStageVisitors(stagePacks['harvest-fair'], {
 replaceStageVisitors(stagePacks['harvest-fair'], {
   'chestnut-woods': [
     ["chestnut-woods", "triangle-player", 112, 120, "peel-reflection", 157, 114, 18, "사과 거울 수달", "사과를 너무 반짝이게 닦았더니 제 코가 비쳐요. 코도 닦아 줬어요."],
-    ["chestnut-woods", "cherry-earrings", 170, 304, "silk-moustache", 134, 214, 23, "옥수수 수염 오리", "옥수수 수염으로 콧수염을 달았어요. 꼬면 꼴수록 멋있어져요."],
+    ["chestnut-woods", "cherry-earrings", 170, 304, "silk-moustache", 134, 217, 23, "옥수수 수염 오리", "옥수수 수염으로 콧수염을 달았어요. 꼬면 꼴수록 멋있어져요."],
     ["chestnut-woods", "fruit-tally", 50, 240, "leaf-payment", 83, 204, 22, "단풍잎 값 햄스터", "도토리 한 알 주세요. 값은 이 커다란 단풍잎으로 낼게요. 안 될까요?"],
     ["chestnut-woods", "fork-juggle", 156, 162, "grape-necklace", 135, 186, 21, "포도 목걸이 염소", "포도송이 목걸이예요. 한 알씩 맛보다 보면 목걸이가 짧아져요."],
     ["chestnut-woods", "spoon-cheer", 130, 300, "basket-tug", 57, 225, 22, "바구니에 끌려가는 강아지", "제가 바구니를 드는 게 아니라 바구니가 저를 데려가요."],
@@ -308,7 +308,7 @@ replaceStageVisitors(stagePacks['harvest-fair'], {
   'market-row': [
     ["market-row", "sugar-swim", 450, 340, "pear-dance", 450, 340, 28, "배와 왈츠 판다", "배랑 왈츠를 춰요. 하나, 둘, 셋… 배가 리드를 잘해요."],
     ["market-row", "bubble-blower", 381, 164, "leek-ribbon", 381, 152, 20, "대파 리본 고양이", "앞치마 리본을 대파로 묶었어요. 장 보러 온 티가 팍팍 나죠?"],
-    ["market-row", "juice-giggle", 265, 381, "acorn-beret", 279, 378, 30, "도토리 모자 겹쳐 쓴 생쥐", "베레모 위에 도토리 모자를 하나 더 썼어요. 가을엔 두 겹이 유행이에요."],
+    ["market-row", "juice-giggle", 265, 381, "acorn-beret", 276, 381, 30, "도토리 모자 겹쳐 쓴 생쥐", "베레모 위에 도토리 모자를 하나 더 썼어요. 가을엔 두 겹이 유행이에요."],
     ["market-row", "page-turn", 406, 252, "fig-wallet", 442, 207, 22, "무화과 지갑 고슴도치", "무화과를 열었더니 동전 대신 씨가 잔뜩이에요. 부자가 된 기분이에요."],
     ["market-row", "back-stretch", 306, 134, "turnip-twins", 282, 126, 19, "쌍둥이 순무 토끼", "쌍둥이 순무 중에 누가 더 무거울까요? 둘 다 데려가면 고민 끝이에요."],
     ["market-row", "saucer-bow", 218, 190, "cob-flute", 224, 145, 19, "옥수수 피리 당나귀", "옥수수 한 줄을 먹었더니 피리가 됐어요. 소리는 아직 고소한 냄새뿐이에요."],
@@ -328,3 +328,10 @@ replaceStageVisitors(stagePacks['harvest-fair'], {
     ["weigh-stage", "clap-squirrels", 474, 290, "walnut-earphone", 429, 338, 28, "호두 귀마개 말", "호두를 귀에 대면 가을 소리가 들려요. 바스락바스락."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['harvest-fair'], [
+  ['animals/straw-sentinel', 351, 146, 351, 149],
+  ['animals/carrot-magician', 398, 266, 398, 260],
+  ['animals/strap-knot', 190, 300, 184, 297],
+]);

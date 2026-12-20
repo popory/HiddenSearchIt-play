@@ -23,14 +23,14 @@ registerStage({
   /* 밀집도 보강: 피크닉 수준(동물 약 100명)으로 채운 무리. 이 스테이지 고유 구경꾼(R38·R39)이 오면 차례로 바꾼다. */
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
-    ['ticket-booth', 454, 329, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 22, 391, 21.7], ['luggage-cart', 347, 291, 20],
-    ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 279, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 82, 395, 13.9],
-    ['bike-rack', 215, 390, 16, 1], ['tea-urn-cart', 370, 250, 17, 1], ['parcel-stack', 327, 334, 17], ['ticket-booth', 330, 169, 19.6],
-    ['bento-cart', 214, 273, 19.5, 1], ['water-pump', 78, 383, 22, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
+    ['ticket-booth', 481, 320, 25.4, 1], ['station-bench', 466, 167, 16.2, 1], ['bento-cart', 22, 391, 21.7], ['luggage-cart', 347, 291, 20],
+    ['suitcase-stack', 447, 252, 16.9, 1], ['toy-train', 263, 273, 11.8, 1], ['station-bench', 389, 320, 20.9], ['toy-train', 82, 395, 13.9],
+    ['bike-rack', 212, 387, 16, 1], ['tea-urn-cart', 370, 250, 17, 1], ['parcel-stack', 333, 343, 17], ['ticket-booth', 324, 178, 19.6],
+    ['bento-cart', 214, 273, 19.5, 1], ['water-pump', 81, 383, 22, 1], ['bento-pile', 587, 242, 13.9, 1], ['valise-pile', 390, 393, 18.5],
     ['porter-trolley', 209, 198, 12, 1], ['planter-seat', 588, 164, 13.7], ['platform-clock', 349, 375, 33.9, 1], ['letter-sack', 408, 356, 16.5],
-    ['paper-rack', 511, 220, 13.4], ['ticket-bin', 277, 222, 11.7, 1], ['umbrella-bin', 198, 340, 17, 1], ['paper-rack', 113, 340, 16.1],
+    ['paper-rack', 502, 223, 13.4], ['ticket-bin', 283, 219, 11.7, 1], ['umbrella-bin', 192, 358, 17, 1], ['paper-rack', 113, 340, 16.1],
     ['hatbox-tower', 270, 168, 15], ['letter-sack', 527, 172, 12.3, 1], ['platform-clock', 458, 291, 30, 1], ['planter-seat', 326, 392, 19.6],
-    ['ticket-bin', 355, 394, 15, 1], ['porter-trolley', 325, 361, 15.5], ['luggage-scale', 416, 188, 16], ['signal-lamp', 460, 214, 24],
+    ['ticket-bin', 355, 394, 15, 1], ['porter-trolley', 316, 361, 15.5], ['luggage-scale', 419, 185, 16], ['signal-lamp', 457, 205, 24],
   ],
   crowd: [
     /* 밀집도 보강(2026-12-03 품질 점검): 숨는 자리 중 다른 그림과 떨어진 빈 땅에 구경꾼을 더 세운다 */
@@ -94,7 +94,7 @@ registerStage({
         { art: 'animals/ticket-nap-puppy', x: 90, y: 364, size: 30 },
         { art: 'animals/clock-squirrel', x: 230, y: 263, size: 32 },
         { art: 'props/ticket-booth', x: 268, y: 346, size: 20 },
-        { art: 'props/luggage-cart', x: 140, y: 388, size: 20 },
+        { art: 'props/luggage-cart', x: 143, y: 394, size: 20 },
       ],
       events: [],
     },
@@ -104,7 +104,7 @@ registerStage({
         { art: 'animals/bento-raccoon', x: 300, y: 252, size: 30 },
         { art: 'animals/luggage-pile-mole', x: 420, y: 232, size: 29 },
         { art: 'animals/suitcase-cat', x: 240, y: 206, size: 26 },
-        { art: 'props/bento-cart', x: 360, y: 206, size: 18 },
+        { art: 'props/bento-cart', x: 357, y: 197, size: 18 },
       ],
       events: [
         { image: 'ticket-chase', layout: { x: 360, y: 334, size: 27 },
@@ -228,12 +228,12 @@ addLocalScenes(stagePacks['station-departure'].zones, stagePacks['station-depart
     ["animals/clock-winder", 266, 326, 28.4, "큰 시계 태엽 열쇠 두더지", "태엽 열쇠를 돌리려고 매달렸는데 열쇠 대신 제가 한 바퀴 돌았어요."],
     ["animals/ticket-wallet", 245, 283, 26.5, "표 지갑 오리", "표 지갑을 열었다 닫았다 하니 제 부리랑 똑같이 움직여요. 꽉, 꽉!"],
     ["animals/hall-bench", 36, 354, 29.1, "대합실 벤치 팔걸이 햄스터", "벤치 팔걸이에 등을 대고 가로로 앉았어요. 저한텐 이게 딱 소파예요."],
-    ["animals/poster-roll", 146, 340, 28.7, "둘둘 만 그림 포스터 사슴", "포스터를 둘둘 말아서 망원경으로 쓰는 중이에요. 기차가 아직 안 보여요."],
-    ["animals/fogged-specs", 122, 376, 28.6, "안경 한쪽만 닦아 두 개구리", "안경 한쪽만 닦았더니 한쪽 눈만 커 보여요. 그래도 시계는 잘 보여요."],
-    ["animals/coin-stacker", 242, 313, 26.8, "동전 고슴도치", "동전 탑에 마지막 하나만 얹으면 돼요. 까치발, 까치발..."],
-    ["animals/fare-pencil", 283, 341, 25.7, "짧은 연필 생쥐", "연필을 귀에 꽂았는데 귀 뒤로 쏙 사라졌어요. 어디 갔는지 아세요?"],
-    ["animals/travel-pillow", 286, 316, 27.7, "목베개 기린", "목베개를 했는데 목 중간에 걸렸어요. 턱을 한껏 내려야 닿아요."],
-    ["animals/schedule-wheel", 214, 343, 25.3, "기차 그림 원판 너구리", "시간표 원판이 너무 잘 돌아서 손으로는 못 멈췄어요. 꼬리로 겨우 잡았어요."]
+    ["animals/poster-roll", 113, 361, 28.7, "둘둘 만 그림 포스터 사슴", "포스터를 둘둘 말아서 망원경으로 쓰는 중이에요. 기차가 아직 안 보여요."],
+    ["animals/fogged-specs", 119, 373, 28.6, "안경 한쪽만 닦아 두 개구리", "안경 한쪽만 닦았더니 한쪽 눈만 커 보여요. 그래도 시계는 잘 보여요."],
+    ["animals/coin-stacker", 224, 313, 26.8, "동전 고슴도치", "동전 탑에 마지막 하나만 얹으면 돼요. 까치발, 까치발..."],
+    ["animals/fare-pencil", 289, 347, 25.7, "짧은 연필 생쥐", "연필을 귀에 꽂았는데 귀 뒤로 쏙 사라졌어요. 어디 갔는지 아세요?"],
+    ["animals/travel-pillow", 292, 319, 27.7, "목베개 기린", "목베개를 했는데 목 중간에 걸렸어요. 턱을 한껏 내려야 닿아요."],
+    ["animals/schedule-wheel", 205, 346, 25.3, "기차 그림 원판 너구리", "시간표 원판이 너무 잘 돌아서 손으로는 못 멈췄어요. 꼬리로 겨우 잡았어요."]
   ],
   "platform": [
     ["animals/porter-tag", 404, 181, 22.8, "짐꾼이 수하물 꼬리표 곰", "짐 꼬리표를 제 단춧구멍에 달았어요. 이러다 저도 짐칸에 실리겠어요."],
@@ -242,7 +242,7 @@ addLocalScenes(stagePacks['station-departure'].zones, stagePacks['station-depart
     ["animals/baggage-hook", 340, 169, 22.9, "가방 갈고리로 제 멜빵 조랑말", "가방 갈고리로 제 멜빵을 걸었어요. 그래서 자꾸 까치발이 돼요."],
     ["animals/platform-flask", 412, 171, 22.8, "물통 비버", "물통이 찼나 흔들어 봤는데 뚜껑 물방울이 제 콧등으로 튀었어요."],
     ["animals/sandwich-tower", 402, 197, 23.7, "자기 키만 한 샌드위치 들쥐", "샌드위치가 제 키만 해요. 턱으로 받치고 있으니 아무도 건드리지 마세요."],
-    ["animals/steam-fan", 238, 346, 25.7, "접이부채로 열기 양", "부채로 열기를 식혔더니 앞머리가 두 갈래로 갈라졌어요. 그래도 시원해요."],
+    ["animals/steam-fan", 253, 361, 25.7, "접이부채로 열기 양", "부채로 열기를 식혔더니 앞머리가 두 갈래로 갈라졌어요. 그래도 시원해요."],
     ["animals/wristwatch-wing", 204, 332, 27.8, "날개 참새", "시계가 날개보다 커서 반대쪽 날개로 받쳐야 시간이 보여요."],
     ["animals/suitcase-latch", 295, 212, 24.4, "잠긴 가방 걸쇠 오소리", "걸쇠가 안 열려서 당겼더니 가방째 들려서 제가 벌러덩 넘어갔어요."],
     ["animals/platform-cookie", 231, 295, 27.0, "기관차 모양 쿠키 토끼", "기관차 쿠키를 바퀴부터 먹었더니 기차가 못 가요. 미안해, 기차야."]
@@ -281,7 +281,7 @@ replaceStageVisitors(stagePacks['station-departure'], {
     ["ticket-hall", "horn-turtle", 130, 364, "whistle-copy", 220, 351, 30, "역장 흉내 내는 병아리", "저도 역장님처럼 호루라기를 불 거예요. 볼에 바람을 넣었더니 모자가 기울었어요."],
     ["ticket-hall", "fork-juggle", 203, 378, "tag-loop", 127, 393, 29, "꼬리표 단 레서판다", "가방에 달 짐표가 제 꼬리에 매달렸어요. 저도 짐칸으로 가야 하나요?"],
     ["ticket-hall", "pear-wobble", 270, 380, "cushion-squash", 262, 393, 31, "방석 누르는 아기 하마", "방석을 접으려고 꼭 안았더니 양쪽이 빵처럼 부풀었어요."],
-    ["platform", "butterfly-paw", 270, 306, "fare-fan", 172, 354, 30, "표로 부채질하는 여우원숭이", "표 다발로 부채질했더니 시원하긴 한데 이마 털이 다 섰어요."],
+    ["platform", "butterfly-paw", 270, 306, "fare-fan", 175, 360, 30, "표로 부채질하는 여우원숭이", "표 다발로 부채질했더니 시원하긴 한데 이마 털이 다 섰어요."],
     ["platform", "cherry-scooter", 280, 292, "roll-pillow", 283, 318, 29, "수건 베개 만드는 알파카", "수건으로 베개를 만들었어요. 반대쪽 끝은 아직 제 목도리예요."],
     ["platform", "crate-pusher", 292, 273, "umbrella-crook", 239, 325, 28, "우산 손잡이에 놀란 오소리", "우산 손잡이에 오리가 달렸어요. 배고플까 봐 과자를 줬는데 안 먹네요."],
     ["platform", "fiddler", 246, 234, "bag-nest", 310, 344, 31, "가방에 둥지 튼 메추라기", "가방 속에 손수건 둥지를 만들었어요. 표는 품에 꼭 안고 있어요."]
@@ -317,7 +317,7 @@ replaceStageVisitors(stagePacks['station-departure'], {
     ["platform", "apple-bonk", 421, 286, "sock-map", 394, 358, 28, "양말 지도 펭귄", "양말 뒤꿈치 무늬가 지도 같아요. 여기가 우리 역인가 봐요."],
     ["platform", "napkin-rabbit", 386, 221, "bell-biscuit", 341, 218, 22, "종 비스킷 사슴", "딸랑딸랑… 비스킷 종은 소리 대신 부스러기가 나요."],
     ["platform", "triangle-player", 341, 307, "rail-cuff", 329, 370, 29, "레일 소매 미어캣", "나무 레일을 소매에 대 봤어요. 팔 위로 기차가 지나가면 간지럽겠죠?"],
-    ["platform", "dish-hedgehog", 301, 193, "umbrella-port", 352, 250, 24, "우산 짐꾼 코끼리", "우산 손잡이에 가방을 세 개 걸었어요. 비가 오면요? 그건 그때 생각할래요."],
+    ["platform", "dish-hedgehog", 301, 193, "umbrella-port", 355, 253, 24, "우산 짐꾼 코끼리", "우산 손잡이에 가방을 세 개 걸었어요. 비가 오면요? 그건 그때 생각할래요."],
     ["platform", "twig-conductor", 553, 165, "briefcase-bun", 478, 228, 23, "빵 가방 원숭이", "서류 가방처럼 열었다 닫았다 해요. 안에 든 건 빵 속살이에요."],
     ["platform", "spoon-cheer", 383, 301, "lemon-stop", 371, 372, 29, "레몬 정거장 코알라", "레몬 두 조각으로 장난감 기차를 세웠어요. 새콤한 정거장이에요."],
     ["platform", "ear-cup", 500, 340, "ribbon-rail", 428, 337, 27, "리본 선로 고슴도치", "리본 두 줄이 나란한지 재고 있어요. 삐뚤면 기차가 춤춰요."],
@@ -327,3 +327,18 @@ replaceStageVisitors(stagePacks['station-departure'], {
     ["train", "wool-loop", 209, 189, "seat-doll", 266, 213, 22, "인형 먼저 카피바라", "표는 인형 먼저 드려요. 저는 무릎 자리면 충분해요."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['station-departure'], [
+  ['animals/leaf-lens', 285, 208, 276, 205],
+  ['animals/strap-knot', 443, 209, 440, 194],
+  ['animals/barrow-nap', 575, 228, 572, 222],
+  ['animals/stage-bow', 407, 229, 401, 226],
+  ['animals/suitcase-puller', 562, 235, 553, 247],
+  ['animals/kneeling-server', 301, 238, 307, 229],
+  ['animals/lunchbox-peas', 430, 259, 436, 259],
+  ['animals/apron-yawn', 405, 292, 402, 295],
+  ['animals/platform-wave', 259, 297, 256, 303],
+  ['animals/ribbon-tug', 444, 312, 447, 303],
+  ['animals/runaway-cap', 355, 347, 364, 347],
+]);

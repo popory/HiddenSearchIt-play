@@ -14,7 +14,7 @@ const greenhouseStoryZones = [
       { art: 'animals/coat-button-badger', x: 213, y: 290, size: 27 },
       { art: 'animals/puddle-stamp-rabbit', x: 160, y: 184, size: 22.6 },
       { art: 'props/umbrella-stand', x: 51, y: 287, size: 25 },
-      { art: 'props/boot-row', x: 117, y: 281, size: 16 },
+      { art: 'props/boot-row', x: 105, y: 278, size: 16 },
     ],
     events: [
       { image: 'shake-chain', layout: { x: 141, y: 260, size: 28 },
@@ -37,7 +37,7 @@ const greenhouseStoryZones = [
       { art: 'animals/seed-envelope-sparrow', x: 210, y: 203, size: 23 },
       { art: 'animals/fern-fan-fox', x: 354, y: 257, size: 26 },
       { art: 'props/cactus-teapot', x: 318, y: 143, size: 18, depthOffset: 75 },
-      { art: 'props/tea-trolley', x: 393, y: 278, size: 25 },
+      { art: 'props/tea-trolley', x: 396, y: 275, size: 25 },
     ],
     events: [
       { image: 'fogged-toast', layout: { x: 327, y: 317, size: 28 },
@@ -60,7 +60,7 @@ const greenhouseStoryZones = [
       { art: 'animals/colander-bear', x: 543, y: 227, size: 24 },
       { art: 'animals/funnel-newt', x: 441, y: 233, size: 25 },
       { art: 'animals/petal-cap-turtle', x: 414, y: 149, size: 21 },
-      { art: 'animals/sponge-wren', x: 543, y: 251, size: 25 },
+      { art: 'animals/sponge-wren', x: 537, y: 248, size: 25 },
       { art: 'props/raindrop-chime', x: 516, y: 95, size: 23 },
       { art: 'props/catch-bowls', x: 516, y: 269, size: 16 },
     ],

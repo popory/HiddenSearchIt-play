@@ -413,8 +413,35 @@ replaceStageVisitors(stagePacks['flower-market'], {
     }
     hosts.push(...animals.filter(o => !focal.has(o.art.slice(8))));
   }
+  // 자동 배치 뒤 차양 밖 돌길에 서는 자리. 비버와 꽃을 고르는 오리는 서로 마주 본다.
+  refineStageSpots(market, [
+    ['animals/rose-postmouse', 390, 112, 390, 115],
+    ['animals/shears-bow', 527, 128, 527, 122],
+    ['animals/stamp-pad', 328, 130, 319, 118],
+    ['animals/pot-sleeve', 130, 159, 130, 156],
+    ['animals/rain-boot-vase', 465, 173, 468, 170],
+    ['animals/flower-pannier', 555, 174, 546, 174],
+    ['animals/crate-strap', 391, 175, 385, 166],
+    ['props/paired-pails', 335, 191, 332, 188],
+    ['animals/spoke-daisy', 558, 233, 558, 227],
+    ['animals/sleepy-watering', 380, 235, 389, 235],
+    ['animals/watering-cap', 580, 237, 583, 246],
+    ['animals/bouquet-dilemma', 190, 241, 213, 317],
+    ['animals/sketching-owl', 41, 253, 41, 247],
+    ['animals/extra-stem', 225, 258, 236, 315],
+    ['props/apron-hook', 200, 261, 204, 281],
+    ['animals/ribbon-measure', 333, 261, 336, 264],
+    ['animals/bud-bonnet', 464, 268, 461, 268],
+    ['animals/pansy-portrait', 320, 279, 320, 270],
+    ['props/watering-parade', 295, 282, 304, 291],
+    ['animals/book-peek', 211, 317, 190, 241],
+    ['animals/sneeze-bouquet', 428, 362, 425, 362],
+    ['props/seed-gallery', 375, 366, 381, 360],
+  ]);
+  market.onAwning = (x, y) => allStalls.some(([sx, sy]) =>
+    Math.abs(x - sx) < 21 && y > sy - 53 && y < sy - 9);
   // 손님도 장터 전체에 분산하고 주인공의 얼굴 앞은 비워 둔다.
-  const featured = market.zones.flatMap(z => z.objects).filter(o => pairedSeats[o.art] || focal.has(o.art.slice(8)));
+  const featured = market.zones.flatMap(z => z.objects).filter(o => pairedSeats[o.art] || ['animals/extra-stem', 'animals/bouquet-dilemma'].includes(o.art) || focal.has(o.art.slice(8)));
   const guestSites = hosts.map(o => [o.x + (o.x < 300 ? 6 : -6), o.y - 8])
     .filter(([x,y]) => featured.every(o => Math.abs(x-o.x) > 22 || Math.abs(y-o.y) > 25));
   market.hides = guestSites.filter((_,i) => i % 2 === 0);

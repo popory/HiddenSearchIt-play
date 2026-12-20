@@ -23,13 +23,13 @@ registerStage({
   /* 배경 소품 채우기(2026-12-03, 빌려 온 소품은 R52 고유 소품으로 바꿈): [그림, x, y, 높이, 뒤집기, 원래 스테이지]. 빈 땅·구경꾼 옆에 고르게 둔다 */
   props: [
     ['mini-balloon', 487, 193, 15.3], ['sunflower-cart', 400, 306, 17], ['sunflower-pot', 11, 223, 16.2, 1], ['maze-sign', 223, 393, 20.8, 1],
-    ['straw-basket', 13, 370, 15.7], ['balloon-fabric', 327, 390, 23], ['maze-sign', 160, 168, 14.7, 1], ['straw-basket', 482, 245, 13],
-    ['seed-sacks', 188, 349, 19.6], ['mini-balloon', 55, 144, 14], ['wind-sock', 75, 249, 26, 1], ['sunflower-pot', 71, 362, 20, 1],
-    ['sandbag-pile', 10, 345, 13, 1], ['bee-box', 421, 347, 19, 1], ['balloon-fabric', 396, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
-    ['sunseed-sack', 143, 292, 15], ['straw-hat-tree', 222, 288, 21.9, 1], ['field-sign', 13, 140, 13.9, 1], ['field-hay', 133, 391, 17.3],
-    ['field-sprinkler', 331, 338, 10.7, 1], ['fruit-hamper', 398, 392, 16.2], ['balloon-tether', 109, 136, 18.4], ['rope-spool', 284, 369, 14],
-    ['straw-hat-tree', 59, 217, 19.5], ['field-sprinkler', 133, 225, 9], ['field-sign', 384, 271, 17.5, 1], ['balloon-tether', 13, 262, 23, 1],
-    ['pinwheel-pot', 527, 319, 20], ['field-hay', 88, 163, 12.1, 1], ['fruit-hamper', 83, 134, 10.7], ['lemonade-crate', 34, 141, 10, 1],
+    ['straw-basket', 13, 370, 15.7], ['balloon-fabric', 327, 390, 23], ['maze-sign', 160, 168, 14.7, 1], ['straw-basket', 467, 242, 13],
+    ['seed-sacks', 197, 328, 19.6], ['mini-balloon', 55, 144, 14], ['wind-sock', 75, 249, 26, 1], ['sunflower-pot', 62, 362, 20, 1],
+    ['sandbag-pile', 13, 351, 13, 1], ['bee-box', 412, 347, 19, 1], ['balloon-fabric', 411, 229, 18.1, 1], ['wicker-swing', 186, 236, 18.3],
+    ['sunseed-sack', 146, 286, 15], ['straw-hat-tree', 213, 294, 21.9, 1], ['field-sign', 13, 140, 13.9, 1], ['field-hay', 133, 391, 17.3],
+    ['field-sprinkler', 331, 338, 10.7, 1], ['fruit-hamper', 389, 395, 16.2], ['balloon-tether', 109, 136, 18.4], ['rope-spool', 284, 369, 14],
+    ['straw-hat-tree', 59, 217, 19.5], ['field-sprinkler', 133, 225, 9], ['field-sign', 378, 286, 17.5, 1], ['balloon-tether', 13, 262, 23, 1],
+    ['pinwheel-pot', 539, 325, 20], ['field-hay', 97, 154, 12.1, 1], ['fruit-hamper', 83, 134, 10.7], ['lemonade-crate', 34, 141, 10, 1],
     ['map-table', 61, 393, 15],
   ],
   crowd: [
@@ -106,8 +106,8 @@ registerStage({
         { art: 'animals/farmer-mole', x: 368, y: 274, size: 31 },
         { art: 'animals/sunflower-hamster', x: 312, y: 321, size: 31.6 },
         { art: 'animals/height-bear', x: 446, y: 347, size: 35 },
-        { art: 'props/seed-sacks', x: 270, y: 332, size: 18 },
-        { art: 'props/maze-sign', x: 522, y: 284, size: 18 },
+        { art: 'props/seed-sacks', x: 288, y: 305, size: 18 },
+        { art: 'props/maze-sign', x: 525, y: 275, size: 18 },
       ],
       events: [
         { image: 'hat-rescue', layout: { x: 205, y: 372, size: 28 },
@@ -225,7 +225,7 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
   "launch": [
     ["animals/air-gauge", 34, 382, 30.2, "풍압계 개구리", "풍압계 바늘을 보다가 저도 모르게 손가락을 바늘처럼 세웠어요. 지금 딱 좋대요."],
     ["animals/spool-axle", 74, 346, 28.8, "밧줄 감개 축 비버", "밧줄을 감다 보니 제 소매까지 같이 감겼어요. 반팔이 됐어요."],
-    ["animals/basket-rivet", 140, 312, 27.2, "버들 바구니 틈 두더지", "바구니 틈을 살피다가 코가 반대편으로 나왔어요. 틈이 꽤 넓네요."],
+    ["animals/basket-rivet", 131, 309, 27.2, "버들 바구니 틈 두더지", "바구니 틈을 살피다가 코가 반대편으로 나왔어요. 틈이 꽤 넓네요."],
     ["animals/patch-star", 186, 323, 28.0, "별모양 수선천 양", "별모양 수선천을 이마에 대 봤어요. 기구에 붙이기 전에 저부터 반짝여야죠."],
     ["animals/heat-glove", 214, 272, 25.6, "큰 작업 장갑 하나 생쥐", "작업 장갑이 너무 커서 양팔을 다 넣었어요. 엄지 구멍으로 얼굴을 내밀어요."],
     ["animals/strap-buckle", 54, 300, 27.0, "안전 버클 오소리", "안전 버클을 잠그려면 숨을 참아야 해요. 흡! 잠겼다!"],
@@ -236,15 +236,15 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
   ],
   "field": [
     ["animals/maze-compass", 410, 260, 25, "나침반 바늘 여우", "나침반 바늘을 따라 돌았더니 꼬리까지 꼬였어요. 북쪽은 어디였죠?"],
-    ["animals/sun-spectacles", 488, 242, 24.2, "해바라기 모양 안경 거북", "해바라기 안경을 쓰니 저도 해를 따라 고개가 돌아가요. 저도 꽃인가 봐요."],
+    ["animals/sun-spectacles", 488, 245, 24.2, "해바라기 모양 안경 거북", "해바라기 안경을 쓰니 저도 해를 따라 고개가 돌아가요. 저도 꽃인가 봐요."],
     ["animals/pollen-apron", 348, 258, 27.8, "앞치마 다람쥐", "앞치마를 털었더니 꽃가루로 동그란 배 무늬가 생겼어요. 해바라기 같죠?"],
     ["animals/stalk-tape", 510, 290, 26.3, "줄기 굵기 수달", "줄기 굵기를 재는데 제 손목까지 같이 감겼어요. 굵기가 비슷하네요."],
     ["animals/seed-mill", 428, 306, 28.7, "작은 씨앗 분쇄기 손잡이 아기 곰", "씨앗 분쇄기 손잡이가 무거워서 턱으로 돌려요. 끄응, 한 바퀴!"],
     ["animals/bloom-hammock", 512, 328, 30.1, "큰 꽃잎 한 장 들쥐", "꽃잎 한 장이면 해먹이 돼요. 가장자리를 당기면 이불도 되고요."],
-    ["animals/field-visor", 436, 367, 28, "밀짚 차양 당나귀", "밀짚 차양을 꾹 눌러 써도 귀 그림자는 밖으로 나가요. 귀가 너무 길어서요."],
+    ["animals/field-visor", 457, 385, 28, "밀짚 차양 당나귀", "밀짚 차양을 꾹 눌러 써도 귀 그림자는 밖으로 나가요. 귀가 너무 길어서요."],
     ["animals/sunflower-sieve", 556, 188, 24.0, "씨앗 체 참새", "씨앗 체를 흔들다가 제 발가락이 구멍에 딱 끼었어요. 크기가 꼭 맞아요."],
-    ["animals/leaf-fold", 290, 324, 28.3, "넓은 잎 생쥐", "넓은 잎으로 도시락을 쌌어요. 끝은 꼬리에 매 뒀으니 잃어버릴 일 없어요."],
-    ["animals/maze-marker", 506, 234, 24.8, "화살표 모양 잎 개구리", "이쪽이 길이에요! 어, 잎 끝이 말려서 저를 가리키고 있네요."]
+    ["animals/leaf-fold", 293, 294, 28.3, "넓은 잎 생쥐", "넓은 잎으로 도시락을 쌌어요. 끝은 꼬리에 매 뒀으니 잃어버릴 일 없어요."],
+    ["animals/maze-marker", 503, 228, 24.8, "화살표 모양 잎 개구리", "이쪽이 길이에요! 어, 잎 끝이 말려서 저를 가리키고 있네요."]
   ],
   "sky": [
     ["animals/airmail-wing", 188, 77, 18, "공중 우편 봉투 제비", "공중 우편이에요. 봉인 무늬가 제 가슴이랑 똑같아서 바로 알아보시겠죠?"],
@@ -256,7 +256,7 @@ addLocalScenes(stagePacks['sunflower-balloons'].zones, stagePacks['sunflower-bal
     ["animals/drift-feather", 146, 172, 17, "바람 방향 펭귄", "바람 방향을 보려고 솜털을 놓았는데 제 콧등으로 돌아왔어요. 바람이 저를 좋아하나 봐요."],
     ["animals/balloon-cup", 183, 253, 13, "바구니 손잡이 찻잔 사슴", "찻잔을 들었더니 잔 속 해바라기씨가 코에 붙었어요. 간식은 이따가 먹을게요."],
     ["animals/sky-mittens", 152, 188, 18, "커다란 비행 벙어리장갑 두 햄스터", "벙어리장갑 두 짝을 날개처럼 펴고 균형을 잡아요. 저 지금 나는 중이에요."],
-    ["animals/basket-tassel", 158, 305, 17, "바구니 장식 술 족제비", "장식 술을 빗는 김에 제 꼬리도 같은 방향으로 가지런히 놓았어요."]
+    ["animals/basket-tassel", 158, 302, 17, "바구니 장식 술 족제비", "장식 술을 빗는 김에 제 꼬리도 같은 방향으로 가지런히 놓았어요."]
   ]
 });
 
@@ -326,3 +326,17 @@ replaceStageVisitors(stagePacks['sunflower-balloons'], {
     ["sky", "reading-badger", 372, 200, "breeze-envelope", 115, 190, 21, "바람 봉투 카피바라", "바람 한 줌을 봉투에 담았어요. 더운 날 친구한테 부칠 거예요."]
   ]
 });
+
+// 무리 교체와 이야기 자리 확보가 끝난 뒤 최종 발 위치를 맞춘다.
+refineStageSpots(stagePacks['sunflower-balloons'], [
+  ['animals/maze-navigator', 442, 194, 461, 204],
+  ['animals/tart-mouse', 376, 230, 361, 236],
+  ['stories/maze-race', 486, 262, 480, 262],
+  ['animals/tablecloth-ghost', 494, 268, 506, 271],
+  ['animals/back-stretch', 237, 275, 231, 266],
+  ['animals/sunflower-height', 408, 302, 402, 284],
+  ['animals/pear-wobble', 219, 340, 219, 343],
+  ['stories/pollen-beard', 484, 342, 493, 345],
+  ['animals/cherry-scooter', 101, 370, 101, 367],
+  ['animals/apple-dance', 412, 378, 406, 375],
+]);

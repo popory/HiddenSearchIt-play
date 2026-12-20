@@ -86,6 +86,21 @@ function stagePackList() {
 
 // 구역별 배치 행은 그림, 발 위치, 높이, 목록 이름, 눌렀을 때의 설명 순서다.
 function figureHeight(y) { return 20 + 0.045 * y; }
+// 자동 배치의 원래 좌표는 교체 대상과 구역을 결정한다. 같은 그림이 여러 번 나오므로
+// 등록과 교체가 끝난 다음 [그림, 원래 x, y, 새 x, y]로 해당 인스턴스만 옮긴다.
+function refineStageSpots(pack, moves) {
+  const spots = new Map();
+  for (const zone of pack.zones) {
+    for (const o of zone.objects) spots.set([o.art, o.x, o.y].join(), o);
+    for (const { image, layout } of zone.events) {
+      if (layout) spots.set(['stories/' + image, layout.x, layout.y].join(), layout);
+    }
+  }
+  for (const [art, x, y, toX, toY] of moves) {
+    const item = spots.get([art, x, y].join());
+    if (item) { item.x = toX; item.y = toY; }
+  }
+}
 function addLocalScenes(zones, voices, labels, additions) {
   for (const zone of zones) {
     for (const [art, x, y, size, name, caption, savedId] of additions[zone.id] || []) {
@@ -113,12 +128,16 @@ function replaceStageVisitors(pack, replacements) {
       const previous = pack.zones.find(z => z.id === oldZone);
       const index = previous.objects.findIndex(o => o.art === 'animals/' + oldKey && o.x === oldX && o.y === oldY);
       if (index < 0) throw new Error('교체할 구경꾼을 찾지 못했습니다: ' + oldKey);
-      previous.objects.splice(index, 1);
+      const [retired] = previous.objects.splice(index, 1);
+      if (!pack.zones.some(z => z.objects.some(item => item.art === retired.art))) {
+        pack.sharedArt.delete(retired.art);
+      }
       const art = 'animals/' + key;
       zone.objects.push({ art, x, y, size });
       pack.labels[art] = name;
       pack.voices[key] = line;
-      pack.sharedArt.set(art, pack.id);
+      // 새로 그린 친구는 현재 스테이지의 원화를 쓴다.
+      pack.sharedArt.delete(art);
     }
   }
 }
