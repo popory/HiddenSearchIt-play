@@ -79,6 +79,54 @@
     win() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.3)); },
   };
 
+  /* 강변 효과음 · 시작 시각, 음높이, 잔향 길이, 세기. 배경곡의 도·레·미·솔·라를 쓴다. */
+  const riverCues = {
+    found: [[0, 72, .34, .099], [.094, 76, .39, .089], [.205, 79, .55, .092]],
+    miss: [[0, 64, .19, .068], [.093, 60, .25, .063]],
+    hint: [[0, 74, .38, .084], [.165, 81, .56, .076]],
+    story: [[0, 67, .32, .073], [.132, 72, .43, .067]],
+    win: [[0, 72, .38, .095], [.095, 76, .42, .087], [.205, 79, .52, .083],
+      [.47, 81, .4, .075], [.61, 79, .42, .065], [.83, 72, .86, .061],
+      [.85, 76, .78, .053], [.88, 84, .92, .068]],
+  };
+  let riverBus = null;
+  function fadeCue() {
+    if (!riverBus) return;
+    const previous = riverBus;
+    riverBus = null;
+    previous.gain.setTargetAtTime(0, ac.currentTime, .018);
+    setTimeout(() => previous.disconnect(), 140);
+  }
+
+  function cue(kind) {
+    if (!soundOn) return;
+    if (!ac || ac.state === 'suspended') initAudio();
+    if (!ac) return;
+    if (st.theme?.id !== 'blossom-river') return sfx[kind]();
+    fadeCue();
+    const bus = ac.createGain(), start = ac.currentTime + .005;
+    riverBus = bus;
+    bus.connect(ac.destination);
+    const drop = kind === 'miss', wood = kind === 'story' || drop;
+    /* 나무를 두드리는 짧은 울림과 맑게 남는 윗음을 구분한다. */
+    const partials = wood ? [[1, 1, 1], [2.01, .26, .52], [3.96, .14, .27]]
+      : [[1, 1, 1], [2.002, .26, .65], [2.76, .13, .38], [4.06, .055, .22]];
+    for (const [offset, key, length, level] of riverCues[kind]) {
+      const t = start + offset, pitch = 440 * 2 ** ((key - 69) / 12);
+      for (const [ratio, strength, decay] of partials) {
+        const o = ac.createOscillator(), amp = ac.createGain();
+        const f = pitch * ratio, end = t + length * decay;
+        o.frequency.setValueAtTime(f * (drop ? .81 : 1.009), t);
+        o.frequency.exponentialRampToValueAtTime(f, t + (drop ? .036 : .016));
+        amp.gain.setValueAtTime(0, t);
+        amp.gain.linearRampToValueAtTime(level * strength, t + .008);
+        amp.gain.exponentialRampToValueAtTime(level * strength * .36, t + length * decay * .29);
+        amp.gain.exponentialRampToValueAtTime(.00001, end);
+        o.connect(amp); amp.connect(bus); o.start(t); o.stop(end + .005);
+      }
+    }
+  }
+
   /* ---------- 카메라 ---------- */
   function resize() {
     // 휴대폰 화면은 1.5배까지만 선명하게 그린다(수채화라 차이는 거의 없고, 그릴 점 수가 절반 가까이 준다)
@@ -793,7 +841,7 @@
     place.openedAt = now; place.until = now + 2500; dirty = true;
     if (place.target && !place.target.found) found(place.target, sx, sy);
     else if (place.target && yearReady(place.target)) showYearEnding(place.target);
-    else { sfx.story(); say(place, place.target ? targetLine(place.target) : place.line, 2600, '들춰 보니…'); }
+    else { cue('story'); say(place, place.target ? targetLine(place.target) : place.line, 2600, '들춰 보니…'); }
     return true;
   }
 
@@ -976,7 +1024,7 @@
   const STORY_MS = 5800;
   /* 이야기 장면은 세거나 모으지 않는다. 누르면 그 장면의 글만 보여 준다 */
   function readStory(story) {
-    sfx.story();
+    cue('story');
     startReading(STORY_MS);
     const reacting = startRiverReaction(scene, story.ent);
     if (!reacting) poke(story.ent, .6);
@@ -1056,7 +1104,7 @@
     if (st.done) return false;
     acornTick();
     if (st.acorns > 0) return false;
-    sfx.miss(); hushBubble(); shakeAcorns();
+    cue('miss'); hushBubble(); shakeAcorns();
     toast('도토리를 다 썼어요. 다람쥐가 주워 올 때까지 눈으로 찾아봐요!', 2400, '잠깐만요');
     return true;
   }
@@ -1149,7 +1197,7 @@
     const ux = p.x * 600 / scene.W, uy = p.y * 400 / scene.H;
     const spot = st.theme.id === 'picnic' && typeof picnicSpots !== 'undefined' &&
       picnicSpots.find(s => Math.abs(ux - s.x) <= s.w / 2 && Math.abs(uy - s.y) <= s.h / 2);
-    if (spot) { startReading(4600); sfx.story(); toast(spot.text, 4600, spot.name); return; }
+    if (spot) { startReading(4600); cue('story'); toast(spot.text, 4600, spot.name); return; }
     const landmark = scene.ents.findLast(e => e.landmark && !e.paintedInBackdrop && !behindScenery(scene, e.depth, p.x, p.y) && p.x >= e.bx0 && p.x <= e.bx1 && p.y >= e.by0 && p.y <= e.by1);
     if (landmark) {
       const alike = st.done ? null : scene.targets.find(t => !t.found && LOOKALIKES[t.id]?.includes(landmark.landmark.prop));
@@ -1160,7 +1208,7 @@
     if (!onFound && !st.done) {
       st.misses++;
       marks.push({ x: p.x, y: p.y, t0: performance.now(), dur: 800 });
-      sfx.miss(); updateHud(); dirty = true;
+      cue('miss'); updateHud(); dirty = true;
     }
   }
   /* 웅크려 숨은 단짝(R65)이 들키면 깜짝 놀란 얼굴로 벌떡 일어났다가, 잠시 뒤 원래 서 있는 그림으로 돌아온다 */
@@ -1194,10 +1242,11 @@
   function found(t, sx, sy) {
     t.found = true; t.foundAt = performance.now();
     stopReading();
-    sfx.found(); burst(sx, sy, 30, 5);
+    burst(sx, sy, 30, 5);
     const card = document.querySelector('#tray .card[data-id="' + t.id + '"]'); if (card) { card.classList.add('found'); revealCard(card); }
     if (clueId === t.id || !clueId) showClue(null);
     const left = scene.targets.filter(q => !q.found).length;
+    if (left || st.theme.id !== 'blossom-river') cue('found');
     updateHud();
     const firstHere = st.request && !t.bystander && !growth().met[t.id];
     let bond = false;
@@ -1226,7 +1275,7 @@
     const R = 175, a = Math.random() * TAU, d = Math.random() * R * 0.55;
     hint = { x: (e.bx0 + e.bx1) / 2 + Math.cos(a) * d, y: (e.by0 + e.by1) / 2 + Math.sin(a) * d, r: R, t0: performance.now(), dur: 10000, target: t };
     flyTo(hint.x, hint.y, clamp(Math.min(vw, vh - INSET_T - INSET_B) / (R * 2.7), minZ, 1.5));
-    sfx.hint(); updateHud();
+    cue('hint'); updateHud();
     toast(t.name + ' — 노란 원 안 어딘가에 숨어 있어요');
     dirty = true; saveProgress();
   }
@@ -1301,7 +1350,7 @@
     if (scene.paintOrder) scene.paintOrder.splice(scene.paintOrder.indexOf(sp), 1);
     viewKey = '';
     if (!g.gifts.includes(art)) { g.gifts.push(art); if (spot && g.place.props.length < spot.propSlots.length) g.place.props.push(art); saveGrowth(g); }
-    sfx.found(); burst(sx, sy, 40, 6);
+    cue('found'); burst(sx, sy, 40, 6);
     toast(objectMark(stages[st.theme.id].label(art)) + ' 주웠어요! 목록에 없는 반짝 선물이에요. 내 자리 꾸미기에 놓을 수 있어요.', 4600, '반짝 숨은 선물 · ' + g.gifts.filter(a => SPARKLE_ART.includes(a)).length + '/' + SPARKLE_ART.length);
     dirty = true; saveProgress();
   }
@@ -1312,7 +1361,7 @@
     st.final = elapsed(); st.done = true; st.readFrom = st.readTo = 0;
     syncMusic();
     newStar = saveBest();
-    sfx.win(); updateHud();
+    cue('win'); updateHud();
     for (let i = 0; i < 6; i++) setTimeout(() => burst(vw * (0.12 + i * 0.152), vh * 0.3, 26, 7), i * 130);
     const req = st.request, text = req ? req.thanks : line || '모두 찾았어요!', ms = text.length > 12 ? TARGET_MS : 1800;
     st.reward = req ? giveReward(req) : null;
@@ -1440,6 +1489,7 @@
     canvas.classList.toggle('lens', on); dirty = true;
   }
   function setSound(on) {
+    if (!on) fadeCue();
     soundOn = on; store.set('sound', on);
     syncMusic();
     $('#btnSnd img').src = 'assets/ui/icons/sound-' + (on ? 'on' : 'off') + '.svg'; $('#btnSnd').setAttribute('aria-pressed', on);
@@ -1639,7 +1689,7 @@
   }
   function solveQuest({ q, s }, sx, sy) {
     store.del('quest.now'); store.del('quest.hint');
-    sfx.found(); burst(sx, sy, 40, 6);
+    cue('found'); burst(sx, sy, 40, 6);
     poke(s.ent, 1.5);
     syncQuestButton();
     openNote('쪽지 수수께끼를 풀었어요!', q.answer + ' 메인 화면으로 돌아가면 새 쪽지가 날아와요.', s.ent.art.src);
