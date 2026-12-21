@@ -1076,7 +1076,7 @@ function paintGroundShadows(ctx, sc, v) {
       paintWaterline(ctx, e, e.waterline, alpha);
       continue;
     }
-    if (sc.river || e.contacts) {
+    if (sc.river || sc.theme.id === 'berry-mill' || e.contacts) {
       const base = e.isStory || e.isShadowProp ? riverBase : riverPaws;
       paintContacts(ctx, e, e.contacts || base, alpha * strength);
       continue;
@@ -1094,9 +1094,9 @@ function paintGroundShadows(ctx, sc, v) {
   }
   // 여닫는 소품의 바닥은 손님이 나와도 움직이지 않는다.
   const pack = stagePacks[sc.theme.id];
-  if (sc.river) for (const place of sc.touchables || []) {
+  if (sc.river || sc.theme.id === 'berry-mill') for (const place of sc.touchables || []) {
     const key = 'touch/' + place.key;
-    if (pack.waterlines[key]) paintWaterline(ctx, place, pack.waterlines[key], alpha);
+    if (pack.waterlines?.[key]) paintWaterline(ctx, place, pack.waterlines[key], alpha);
     else paintContacts(ctx, place, pack.groundContacts[key] || riverBase, alpha * sc.look.propShadow / 100);
   }
   ctx.restore();
@@ -1500,8 +1500,8 @@ const seasonThemes = ['picnic', 'lighthouse', 'greenhouse']
   .concat(stagePackList().filter(pack => pack.ready || pack.id === draftStageId).map(pack => pack.id))
   .map(id => THEMES.find(th => th.id === id));
 
-/* 연간 진행 조건은 유지하고 메뉴와 직접 입장만 벚꽃 강변으로 제한한다. */
-const playableThemes = seasonThemes.filter(th => th.id === 'blossom-river');
+/* 연간 진행 조건은 유지하고 메뉴와 직접 입장은 벚꽃 강변과 딸기 풍차로 제한한다. */
+const playableThemes = seasonThemes.filter(th => th.id === 'blossom-river' || th.id === 'berry-mill');
 
 /* ============================================================
    주인공 배치 · 닮은꼴 · 군중 채우기

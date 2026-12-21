@@ -167,6 +167,16 @@
                G5:2 E5:1 C5:3 | F#5:2 A5:1 D5:3 | D5:2 F#5:1 B5:3 | G5:6 | E5:2 G5:1 C6:3 | A5:2 F#5:1 D5:3 | B4:2 D5:1 G5:3 | G5:6`,
     },
     /* 가을 숲 수확 장터 — 신나는 마림바 폴카 */
+    // 잼병을 두드리는 세 박자에 갈대피리가 답하는 풍차 왈츠
+    'berry-mill': {
+      rhythm: '0:B 1:C 2:C', backing: 'marimba', reply: 'reed', answer: '1:A4 1.5:D5 2:F#5', room: 0.13,
+      beats: 3, bpm: 114, lead: 'marimba', gain: 1.45, sparkle: ['D6', 'F#6', 'A6'], spark: 0.07,
+      chords: 'D G D A D G A D G D G A D G A7 D',
+      melody: `D5:0.5 F#5:0.5 A5:1 F#5:1 | G5:1 B5:0.5 A5:0.5 G5:1 | F#5:1 D5:1 A4:1 | E5:2 r:1 |
+               F#5:0.5 E5:0.5 D5:1 F#5:1 | G5:1 B5:1 D6:1 | C#6:0.5 B5:0.5 A5:1 E5:1 | D5:2 r:1 |
+               B4:1 D5:0.5 G5:0.5 B5:1 | A5:1 F#5:1 D5:1 | G5:0.5 A5:0.5 B5:1 G5:1 | E5:2 A4:1 |
+               D5:0.5 F#5:0.5 A5:1 D6:1 | B5:1 G5:1 D5:1 | E5:0.5 G5:0.5 A5:1 C#5:1 | D5:2 r:1`,
+    },
     'harvest-fair': {
       rhythm: '0:B 0.5:C 1:5 1.5:C 2:F 2.5:C 3.5:3', backing: 'marimba', reply: 'reed', answer: '1:D5 1.5:F#5 2:A5 3:F#5', room: 0.12,
       beats: 4, bpm: 132, lead: 'marimba', gain: 1.65, sparkle: ['D6', 'F#6', 'A6'], spark: 0.1,
