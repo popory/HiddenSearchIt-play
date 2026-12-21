@@ -6,7 +6,7 @@
 <title>꼭꼭 숨어라! — 북적북적 숨은그림찾기</title>
 <link rel="preload" as="image" href="assets/scenes/blossom-river/background.jpg?v=8309dd174cb3">
 <link rel="icon" href="assets/ui/favicon.svg">
-<link rel="stylesheet" href="style.css?v=576b15111a36">
+<link rel="stylesheet" href="style.css?v=ca299a64ab4c">
 <link rel="stylesheet" href="assets/ui/skin.css?v=b7042af68e29">
 </head>
 <body>
@@ -25,13 +25,29 @@
   <button id="btnQuest" class="btn hidden" type="button" aria-label="수수께끼 쪽지 다시 읽기" title="수수께끼 쪽지"><img class="ui-icon" src="assets/ui/icons/note.svg" alt=""> <span class="lbl">쪽지</span></button>
   <button aria-label="힌트" id="btnHint" class="btn sun" type="button" title="힌트 (H)"><img class="ui-icon" src="assets/ui/icons/hint.svg" alt=""> <span class="lbl">힌트</span> <b id="hintN">3</b></button>
   <button aria-label="돋보기" id="btnLens" class="btn" type="button" aria-pressed="false" title="돋보기 (M)"><img class="ui-icon" src="assets/ui/icons/lens.svg" alt=""> <span class="lbl">돋보기</span></button>
-  <button id="btnSnd" class="btn" type="button" aria-pressed="true" aria-label="소리 켜기/끄기"><img class="ui-icon" src="assets/ui/icons/sound-on.svg" alt=""></button>
+  <button id="btnSnd" class="btn" type="button" aria-haspopup="dialog" aria-controls="soundPanel" aria-label="소리 설정" title="소리 설정"><img class="ui-icon" src="assets/ui/icons/sound-on.svg" alt=""></button>
   <div class="zoom">
     <button id="zOut" class="btn" type="button" aria-label="축소"><img class="ui-icon" src="assets/ui/icons/zoom-out.svg" alt=""></button>
     <button id="zFit" class="btn" type="button" aria-label="전체 보기" title="전체 보기 (0)"><img class="ui-icon" src="assets/ui/icons/zoom-fit.svg" alt=""></button>
     <button id="zIn" class="btn" type="button" aria-label="확대"><img class="ui-icon" src="assets/ui/icons/zoom-in.svg" alt=""></button>
   </div>
 </div>
+
+<dialog id="soundPanel" aria-labelledby="soundTitle">
+  <h2 id="soundTitle"><img class="ui-icon" src="assets/ui/icons/sound-on.svg" alt=""> 소리 설정</h2>
+  <div class="volumeRow">
+    <label for="musicLevel">배경음악</label><output for="musicLevel"></output>
+    <input type="range" id="musicLevel" min="0" max="100" step="1">
+  </div>
+  <div class="volumeRow">
+    <label for="fxLevel">효과음</label><output for="fxLevel"></output>
+    <input type="range" id="fxLevel" min="0" max="100" step="1">
+  </div>
+  <form method="dialog">
+    <label><input type="checkbox" id="muteAll"> 전체 음소거</label>
+    <button class="btn sun" type="submit">완료</button>
+  </form>
+</dialog>
 
 <!-- 찾아야 할 목록 -->
 <div id="tray" class="tray hidden" aria-label="찾아야 할 목록"></div>
@@ -256,7 +272,7 @@
 <script src="js/themes.js?v=5d67abd3ab50"></script>
 <script src="js/picnic-editor.js?v=74fd23a4f1"></script>
 <script src="js/quests.js?v=4312152779"></script>
-<script src="js/bgm.js?v=1cb614238efd"></script>
-<script src="js/game.js?v=37cdaf74804f"></script>
+<script src="js/bgm.js?v=b39bce048071"></script>
+<script src="js/game.js?v=91717073157a"></script>
 </body>
 </html>

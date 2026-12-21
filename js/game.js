@@ -46,21 +46,44 @@
   function clearSave(th) { store.del('save.' + th.id); if (store.get('save.last', '') === th.id) store.del('save.last'); }
   let soundOn = store.get('sound', true);
   const music = $('#picnicMusic');
-  music.volume = 0.32;
+  const soundPanel = $('#soundPanel');
+  const musicLevel = $('#musicLevel'), fxLevel = $('#fxLevel');
+  let musicBus, fxBus;
+
+  // 기존 곡과 효과음의 크기를 각각 100%로 두고, 재생 중인 소리도 함께 조절한다.
+  function applyLevels() {
+    const bg = soundOn ? musicLevel.valueAsNumber / 100 : 0;
+    const fx = soundOn ? fxLevel.valueAsNumber / 100 : 0;
+    music.volume = .32 * bg;
+    if (musicBus) {
+      musicBus.gain.setTargetAtTime(bg, ac.currentTime, .012);
+      fxBus.gain.setTargetAtTime(fx, ac.currentTime, .012);
+    }
+    $('#btnSnd img').src = 'assets/ui/icons/sound-' + (bg || fx ? 'on' : 'off') + '.svg';
+  }
   function syncMusic() {
     const on = soundOn && mode === 'play' && (!st.done || st.browse) && !document.hidden;
     const synth = on && ac && window.KkokBgm?.has(st.theme?.id);
     if (on && !synth && st.theme?.id === 'picnic') {
       if (music.paused) music.play().catch(() => { /* Browser may require another user gesture. */ });
     } else music.pause();
-    if (synth) window.KkokBgm.play(ac, st.theme.id);
+    if (synth) window.KkokBgm.play(ac, st.theme.id, musicBus);
     else window.KkokBgm?.stop();
   }
 
   /* ---------- 소리 ---------- */
   let ac = null;
   function initAudio() {
-    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } if (ac) setTimeout(syncMusic); }
+    if (!ac) {
+      try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+      musicBus = ac.createGain();
+      fxBus = ac.createGain();
+      musicBus.gain.value = soundOn ? musicLevel.valueAsNumber / 100 : 0;
+      fxBus.gain.value = soundOn ? fxLevel.valueAsNumber / 100 : 0;
+      musicBus.connect(ac.destination);
+      fxBus.connect(ac.destination);
+      setTimeout(syncMusic);
+    }
     if (ac && ac.state === 'suspended') ac.resume();
   }
   function tone(freq, at, dur, type, vol) {
@@ -68,7 +91,7 @@
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
     o.type = type || 'triangle'; o.frequency.value = freq;
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.03);
+    o.connect(g); g.connect(fxBus); o.start(t); o.stop(t + dur + 0.03);
   }
   const sfx = {
     found() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.07, 0.22)); },
@@ -106,7 +129,7 @@
     fadeCue();
     const bus = ac.createGain(), start = ac.currentTime + .005;
     riverBus = bus;
-    bus.connect(ac.destination);
+    bus.connect(fxBus);
     const drop = kind === 'miss', wood = kind === 'story' || drop;
     /* 나무를 두드리는 짧은 울림과 맑게 남는 윗음을 구분한다. */
     const partials = wood ? [[1, 1, 1], [2.01, .26, .52], [3.96, .14, .27]]
@@ -1491,11 +1514,12 @@
   function setSound(on) {
     if (!on) fadeCue();
     soundOn = on; store.set('sound', on);
+    $('#muteAll').checked = !on;
+    applyLevels();
     syncMusic();
-    $('#btnSnd img').src = 'assets/ui/icons/sound-' + (on ? 'on' : 'off') + '.svg'; $('#btnSnd').setAttribute('aria-pressed', on);
   }
   window.addEventListener('keydown', e => {
-    if ($('#fieldNote').open || mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (soundPanel.open || $('#fieldNote').open || mode !== 'play' || e.ctrlKey || e.metaKey || e.altKey) return;
     const step = 110 / cam.z; let used = true;
     /* 한글 입력 상태에서도 되도록 물리 키(code)를 우선하고, 없으면 글자(key)로 판단 */
     const KEYS = { '+': 'Equal', '=': 'Equal', '-': 'Minus', '_': 'Minus', '0': 'Digit0', h: 'KeyH', H: 'KeyH', 'ㅗ': 'KeyH', m: 'KeyM', M: 'KeyM', 'ㅡ': 'KeyM' };
@@ -1516,7 +1540,34 @@
   $('#btnMenu').addEventListener('click', toTitle);
   $('#btnHint').addEventListener('click', useHint);
   $('#btnLens').addEventListener('click', () => setLens(!lens));
-  $('#btnSnd').addEventListener('click', () => { initAudio(); setSound(!soundOn); });
+  for (const slider of [musicLevel, fxLevel]) {
+    const saved = store.get(slider.id, 100);
+    slider.value = Number.isFinite(saved) ? saved : 100;
+    const showLevel = () => {
+      const text = slider.value + '%';
+      slider.setAttribute('aria-valuetext', text);
+      slider.previousElementSibling.value = text;
+    };
+    showLevel();
+    slider.addEventListener('input', () => {
+      showLevel();
+      store.set(slider.id, slider.valueAsNumber);
+      applyLevels();
+    });
+  }
+  fxLevel.addEventListener('change', () => {
+    if (fxLevel.valueAsNumber && soundOn) cue('found');
+  });
+  $('#muteAll').addEventListener('change', e => setSound(!e.target.checked));
+  $('#btnSnd').addEventListener('click', () => {
+    initAudio();
+    soundPanel.showModal();
+  });
+  soundPanel.addEventListener('click', e => {
+    if (e.target !== soundPanel) return;
+    const box = soundPanel.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) soundPanel.close();
+  });
   $('#zIn').addEventListener('click', () => zoomAt(vw / 2, vh / 2, 1.4));
   $('#zOut').addEventListener('click', () => zoomAt(vw / 2, vh / 2, 1 / 1.4));
   $('#zFit').addEventListener('click', fit);

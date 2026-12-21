@@ -226,12 +226,12 @@
   let ctx = null, master = null, send = null, timer = null, noise = null;
   let theme = null, themeId = null, nextT = 0, bar = 0, loop = 0, intro = false;
 
-  function makeBus() {
+  function makeBus(output) {
     master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, ctx.currentTime);
     master.gain.exponentialRampToValueAtTime(theme.gain, ctx.currentTime + 1.5); // 피크닉 음악(소리 0.32)과 비슷한 크기
     const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 5200;
-    master.connect(tone); tone.connect(ctx.destination);
+    master.connect(tone); tone.connect(output);
     // Keep the direct notes centered; only the softer room reflections spread out.
     send = ctx.createGain(); send.gain.value = theme.room;
     const stereo = ctx.createChannelMerger(2);
@@ -559,17 +559,17 @@
     master = send = null; theme = themeId = null;
   }
 
-  function start(audio, id, at) {
+  function start(audio, id, at, output = audio.destination) {
     ctx = audio; theme = THEMES[id]; themeId = id;
-    makeBus();
+    makeBus(output);
     bar = 0; loop = 0; intro = true; nextT = at;
   }
 
-  function play(audio, id) {
+  function play(audio, id, output) {
     if (!audio || !THEMES[id]) { stop(); return; }
     if (themeId === id && timer) return;
     stop();
-    start(audio, id, audio.currentTime + 0.15);
+    start(audio, id, audio.currentTime + 0.15, output);
     tick(); timer = setInterval(tick, 120);
   }
 
